@@ -18,7 +18,7 @@ Scope {
         imageSupported: true
         actionsSupported: true
         persistenceSupported: true
-        onNotification: (notif) => { notif.tracked = true }
+        onNotification: (notif) => { notif.tracked = true; Theme.Notifs.push(notif) }
     }
 
     Variants {

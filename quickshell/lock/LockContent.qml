@@ -1,14 +1,19 @@
 // Lock screen visuals. Pure UI — auth lives in LockScreen.qml and is reached
 // through `ctx` (input_, status, authError, submit(), clearRequested()).
 // Also used by the preview window (qs ipc call lock preview).
+//
+// Layout: one frosted-glass panel floating over the wallpaper, three columns
+//   left   — weather · fetch · now playing
+//   centre — clock · date · avatar · greeting · password · power
+//   right  — resource tiles · notification history
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
+import QtQuick.Shapes
 import Quickshell
-import Quickshell.Services.Mpris
-import Quickshell.Services.UPower
+import Quickshell.Widgets
 import "../" as Theme
-import "../controls" as C
+import "../dashboard" as D
 
 Item {
     id: root
@@ -18,34 +23,25 @@ Item {
 
     anchors.fill: parent
 
+    readonly property string user: Quickshell.env("USER") || "user"
+    readonly property string wallpaper: "file:///home/crepco/Pictures/wallpapers/wallpaper.png"
+
     // ── clock state ──
-    property string hh: "00"
-    property string mm: "00"
-    property string dateStr: ""
-    property string greeting: ""
-    Timer {
-        interval: 1000; running: true; repeat: true; triggeredOnStart: true
-        onTriggered: {
-            const now = new Date()
-            const h = now.getHours()
-            root.hh = String(h % 12 || 12).padStart(2, "0")
-            root.mm = String(now.getMinutes()).padStart(2, "0")
-            root.dateStr = Qt.formatDate(now, "dddd · d MMMM")
-            root.greeting = h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"
-        }
-    }
+    property var now: new Date()
+    Timer { interval: 1000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.now = new Date() }
+    readonly property int hour: now.getHours()
+    readonly property string greeting: hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night"
 
-    // intro: blur + content rise
+    // intro
     property real intro: 0
-    Component.onCompleted: introAnim.start()
-    NumberAnimation { id: introAnim; target: root; property: "intro"; from: 0; to: 1; duration: 700; easing.type: Easing.OutCubic }
+    NumberAnimation { id: introAnim; target: root; property: "intro"; from: 0; to: 1; duration: 420; easing.type: Easing.OutCubic }
 
-    // ── Background: blurred, darkened wallpaper ──
+    // ── Wallpaper (sharp, dimmed a touch) ──
     Rectangle { anchors.fill: parent; color: Theme.Yoake.bg }
     Image {
         id: wall
         anchors.fill: parent
-        source: "file:///home/crepco/Pictures/wallpapers/wallpaper.png"
+        source: root.wallpaper
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         visible: false
@@ -54,277 +50,510 @@ Item {
         anchors.fill: parent
         source: wall
         blurEnabled: true
-        blurMax: 64
-        blur: 0.15 + 0.85 * root.intro
-        brightness: -0.12 * root.intro
-        saturation: 0.1
-        scale: 1.08 - 0.03 * root.intro   // slow push-in
-    }
-    // vignette
-    Rectangle {
-        anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.rgba(0.08, 0.08, 0.13, 0.35) }
-            GradientStop { position: 0.55; color: Qt.rgba(0.08, 0.08, 0.13, 0.15) }
-            GradientStop { position: 1.0; color: Qt.rgba(0.06, 0.06, 0.10, 0.75) }
-        }
+        blurMax: 32
+        blur: 0.4 * (1 - root.intro)
+        brightness: -0.08 * root.intro
     }
 
-    // ── Top bar: greeting · status ──
-    RowLayout {
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.margins: 28
+    // ── Glass panel ──
+    Item {
+        id: panel
+        width: Math.min(root.width - 160, 1340)
+        height: Math.min(root.height - 150, 760)
+        anchors.centerIn: parent
         opacity: root.intro
-        spacing: 12
+        scale: 0.94 + 0.06 * root.intro
 
-        Text {
-            text: root.greeting + ", " + (Quickshell.env("USER") || "user")
-            color: Theme.Yoake.fgDim
-            font.family: Theme.Fonts.family
-            font.pixelSize: Theme.Fonts.sizeLg
+        // frosted backdrop: the same wallpaper, blurred, cut to the panel
+        ClippingRectangle {
+            anchors.fill: parent
+            radius: 30
+            color: "transparent"
+            MultiEffect {
+                x: -panel.x; y: -panel.y
+                width: root.width; height: root.height
+                source: wall
+                blurEnabled: true
+                blurMax: 64
+                blur: 1
+                brightness: -0.04
+                saturation: -0.1
+            }
+            Rectangle { anchors.fill: parent; color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.42) }
         }
-        Item { Layout.fillWidth: true }
-        Chip {
-            visible: root.preview
-            text: "PREVIEW · esc to close"
-            tint: Theme.Yoake.mauve
-        }
-        Chip {
-            text: (Theme.Net.netState === "wifi" ? Theme.Net.signalIcon(Theme.Net.signal) + "  " + Theme.Net.ssid
-                 : Theme.Net.netState === "ethernet" ? "󰈀  Wired" : "󰤮  Offline")
-        }
-        Chip {
-            readonly property var bat: UPower.displayDevice
-            readonly property bool charging: bat?.state === UPowerDeviceState.Charging || bat?.state === UPowerDeviceState.FullyCharged
-            visible: bat?.isLaptopBattery ?? false
-            text: (charging ? "󰂄  " : "󰁹  ") + Math.round((bat?.percentage ?? 0) * 100) + "%"
-            tint: charging ? Theme.Yoake.sage : Theme.Yoake.fg
-        }
-    }
-
-    // ── Stacked clock ──
-    ColumnLayout {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.top
-        anchors.topMargin: parent.height * 0.13 + (1 - root.intro) * 30
-        opacity: root.intro
-        spacing: 0
-
-        // hour + minute tightly stacked (negative spacing only here)
-        ColumnLayout {
-            Layout.alignment: Qt.AlignHCenter
-            spacing: -48
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            text: root.hh
-            color: Theme.Yoake.peach
-            font.family: Theme.Fonts.family
-            font.pixelSize: 168
-            font.weight: Font.ExtraBold
-            layer.enabled: true
-            layer.effect: MultiEffect { shadowEnabled: true; shadowColor: "#80000000"; shadowBlur: 0.8; shadowVerticalOffset: 6 }
-        }
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            text: root.mm
-            color: Theme.Yoake.cream
-            font.family: Theme.Fonts.family
-            font.pixelSize: 168
-            font.weight: Font.Thin
-            layer.enabled: true
-            layer.effect: MultiEffect { shadowEnabled: true; shadowColor: "#80000000"; shadowBlur: 0.8; shadowVerticalOffset: 6 }
-        }
-        }
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 6
-            text: root.dateStr.toUpperCase()
-            color: Theme.Yoake.fgDim
-            font.family: Theme.Fonts.family
-            font.pixelSize: Theme.Fonts.sizeMd + 1
-            font.letterSpacing: 4
-        }
-
-        // now playing
         Rectangle {
-            id: media
-            readonly property var player: Mpris.players.values.find(p => p.isPlaying) ?? null
-            visible: player !== null
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 22
-            implicitWidth: mediaRow.implicitWidth + 28
-            implicitHeight: 44
-            radius: 12
-            color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.55)
+            anchors.fill: parent
+            radius: 30
+            color: "transparent"
             border.width: 1
-            border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.2)
-            RowLayout {
-                id: mediaRow
-                anchors.centerIn: parent
-                spacing: 10
-                Text { text: "󰎈"; color: Theme.Yoake.peach; font.family: Theme.Fonts.family; font.pixelSize: 16 }
+            border.color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10)
+        }
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 18
+            spacing: 18
+
+            // ════════ LEFT ════════
+            ColumnLayout {
+                Layout.preferredWidth: panel.width * 0.31
+                Layout.maximumWidth: panel.width * 0.31
+                Layout.fillWidth: false
+                Layout.fillHeight: true
+                spacing: 16
+
+                // weather
+                Tile {
+                    Layout.fillWidth: true
+                    implicitHeight: 120
+                    RowLayout {
+                        anchors.centerIn: parent
+                        spacing: 18
+                        Text {
+                            text: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "°C" : "--°"
+                            color: Theme.Yoake.fg
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 38
+                            font.weight: Font.Light
+                        }
+                        Text {
+                            text: Theme.Weather.icon
+                            color: Theme.Yoake.cream
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 34
+                        }
+                        Rectangle { implicitWidth: 1; implicitHeight: 50; color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.15) }
+                        ColumnLayout {
+                            spacing: 2
+                            Text { text: Theme.Weather.ready ? Theme.Weather.label : "Loading…"; color: Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; font.weight: Font.DemiBold }
+                            Text { visible: Theme.Weather.ready; text: "Feels like " + Math.round(Theme.Weather.feels) + "°C"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                            Text { visible: Theme.Weather.ready; text: "High " + Math.round(Theme.Weather.hi) + "° · Low " + Math.round(Theme.Weather.lo) + "°"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                        }
+                    }
+                }
+
+                // fetch
+                Tile {
+                    Layout.fillWidth: true
+                    implicitHeight: 236
+                    RowLayout {
+                        x: 16; y: 14
+                        spacing: 10
+                        Rectangle {
+                            implicitWidth: 24; implicitHeight: 24; radius: 7
+                            color: Theme.Yoake.peach
+                            Text { anchors.centerIn: parent; text: "\u{F0142}"; color: Theme.Yoake.bg; font.family: Theme.Fonts.family; font.pixelSize: 16 }
+                        }
+                        Text { text: "yoakefetch.sh"; color: Theme.Yoake.fgDim; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                    }
+                    RowLayout {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        y: 58
+                        spacing: 30
+                        Text {
+                            text: "\u{F08C7}"
+                            color: Theme.Yoake.peach
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 96
+                        }
+                        ColumnLayout {
+                            spacing: 5
+                            FetchLine { k: "OS  "; v: "Arch Linux" }
+                            FetchLine { k: "WM  "; v: "Hyprland" }
+                            FetchLine { k: "USER"; v: root.user }
+                            FetchLine { k: "UP  "; v: Theme.SysStats.uptime }
+                        }
+                    }
+                    Row {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: 18
+                        spacing: 10
+                        Repeater {
+                            model: [Theme.Yoake.surface, Theme.Yoake.slateBlue, Theme.Yoake.teal, Theme.Yoake.sage, Theme.Yoake.mauve, Theme.Yoake.rose, Theme.Yoake.peach, Theme.Yoake.cream]
+                            Rectangle { required property color modelData; width: 20; height: 20; radius: 10; color: modelData }
+                        }
+                    }
+                }
+
+                // now playing — album art fills the card
+                ClippingRectangle {
+                    id: mediaCard
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    radius: 22
+                    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.35)
+                    readonly property bool has: Theme.Media.player !== null
+
+                    Image {
+                        anchors.fill: parent
+                        source: Theme.Media.art
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                        visible: status === Image.Ready
+                    }
+                    Rectangle {
+                        anchors.fill: parent
+                        gradient: Gradient {
+                            GradientStop { position: 0.0; color: Qt.rgba(0.1, 0.1, 0.15, 0.30) }
+                            GradientStop { position: 0.5; color: Qt.rgba(0.09, 0.09, 0.14, 0.62) }
+                            GradientStop { position: 1.0; color: Qt.rgba(0.08, 0.08, 0.12, 0.92) }
+                        }
+                    }
+
+                    ColumnLayout {
+                        anchors.centerIn: parent
+                        width: parent.width - 48
+                        spacing: 4
+                        visible: mediaCard.has
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignHCenter
+                            text: Theme.Media.title
+                            color: Theme.Yoake.fg
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: Theme.Fonts.sizeLg + 1
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
+                            style: Text.Raised; styleColor: "#60000000"
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignHCenter
+                            text: Theme.Media.artist
+                            color: Theme.Yoake.fgDim
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: Theme.Fonts.sizeSm
+                            elide: Text.ElideRight
+                        }
+                        RowLayout {
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.topMargin: 12
+                            spacing: 14
+                            MediaBtn { glyph: "\u{F04AE}"; onTapped: Theme.Media.player?.previous() }
+                            MediaBtn { glyph: Theme.Media.playing ? "\u{F03E4}" : "\u{F040A}"; big: true; onTapped: Theme.Media.player?.togglePlaying() }
+                            MediaBtn { glyph: "\u{F04AD}"; onTapped: Theme.Media.player?.next() }
+                        }
+                    }
+                    ColumnLayout {
+                        anchors.centerIn: parent
+                        visible: !mediaCard.has
+                        spacing: 6
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F0388}"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "Nothing playing"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                    }
+
+                    // spectrum dots along the bottom
+                    D.Cava { id: cava }
+                    Row {
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: 16
+                        spacing: 4
+                        visible: mediaCard.has
+                        Repeater {
+                            model: 28
+                            Rectangle {
+                                required property int index
+                                readonly property real v: (cava.bars[Math.floor(index * 2)] ?? 0) / 100
+                                anchors.bottom: parent.bottom
+                                width: 4; radius: 2
+                                height: 4 + v * 26
+                                color: Theme.Yoake.cream
+                                opacity: 0.35 + v * 0.65
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ════════ CENTRE ════════
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: 0
+
+                Item { Layout.fillWidth: true; Layout.fillHeight: true; Layout.maximumHeight: 30 }
+
+                // clock: big hour, minutes + am/pm stacked beside it
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 10
+                    Text {
+                        text: String(root.hour % 12 || 12).padStart(2, "0")
+                        color: Theme.Yoake.peach
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: 112
+                        font.weight: Font.Light
+                    }
+                    ColumnLayout {
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: -10
+                        Text {
+                            text: String(root.now.getMinutes()).padStart(2, "0")
+                            color: Theme.Yoake.cream
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 58
+                            font.weight: Font.Medium
+                        }
+                        Text {
+                            text: root.hour >= 12 ? "PM" : "AM"
+                            color: Theme.Yoake.fgDim
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 38
+                        }
+                    }
+                }
                 Text {
-                    text: (media.player?.trackTitle ?? "") + (media.player?.trackArtist ? "  ·  " + media.player.trackArtist : "")
+                    Layout.alignment: Qt.AlignHCenter
+                    text: Qt.formatDate(root.now, "dddd · d MMM").toUpperCase()
                     color: Theme.Yoake.fg
                     font.family: Theme.Fonts.family
-                    font.pixelSize: Theme.Fonts.sizeSm
-                    elide: Text.ElideRight
-                    Layout.maximumWidth: 360
+                    font.pixelSize: Theme.Fonts.sizeLg + 3
+                    font.letterSpacing: 2
                 }
-                Text {
-                    text: "󰒮"; color: Theme.Yoake.fgDim; font.family: Theme.Fonts.family; font.pixelSize: 16
-                    MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: media.player.previous() }
+
+                Item { Layout.fillHeight: true }
+
+                // pentagon avatar (~/.face, else the wallpaper)
+                Item {
+                    id: avatar
+                    Layout.alignment: Qt.AlignHCenter
+                    implicitWidth: 230; implicitHeight: 230
+
+                    Image {
+                        id: face
+                        source: "file://" + Quickshell.env("HOME") + "/.face"
+                        asynchronous: true
+                        visible: false
+                    }
+                    Image {
+                        id: avatarImg
+                        anchors.fill: parent
+                        source: face.status === Image.Ready ? face.source : root.wallpaper
+                        fillMode: Image.PreserveAspectCrop
+                        sourceSize.width: 600
+                        asynchronous: true
+                        visible: false
+                    }
+                    Pentagon { id: pentaMask; anchors.fill: parent; fill: "black"; layer.enabled: true; visible: false }
+                    MultiEffect {
+                        anchors.fill: parent
+                        source: avatarImg
+                        maskEnabled: true
+                        maskSource: pentaMask
+                        maskThresholdMin: 0.5
+                        maskSpreadAtMin: 1.0
+                    }
+                    Pentagon { anchors.fill: parent; fill: "transparent"; stroke: Theme.Yoake.alpha(Theme.Yoake.peach, 0.55); strokeW: 2 }
                 }
-                Text {
-                    text: "󰏤"; color: Theme.Yoake.cream; font.family: Theme.Fonts.family; font.pixelSize: 16
-                    MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: media.player.togglePlaying() }
+
+                Item { Layout.fillHeight: true }
+
+                // greeting
+                Rectangle {
+                    Layout.alignment: Qt.AlignHCenter
+                    implicitWidth: greet.implicitWidth + 32
+                    implicitHeight: 34
+                    radius: 11
+                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.07)
+                    border.width: 1
+                    border.color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.08)
+                    Text {
+                        id: greet
+                        anchors.centerIn: parent
+                        textFormat: Text.StyledText
+                        text: (root.hour < 5 || root.hour >= 21 ? "\u{F0594}" : "\u{F05A8}") + "  " + root.greeting + ", <b>" + root.user + "</b>"
+                        color: Theme.Yoake.fgDim
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: Theme.Fonts.sizeSm + 1
+                    }
                 }
-                Text {
-                    text: "󰒭"; color: Theme.Yoake.fgDim; font.family: Theme.Fonts.family; font.pixelSize: 16
-                    MouseArea { anchors.fill: parent; anchors.margins: -4; onClicked: media.player.next() }
-                }
-            }
-        }
-    }
 
-    // ── Login: avatar + password pill ──
-    ColumnLayout {
-        id: login
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: parent.height * 0.12 - (1 - root.intro) * 30
-        opacity: root.intro
-        spacing: 14
+                // password
+                Rectangle {
+                    id: pill
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 16
+                    Layout.preferredWidth: 300
+                    Layout.preferredHeight: 46
+                    radius: 14
+                    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.45)
+                    border.width: 1
+                    border.color: root.ctx.authError ? Theme.Yoake.rose
+                                : input.activeFocus ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.55)
+                                : Theme.Yoake.alpha(Theme.Yoake.fg, 0.12)
+                    Behavior on border.color { ColorAnimation { duration: 180 } }
 
-        Rectangle {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: 72; Layout.preferredHeight: 72
-            radius: 36
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0; color: Theme.Yoake.peach }
-                GradientStop { position: 1; color: Theme.Yoake.cream }
-            }
-            border.width: 3
-            border.color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.6)
-            Text {
-                anchors.centerIn: parent
-                text: ""
-                color: Theme.Yoake.bg
-                font.family: Theme.Fonts.family
-                font.pixelSize: 32
-            }
-        }
-        Text {
-            Layout.alignment: Qt.AlignHCenter
-            text: Quickshell.env("USER") || "user"
-            color: Theme.Yoake.fg
-            font.family: Theme.Fonts.family
-            font.pixelSize: Theme.Fonts.sizeLg + 2
-            font.weight: Font.DemiBold
-        }
+                    transform: Translate { id: shakeT; x: 0 }
+                    SequentialAnimation {
+                        id: shake
+                        NumberAnimation { target: shakeT; property: "x"; to: -12; duration: 50 }
+                        NumberAnimation { target: shakeT; property: "x"; to: 10; duration: 60 }
+                        NumberAnimation { target: shakeT; property: "x"; to: -7; duration: 60 }
+                        NumberAnimation { target: shakeT; property: "x"; to: 4; duration: 60 }
+                        NumberAnimation { target: shakeT; property: "x"; to: 0; duration: 60 }
+                    }
 
-        // password pill
-        Rectangle {
-            id: pill
-            Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 4
-            Layout.preferredWidth: 320
-            Layout.preferredHeight: 52
-            radius: 16
-            color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.6)
-            border.width: 1
-            border.color: root.ctx.authError ? Theme.Yoake.rose
-                        : input.activeFocus ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.6)
-                        : Theme.Yoake.alpha(Theme.Yoake.peach, 0.25)
-            Behavior on border.color { ColorAnimation { duration: 180 } }
-
-            transform: Translate { id: shakeT; x: 0 }
-            SequentialAnimation {
-                id: shake
-                NumberAnimation { target: shakeT; property: "x"; to: -12; duration: 50 }
-                NumberAnimation { target: shakeT; property: "x"; to: 10; duration: 60 }
-                NumberAnimation { target: shakeT; property: "x"; to: -7; duration: 60 }
-                NumberAnimation { target: shakeT; property: "x"; to: 4; duration: 60 }
-                NumberAnimation { target: shakeT; property: "x"; to: 0; duration: 60 }
-            }
-
-            Text {
-                anchors.left: parent.left
-                anchors.leftMargin: 20
-                anchors.verticalCenter: parent.verticalCenter
-                text: "󰌾"
-                color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
-                font.family: Theme.Fonts.family
-                font.pixelSize: 16
-            }
-
-            // placeholder / status
-            Text {
-                anchors.centerIn: parent
-                visible: root.ctx.input_.length === 0
-                text: root.ctx.status === "checking…" ? "Checking…"
-                    : root.ctx.authError ? (root.ctx.status === "wrong" ? "Wrong password" : "Authentication error")
-                    : "Enter password"
-                color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
-                font.family: Theme.Fonts.family
-                font.pixelSize: Theme.Fonts.sizeMd
-            }
-
-            // password dots — pop in as you type
-            Row {
-                anchors.centerIn: parent
-                spacing: 7
-                Repeater {
-                    model: Math.min(root.ctx.input_.length, 18)
+                    Text {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 16
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: "\u{F033E}"
+                        color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: 15
+                    }
+                    Text {
+                        anchors.centerIn: parent
+                        visible: root.ctx.input_.length === 0
+                        text: root.ctx.status === "checking…" ? "Checking…"
+                            : root.ctx.authError ? (root.ctx.status === "wrong" ? "Wrong password" : "Authentication error")
+                            : "Enter your password"
+                        color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: Theme.Fonts.sizeSm + 1
+                    }
+                    Row {
+                        anchors.centerIn: parent
+                        spacing: 7
+                        Repeater {
+                            model: Math.min(root.ctx.input_.length, 16)
+                            Rectangle {
+                                width: 8; height: 8; radius: 2.5
+                                color: Theme.Yoake.cream
+                                scale: 0
+                                Component.onCompleted: scale = 1
+                                Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack; easing.overshoot: 2 } }
+                            }
+                        }
+                    }
                     Rectangle {
-                        width: 9; height: 9; radius: 2.5
-                        color: Theme.Yoake.cream
-                        scale: 0
-                        Component.onCompleted: scale = 1
-                        Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack; easing.overshoot: 2 } }
+                        anchors.right: parent.right
+                        anchors.rightMargin: 5
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 36; height: 36; radius: 10
+                        color: root.ctx.input_.length > 0 ? Theme.Yoake.peach : "transparent"
+                        Behavior on color { ColorAnimation { duration: 160 } }
+                        Text {
+                            id: arrow
+                            anchors.centerIn: parent
+                            text: root.ctx.status === "checking…" ? "\u{F0453}" : "\u{F0054}"
+                            color: root.ctx.input_.length > 0 ? Theme.Yoake.bg : Theme.Yoake.muted
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: 17
+                            RotationAnimator on rotation {
+                                running: root.ctx.status === "checking…"
+                                from: 0; to: 360; duration: 800; loops: Animation.Infinite
+                                onRunningChanged: if (!running) arrow.rotation = 0
+                            }
+                        }
+                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.ctx.submit() }
                     }
                 }
+
+                // power
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.topMargin: 22
+                    spacing: 18
+                    PowerGlyph { glyph: "\u{F0594}"; tip: "suspend"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "suspend"]) }
+                    PowerGlyph { glyph: "\u{F0709}"; tip: "reboot"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "reboot"]) }
+                    PowerGlyph { glyph: "\u{F0425}"; tip: "power off"; hot: Theme.Yoake.rose; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "poweroff"]) }
+                }
+
+                Item { Layout.fillHeight: true; Layout.maximumHeight: 30 }
             }
 
-            // submit
-            Rectangle {
-                anchors.right: parent.right
-                anchors.rightMargin: 6
-                anchors.verticalCenter: parent.verticalCenter
-                width: 40; height: 40; radius: 11
-                color: root.ctx.input_.length > 0 ? Theme.Yoake.peach : Theme.Yoake.alpha(Theme.Yoake.fg, 0.08)
-                Behavior on color { ColorAnimation { duration: 160 } }
-                Text {
-                    id: arrow
-                    anchors.centerIn: parent
-                    text: root.ctx.status === "checking…" ? "󰑓" : "󰁔"
-                    color: root.ctx.input_.length > 0 ? Theme.Yoake.bg : Theme.Yoake.muted
-                    font.family: Theme.Fonts.family
-                    font.pixelSize: 18
-                    RotationAnimator on rotation {
-                        running: root.ctx.status === "checking…"
-                        from: 0; to: 360; duration: 800; loops: Animation.Infinite
-                        onRunningChanged: if (!running) arrow.rotation = 0
+            // ════════ RIGHT ════════
+            ColumnLayout {
+                Layout.preferredWidth: panel.width * 0.31
+                Layout.maximumWidth: panel.width * 0.31
+                Layout.fillWidth: false
+                Layout.fillHeight: true
+                spacing: 16
+
+                Tile {
+                    Layout.fillWidth: true
+                    implicitHeight: 160
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 14
+                        spacing: 12
+                        WaveTile {
+                            glyph: "\u{F0EE0}"; value: Theme.SysStats.cpu / 100; accent: Theme.Yoake.peach
+                            label: Theme.SysStats.temp > 0 ? Math.round(Theme.SysStats.temp) + "°C" : ""
+                        }
+                        WaveTile { glyph: "\u{F035B}"; value: Theme.SysStats.mem / 100; accent: Theme.Yoake.cream }
+                        WaveTile { glyph: "\u{F02CA}"; value: Theme.SysStats.disk / 100; accent: Theme.Yoake.slateBlue }
                     }
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.ctx.submit() }
+
+                // notifications
+                Tile {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+
+                    RowLayout {
+                        id: nHead
+                        anchors.left: parent.left; anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: 16
+                        Text {
+                            text: Theme.Notifs.count === 0 ? "Notifications"
+                                : Theme.Notifs.count + (Theme.Notifs.count === 1 ? " notification" : " notifications")
+                            color: Theme.Yoake.muted
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: Theme.Fonts.sizeSm
+                            font.weight: Font.DemiBold
+                        }
+                        Item { Layout.fillWidth: true }
+                        Text {
+                            visible: Theme.Notifs.count > 0
+                            text: "Clear"
+                            color: clr.containsMouse ? Theme.Yoake.peach : Theme.Yoake.muted
+                            font.family: Theme.Fonts.family
+                            font.pixelSize: Theme.Fonts.sizeSm
+                            MouseArea { id: clr; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Theme.Notifs.clear() }
+                        }
+                    }
+
+                    ListView {
+                        anchors.top: nHead.bottom
+                        anchors.topMargin: 12
+                        anchors.left: parent.left; anchors.right: parent.right
+                        anchors.bottom: parent.bottom
+                        anchors.leftMargin: 10; anchors.rightMargin: 10; anchors.bottomMargin: 10
+                        clip: true
+                        spacing: 6
+                        model: Theme.Notifs.groups
+                        delegate: NotifGroup {}
+                    }
+
+                    ColumnLayout {
+                        anchors.centerIn: parent
+                        visible: Theme.Notifs.count === 0
+                        spacing: 8
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F009B}"; color: Theme.Yoake.alpha(Theme.Yoake.muted, 0.6); font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "All caught up"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                    }
+                }
             }
         }
     }
 
-    // ── Power actions (bottom-right) ──
-    RowLayout {
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: 28
-        opacity: root.intro
-        spacing: 10
-        C.IconButton { size: 42; icon: "󰒲"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "suspend"]) }
-        C.IconButton { size: 42; icon: "󰜉"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "reboot"]) }
-        C.IconButton { size: 42; icon: "󰐥"; accent: Theme.Yoake.rose; filled: true; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "poweroff"]) }
+    // padlock spin-up, then the panel fades in
+    LockIntro { z: 10; onReveal: introAnim.start() }
+
+    // preview hint
+    Rectangle {
+        visible: root.preview
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: parent.top
+        anchors.topMargin: 24
+        implicitWidth: hint.implicitWidth + 24; implicitHeight: 30; radius: 10
+        color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.6)
+        Text { id: hint; anchors.centerIn: parent; text: "PREVIEW · esc to close"; color: Theme.Yoake.mauve; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
     }
 
     // ── Input capture ──
@@ -357,23 +586,5 @@ Item {
         target: root.ctx
         function onClearRequested() { input.text = "" }
         function onAuthErrorChanged() { if (root.ctx.authError) shake.restart() }
-    }
-
-    component Chip: Rectangle {
-        property alias text: lbl.text
-        property color tint: Theme.Yoake.fg
-        implicitWidth: lbl.implicitWidth + 24
-        implicitHeight: 32
-        radius: 10
-        color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.5)
-        border.width: 1
-        border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.18)
-        Text {
-            id: lbl
-            anchors.centerIn: parent
-            color: parent.tint
-            font.family: Theme.Fonts.family
-            font.pixelSize: Theme.Fonts.sizeSm
-        }
     }
 }
