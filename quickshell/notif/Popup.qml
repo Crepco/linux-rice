@@ -11,10 +11,10 @@ Rectangle {
 
     Layout.preferredWidth: 360
     implicitHeight: content.implicitHeight + 24
-    radius: 8
-    color: Theme.Yoake.alpha(Theme.Yoake.surface, 0.92)
-    border.color: critical ? Theme.Yoake.rose : Theme.Yoake.peach
-    border.width: 1.5
+    radius: Theme.Yoake.radiusLg
+    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.88)
+    border.color: critical ? Theme.Yoake.rose : Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)
+    border.width: 1
 
     readonly property bool critical: notif?.urgency === NotificationUrgency.Critical
 

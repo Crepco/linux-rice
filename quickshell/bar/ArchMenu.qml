@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import "../" as Theme
 
-// Left-side Arch button — opens the control-center dropdown (sound/battery/bluetooth).
+// Left-side Arch button — opens the app launcher. Right-click: control center.
 Rectangle {
     id: root
-    Layout.preferredHeight: 22
-    implicitWidth: 34
-    radius: 6
-    color: ma.containsMouse || Theme.Controls.open === "system"
+    Layout.preferredHeight: 26
+    implicitWidth: 32
+    radius: 13
+    color: ma.containsMouse
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
 
     Text {
@@ -16,7 +17,7 @@ Rectangle {
         text: ""  // Arch Linux logo (Nerd Font)
         color: Theme.Yoake.peach
         font.family: Theme.Fonts.family
-        font.pixelSize: Theme.Fonts.sizeMd
+        font.pixelSize: Theme.Fonts.sizeLg
     }
 
     MouseArea {
@@ -24,6 +25,9 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: Theme.Controls.toggle("system")
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.button === Qt.RightButton
+            ? Theme.Controls.toggle("cc")
+            : Quickshell.execDetached(["qs", "ipc", "call", "launcher", "toggle"])
     }
 }

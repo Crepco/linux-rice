@@ -48,7 +48,7 @@ ColumnLayout {
             }
             Text {
                 anchors.centerIn: parent
-                text: ""  // music note placeholder
+                text: "󰝚"  // music note placeholder
                 visible: !root.player || (root.player.trackArtUrl ?? "") === ""
                 color: Theme.Yoake.muted
                 font.family: Theme.Fonts.family

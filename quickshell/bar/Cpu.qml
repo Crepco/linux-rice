@@ -62,6 +62,6 @@ Rectangle {
     MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: Hyprland.dispatch("exec kitty -e btop")
+        onClicked: Quickshell.execDetached(["kitty", "-e", "btop"])
     }
 }

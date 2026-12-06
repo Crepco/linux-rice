@@ -24,6 +24,12 @@ QtObject {
     readonly property color purple:    "#9E8C9C"
     readonly property color rose:      "#C08080"  // for error / critical
 
+    // Shape tokens
+    readonly property int radiusSm: 8
+    readonly property int radiusMd: 12
+    readonly property int radiusLg: 18
+    readonly property int radiusXl: 24
+
     // Alphas (commonly used)
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
 }

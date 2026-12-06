@@ -5,9 +5,9 @@ import "../" as Theme
 // Right-side power button — opens the power menu (lock/logout/suspend/reboot/shutdown).
 Rectangle {
     id: root
-    Layout.preferredHeight: 22
-    implicitWidth: 30
-    radius: 6
+    Layout.preferredHeight: 26
+    implicitWidth: 28
+    radius: 13
     color: ma.containsMouse || Theme.Controls.open === "power"
          ? Theme.Yoake.alpha(Theme.Yoake.rose, 0.22) : "transparent"
 

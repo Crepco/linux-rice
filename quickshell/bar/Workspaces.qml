@@ -58,7 +58,7 @@ Item {
                     anchors.fill: parent
                     anchors.margins: -4
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch("workspace " + dot.wsId)
+                    onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + dot.wsId + " })")
                 }
             }
         }

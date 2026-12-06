@@ -37,32 +37,31 @@ Scope {
     }
 
     function icon() {
-        if (osdType === "brightness") return ""  // sun
-        if (muted || value === 0)     return ""
-        if (value < 34)               return ""
-        if (value < 67)               return ""
-        return ""
+        if (osdType === "brightness") return "󰃠"  // sun
+        if (muted || value === 0)     return "󰝟"
+        if (value < 34)               return "󰕿"
+        if (value < 67)               return "󰖀"
+        return "󰕾"
     }
 
     LazyLoader {
         active: root.osdType !== ""
         PanelWindow {
             screen: Quickshell.screens[0]
-            anchors { top: true; right: true }
-            margins.top: 60
-            margins.right: 16
+            anchors { bottom: true }
+            margins.bottom: 64
 
-            implicitWidth: 280
-            implicitHeight: 70
+            implicitWidth: 300
+            implicitHeight: 76
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Overlay
 
             Rectangle {
                 anchors.fill: parent
-                radius: 10
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.92)
-                border.color: Theme.Yoake.peach
+                radius: Theme.Yoake.radiusXl
+                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.88)
+                border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)
                 border.width: 1
 
                 ColumnLayout {
@@ -91,14 +90,14 @@ Scope {
                     // Progress bar
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 4
-                        radius: 2
+                        Layout.preferredHeight: 8
+                        radius: 4
                         color: Theme.Yoake.surface
 
                         Rectangle {
                             width: parent.width * Math.min(1, Math.max(0, root.value / 100))
                             height: parent.height
-                            radius: 2
+                            radius: 4
                             color: root.muted ? Theme.Yoake.muted : Theme.Yoake.peach
 
                             Behavior on width {

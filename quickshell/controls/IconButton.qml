@@ -1,0 +1,44 @@
+import QtQuick
+import "../" as Theme
+
+// Round icon button.
+Rectangle {
+    id: root
+    property string icon: ""
+    property color accent: Theme.Yoake.fg
+    property bool filled: false
+    property int size: 34
+    property bool spinning: false
+    signal tapped()
+
+    implicitWidth: size; implicitHeight: size
+    radius: size / 2
+    color: filled ? Theme.Yoake.alpha(accent, ma.containsMouse ? 0.30 : 0.18)
+         : ma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
+    border.width: 1
+    border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
+    Behavior on color { ColorAnimation { duration: 140 } }
+    scale: ma.pressed ? 0.92 : 1
+    Behavior on scale { NumberAnimation { duration: 110 } }
+
+    Text {
+        id: glyph
+        anchors.centerIn: parent
+        text: root.icon
+        RotationAnimator on rotation {
+            running: root.spinning
+            from: 0; to: 360; duration: 900; loops: Animation.Infinite
+            onRunningChanged: if (!running) glyph.rotation = 0
+        }
+        color: root.accent
+        font.family: Theme.Fonts.family
+        font.pixelSize: Math.round(root.size * 0.45)
+    }
+    MouseArea {
+        id: ma
+        anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
+        onClicked: root.tapped()
+    }
+}

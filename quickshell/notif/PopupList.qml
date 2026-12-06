@@ -29,7 +29,7 @@ Scope {
             screen: modelData
 
             anchors { top: true; right: true }
-            margins.top: 40
+            margins.top: 52
             margins.right: 12
 
             // Fixed-size, transparent area where popups stack
@@ -42,6 +42,7 @@ Scope {
 
             ColumnLayout {
                 id: stack
+                visible: !Theme.Controls.dnd
                 anchors.top: parent.top
                 anchors.right: parent.right
                 spacing: 8

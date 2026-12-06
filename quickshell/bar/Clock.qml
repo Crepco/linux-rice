@@ -6,15 +6,15 @@ import "../" as Theme
 // 12-hour clock pill — click opens the clock panel (media + calendar).
 Rectangle {
     id: root
-    Layout.preferredHeight: 22
-    Layout.alignment: Qt.AlignVCenter
-    implicitWidth: row.implicitWidth + 22
-    radius: 6
+    height: 26
+    implicitWidth: row.implicitWidth + 24
+    radius: 13
     color: ma.containsMouse || Theme.Controls.open === "clock"
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
 
     property string currentTime: ""
     property string meridiem: ""
+    property string dateStr: ""
 
     function updateTime() {
         const now = new Date();
@@ -22,6 +22,7 @@ Rectangle {
         meridiem = h >= 12 ? "PM" : "AM";
         h = h % 12 || 12;
         currentTime = h + ":" + String(now.getMinutes()).padStart(2, '0');
+        dateStr = Qt.formatDate(now, "ddd d MMM");
     }
 
     Component.onCompleted: updateTime()
@@ -38,6 +39,13 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 3
 
+        Text {
+            text: root.dateStr
+            color: Theme.Yoake.fgDim
+            font.family: Theme.Fonts.family
+            font.pixelSize: Theme.Fonts.sizeSm
+            Layout.rightMargin: 8
+        }
         Text {
             text: root.currentTime
             color: Theme.Yoake.cream
