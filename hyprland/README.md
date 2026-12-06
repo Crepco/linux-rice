@@ -8,6 +8,7 @@ Place these files in `~/.config/hypr/` (the tool reads from `hypr/`, not `hyprla
 
 | File | Purpose |
 | --- | --- |
+| [hyprland.lua](hyprland.lua) | Lua config — what Hyprland 0.57+ actually reads (ported from `hyprland.conf`) |
 | [hyprland.conf](hyprland.conf) | Main config — monitors, autostart, look & feel, input, keybinds, window rules |
 | [hyprpaper.conf](hyprpaper.conf) | hyprpaper wallpaper config (note: the active config starts `swww` instead — see below) |
 | [shaders/](shaders/) | Screen shaders (vibrance boost) — see [shaders/README.md](shaders/README.md) |
