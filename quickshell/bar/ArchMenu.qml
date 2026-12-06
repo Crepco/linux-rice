@@ -7,9 +7,9 @@ import "../" as Theme
 Rectangle {
     id: root
     Layout.preferredHeight: 26
-    implicitWidth: 32
+    implicitWidth: 34
     radius: 13
-    color: ma.containsMouse
+    color: ma.containsMouse || Theme.Controls.open === "launcher"
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
 
     Text {
@@ -28,6 +28,6 @@ Rectangle {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => mouse.button === Qt.RightButton
             ? Theme.Controls.toggle("cc")
-            : Quickshell.execDetached(["qs", "ipc", "call", "launcher", "toggle"])
+            : Theme.Controls.toggle("launcher")
     }
 }

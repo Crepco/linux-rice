@@ -21,7 +21,9 @@ Scope {
     }
 
     LazyLoader {
-        active: Theme.Controls.open !== ""
+        // Only the power menu still uses a separate overlay — everything else
+        // morphs out of its bar island (see bar/Island.qml).
+        active: Theme.Controls.open === "power"
 
         PanelWindow {
             id: panelWin

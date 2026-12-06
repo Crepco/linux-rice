@@ -1,16 +1,18 @@
 pragma Singleton
 import QtQuick
+import Quickshell.Hyprland
 
-// Shared open-state for the bar popups.
-//   open: "" | "cc" | "clock" | "power" | "monitors"
+// Shared open-state for the bar islands / popups.
+//   open: "" | "cc" | "monitors" | "clock" | "launcher" | "power"
 //   page: control-center sub page — "main" | "wifi" | "bluetooth"
-// Legacy names (system / wifi / bluetooth / volume / brightness) map onto the CC.
+//   screen: monitor the island opened on (focused monitor at open time)
 QtObject {
     property string open: ""
     property string page: "main"
+    property string screen: ""
 
-    property bool dnd: false          // do-not-disturb: hides notification popups
-    property bool nightLight: false   // hyprsunset running
+    property bool dnd: false
+    property bool nightLight: false
 
     function _resolve(name) {
         switch (name) {
@@ -22,12 +24,16 @@ QtObject {
         }
     }
 
+    function _set(r) {
+        if (open === "") screen = Hyprland.focusedMonitor?.name ?? ""
+        page = r.page; open = r.open
+    }
     function toggle(name) {
         const r = _resolve(name)
         if (open === r.open && (r.open !== "cc" || page === r.page)) close()
-        else { page = r.page; open = r.open }
+        else _set(r)
     }
-    function show(name) { const r = _resolve(name); page = r.page; open = r.open }
+    function show(name) { _set(_resolve(name)) }
     function go(p)      { page = p }
     function close()    { open = ""; page = "main" }
 }
