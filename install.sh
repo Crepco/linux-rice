@@ -27,6 +27,7 @@ link fastfetch  fastfetch
 link gtk        gtk-3.0
 link btop       btop
 link yazi       yazi
+link nvim       nvim
 
 mkdir -p "$HOME/Pictures/Screenshots"   # screenshot binds save here
 

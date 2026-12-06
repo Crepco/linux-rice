@@ -17,6 +17,7 @@ The desktop shell — bar, launcher, notifications, on-screen display, and locks
 | [gtk/](gtk/) | GTK | GTK theme overrides matching the palette |
 | [btop/](btop/) | [btop](https://github.com/aristocratos/btop) | System monitor theme |
 | [yazi/](yazi/) | [yazi](https://github.com/sxyazi/yazi) | Terminal file manager |
+| [nvim/](nvim/) | [Neovim](https://neovim.io) | Editor — lazy.nvim, LSP, custom yoake colorscheme |
 
 ## Stack
 
@@ -35,7 +36,7 @@ The desktop shell — bar, launcher, notifications, on-screen display, and locks
 All in the official repos — no AUR needed:
 
 ```bash
-sudo pacman -S hyprland quickshell kitty fastfetch btop yazi awww \
+sudo pacman -S hyprland quickshell kitty fastfetch btop yazi neovim awww \
                brightnessctl wireplumber playerctl networkmanager bluez bluez-utils \
                grim slurp wl-clipboard ttf-jetbrains-mono-nerd nautilus mpv \
                papirus-icon-theme hyprpolkitagent nm-connection-editor
