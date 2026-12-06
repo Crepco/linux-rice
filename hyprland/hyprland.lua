@@ -33,7 +33,7 @@ local lock           = "qs ipc call lock activate"
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("quickshell")
-    hl.exec_cmd("awww-daemon & sleep 0.3 && awww img /home/crepco/Pictures/wallpapers/wallpaper.png --transition-type fade")
+    -- wallpaper: drawn by Quickshell (wallpaper/Background.qml); pick one with SUPER+SHIFT+W
     -- Polkit auth agent — without it GUI apps can never show a password prompt
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     -- Optional (install first):
@@ -205,6 +205,7 @@ hl.bind(key("P"),         hl.dsp.window.pseudo())
 hl.bind(key("J"),         hl.dsp.layout("togglesplit"))
 hl.bind(key("B"),         hl.dsp.exec_cmd(browser))
 hl.bind(key("L"),         hl.dsp.exec_cmd(lock))
+hl.bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle")) -- wallpaper picker
 hl.bind(key("F"),         hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(key("SHIFT + F"), hl.dsp.window.fullscreen({ mode = "maximized" })) -- keeps the bar visible
 
@@ -300,3 +301,6 @@ hl.window_rule({
     match   = { class = "^(org.gnome.Nautilus|thunar)$" },
     opacity = "0.94 0.88",
 })
+
+-- Border colours generated from the current wallpaper (quickshell/scripts/wallpaper.py)
+pcall(dofile, os.getenv("HOME") .. "/.cache/yoake/hypr-colors.lua")

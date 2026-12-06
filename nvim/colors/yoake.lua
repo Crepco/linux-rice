@@ -30,6 +30,26 @@ local c = {
   none      = "NONE",
 }
 
+-- follow the wallpaper: quickshell/scripts/wallpaper.py writes ~/.cache/yoake/theme.json
+do
+  local f = io.open(vim.fn.expand("~/.cache/yoake/theme.json"), "r")
+  if f then
+    local ok, t = pcall(vim.json.decode, f:read("*a"))
+    f:close()
+    local w = ok and t and t.colors
+    if w then
+      c.bg, c.surface, c.surface2 = w.bg, w.surface, w.surfaceAlt
+      c.border, c.border2 = w.border, w.borderMid
+      c.fg, c.fg_dim, c.muted = w.fg, w.fgDim, w.muted
+      c.peach, c.peach_hi, c.cream = w.peach, w.peachHi, w.cream
+      c.slate, c.mauve = w.slateBlue, w.slateBlue
+      c.sage, c.teal, c.rose = w.sage, w.teal, w.rose
+      c.gold = w.gold or c.gold
+      c.dynamic = true
+    end
+  end
+end
+
 local function blend(fg, bg, a)
   local function ch(hex, i) return tonumber(hex:sub(i, i + 1), 16) end
   local out = "#"
@@ -37,6 +57,12 @@ local function blend(fg, bg, a)
     out = out .. string.format("%02X", math.floor(ch(fg, i) * a + ch(bg, i) * (1 - a) + 0.5))
   end
   return out
+end
+
+if c.dynamic then
+  c.comment = blend(c.muted, c.bg, 0.8)
+  c.blue = blend(c.slate, c.cream, 0.55)
+  c.bg_dark = blend(c.bg, "#000000", 0.8)
 end
 
 local hl = {

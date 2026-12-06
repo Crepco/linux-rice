@@ -33,4 +33,4 @@ mkdir -p "$HOME/Pictures/Screenshots"   # screenshot binds save here
 
 echo
 echo "Done. Log out/in (or 'hyprctl reload') to apply."
-echo "Wallpaper is expected at ~/Pictures/wallpapers/wallpaper.png"
+echo "Put wallpapers (images, gifs, videos) in ~/Pictures/wallpapers and pick one with SUPER+SHIFT+W."

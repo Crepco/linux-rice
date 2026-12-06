@@ -54,3 +54,15 @@ vim.diagnostic.config({
         },
     },
 })
+
+-- wallpaper changed → quickshell sends SIGUSR1; reload the colours (and lualine's)
+au("Signal", {
+    group = group,
+    pattern = "SIGUSR1",
+    callback = function()
+        vim.schedule(function()
+            vim.cmd.colorscheme("yoake")
+            if package.loaded["lualine"] then pcall(vim.cmd, "Lazy reload lualine.nvim") end
+        end)
+    end,
+})
