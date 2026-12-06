@@ -60,15 +60,16 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
 hl.config({
     general = {
-        gaps_in  = 1,
-        gaps_out = 2,
+        -- Floating-tile look: breathing room between windows and screen edges
+        gaps_in  = 5,
+        gaps_out = { top = 6, right = 12, bottom = 12, left = 12 },
 
         border_size = 2,
 
-        -- Yoake border colors — peach / cream cloud gradient on slate
+        -- Yoake border — sunlit cloud gradient that slowly rotates (see borderangle anim)
         col = {
-            active_border   = { colors = { "rgba(e2aaa1ee)", "rgba(e9cdb0ee)" }, angle = 45 },
-            inactive_border = "rgba(4d4f63aa)",
+            active_border   = { colors = { "rgba(e2aaa1ff)", "rgba(e9cdb0ff)", "rgba(7a8ca8ff)" }, angle = 45 },
+            inactive_border = "rgba(4d4f6355)",
         },
 
         resize_on_border = true,
@@ -77,28 +78,36 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        rounding       = 16,
+        rounding_power = 3,   -- squircle corners
 
         screen_shader = "~/.config/hypr/shaders/vibrance.glsl",
 
         active_opacity   = 1.0,
-        inactive_opacity = 0.95,
+        inactive_opacity = 0.92,
+        dim_inactive     = true,
+        dim_strength     = 0.06,
 
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            enabled        = true,
+            range          = 28,
+            render_power   = 3,
+            offset         = { 0, 8 },
+            color          = 0x66000000,
+            color_inactive = 0x33000000,
         },
 
         blur = {
             enabled           = true,
-            size              = 6,
+            size              = 8,
             passes            = 3,
             new_optimizations = true,
             xray              = false,
-            vibrancy          = 0.1696,
+            noise             = 0.02,
+            contrast          = 1.05,
+            brightness        = 0.85,
+            vibrancy          = 0.2,
+            popups            = true,
         },
     },
 
@@ -117,6 +126,7 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
+        animate_manual_resizes  = true,
     },
 
     input = {
@@ -141,25 +151,30 @@ hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
 hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
-hl.curve("smoothSlide",    { type = "bezier", points = { {0.25, 0.46}, {0.45, 0.94} } })
+hl.curve("overshot",       { type = "bezier", points = { {0.05, 0.9},  {0.1, 1.08}  } })
+hl.curve("emphasized",     { type = "bezier", points = { {0.05, 0.7},  {0.1, 1}     } })
+hl.curve("menuIn",         { type = "bezier", points = { {0.1, 1},     {0, 1}       } })
+hl.curve("menuOut",        { type = "bezier", points = { {0.38, 0.04}, {1, 0.07}    } })
 
--- Animations
+-- Animations — windows pop in with a slight overshoot, workspaces glide + fade,
+-- popups (layers) slide down from the bar, the border gradient slowly spins.
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  bezier = "easeOutQuint", style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 3,    bezier = "smoothSlide",  style = "slide" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 3,    bezier = "smoothSlide",  style = "slide" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 3,    bezier = "smoothSlide",  style = "slide" })
+hl.animation({ leaf = "border",        enabled = true, speed = 5,    bezier = "emphasized" })
+hl.animation({ leaf = "borderangle",   enabled = true, speed = 60,   bezier = "linear",      style = "loop" })
+hl.animation({ leaf = "windows",       enabled = true, speed = 4.5,  bezier = "overshot" })
+hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.5,  bezier = "overshot",    style = "popin 80%" })
+hl.animation({ leaf = "windowsOut",    enabled = true, speed = 2.5,  bezier = "menuOut",     style = "popin 85%" })
+hl.animation({ leaf = "windowsMove",   enabled = true, speed = 4,    bezier = "emphasized",  style = "slide" })
+hl.animation({ leaf = "fadeIn",        enabled = true, speed = 2,    bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.6,  bezier = "almostLinear" })
+hl.animation({ leaf = "fade",          enabled = true, speed = 3,    bezier = "quick" })
+hl.animation({ leaf = "fadeDim",       enabled = true, speed = 4,    bezier = "almostLinear" })
+hl.animation({ leaf = "layersIn",      enabled = true, speed = 3,    bezier = "menuIn",      style = "slide top" })
+hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.6,  bezier = "menuOut",     style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 2,    bezier = "almostLinear" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.4,  bezier = "almostLinear" })
+hl.animation({ leaf = "workspaces",    enabled = true, speed = 4,    bezier = "emphasized",  style = "slidefade 15%" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "emphasized",  style = "slidefadevert 20%" })
 hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
 
 hl.gesture({
@@ -264,5 +279,21 @@ hl.layer_rule({
     name         = "quickshell-blur",
     match        = { namespace = "quickshell" },
     blur         = true,
-    ignore_alpha = 0.2,
+    ignore_alpha = 0.3,
+})
+
+-- Floating dialogs: centered, sensible size
+hl.window_rule({
+    name   = "float-dialogs",
+    match  = { class = "^(nm-connection-editor|blueman-manager|pavucontrol|org.pulseaudio.pavucontrol|nwg-displays)$" },
+    float  = true,
+    size   = { 900, 600 },
+    center = true,
+})
+
+-- Terminals & file managers get a touch of see-through
+hl.window_rule({
+    name    = "files-opacity",
+    match   = { class = "^(org.gnome.Nautilus|thunar)$" },
+    opacity = "0.94 0.88",
 })
