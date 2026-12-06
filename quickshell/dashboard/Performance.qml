@@ -75,8 +75,8 @@ ColumnLayout {
                     ctx.stroke()
                     ctx.lineTo(pt(data.length - 1)[0], h); ctx.lineTo(pt(0)[0], h); ctx.closePath()
                     const grad = ctx.createLinearGradient(0, 0, 0, h)
-                    grad.addColorStop(0, Qt.rgba(0.886, 0.667, 0.631, 0.35))
-                    grad.addColorStop(1, Qt.rgba(0.886, 0.667, 0.631, 0.0))
+                    grad.addColorStop(0, Theme.Yoake.alpha(Theme.Yoake.peach, 0.35))
+                    grad.addColorStop(1, Theme.Yoake.alpha(Theme.Yoake.peach, 0.0))
                     ctx.fillStyle = grad
                     ctx.fill()
                 }

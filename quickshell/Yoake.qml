@@ -1,28 +1,69 @@
 pragma Singleton
 import QtQuick
+import Quickshell
+import Quickshell.Io
 
-QtObject {
-    // Yoake (夜明け) palette — twilight train at the coast
-    readonly property color bg:        "#20202F"
-    readonly property color surface:   "#363849"
-    readonly property color surfaceAlt:"#2A2A3C"
-    readonly property color border:    "#4D4F63"
-    readonly property color borderMid: "#6F7288"
+// Yoake (夜明け) palette. Colours follow the wallpaper: scripts/wallpaper.py
+// writes ~/.cache/yoake/theme.json and every colour here eases to the new value.
+// The literals below are the original palette, used until a theme exists.
+Singleton {
+    id: root
 
-    readonly property color fg:        "#E9CDB0"
-    readonly property color fgDim:     "#C5B8AB"
-    readonly property color muted:     "#9E8C9C"
+    readonly property string themePath: Quickshell.env("HOME") + "/.cache/yoake/theme.json"
+    property var theme: null
+    readonly property var c: theme?.colors ?? ({})
+
+    // current wallpaper (for the background, lock screen, picker)
+    readonly property string wallpaper: theme?.wallpaper ?? (Quickshell.env("HOME") + "/Pictures/wallpapers/wallpaper.png")
+    readonly property string wallKind: theme?.kind ?? "image"
+    readonly property string wallStill: theme?.still ?? wallpaper
+
+    FileView {
+        path: root.themePath
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { try { root.theme = JSON.parse(text()) } catch (e) { console.warn("theme.json:", e) } }
+    }
+
+    property color bg:         c.bg         ?? "#20202F"
+    property color surface:    c.surface    ?? "#363849"
+    property color surfaceAlt: c.surfaceAlt ?? "#2A2A3C"
+    property color border:     c.border     ?? "#4D4F63"
+    property color borderMid:  c.borderMid  ?? "#6F7288"
+
+    property color fg:         c.fg         ?? "#E9CDB0"
+    property color fgDim:      c.fgDim      ?? "#C5B8AB"
+    property color muted:      c.muted      ?? "#9E8C9C"
 
     // Accents
-    readonly property color peach:     "#E2AAA1"  // primary — sunlit cloud
-    readonly property color peachHi:   "#EBBDA5"
-    readonly property color cream:     "#E9CDB0"  // secondary — cloud highlight
-    readonly property color mauve:     "#9E8C9C"  // tertiary
-    readonly property color slateBlue: "#7A8CA8"
-    readonly property color sage:      "#90A89C"
-    readonly property color teal:      "#8AA0A0"
-    readonly property color purple:    "#9E8C9C"
-    readonly property color rose:      "#C08080"  // for error / critical
+    property color peach:      c.peach      ?? "#E2AAA1"  // primary
+    property color peachHi:    c.peachHi    ?? "#EBBDA5"
+    property color cream:      c.cream      ?? "#E9CDB0"  // secondary
+    property color mauve:      c.mauve      ?? "#9E8C9C"  // tertiary
+    property color slateBlue:  c.slateBlue  ?? "#7A8CA8"
+    property color sage:       c.sage       ?? "#90A89C"
+    property color teal:       c.teal       ?? "#8AA0A0"
+    property color purple:     c.purple     ?? "#9E8C9C"
+    property color rose:       c.rose       ?? "#C08080"  // error / critical
+
+    // ease every colour when the wallpaper changes
+    Behavior on bg         { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on surface    { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on surfaceAlt { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on border     { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on borderMid  { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on fg         { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on fgDim      { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on muted      { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on peach      { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on peachHi    { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on cream      { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on mauve      { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on slateBlue  { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on sage       { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on teal       { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on purple     { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+    Behavior on rose       { ColorAnimation { duration: 600; easing.type: Easing.InOutQuad } }
 
     // Shape tokens
     readonly property int radiusSm: 8
@@ -30,6 +71,18 @@ QtObject {
     readonly property int radiusLg: 18
     readonly property int radiusXl: 24
 
-    // Alphas (commonly used)
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
+
+    // ── wallpaper switching ──
+    property bool switching: false
+    function setWallpaper(path) {
+        if (switching) return
+        switching = true
+        setProc.command = [Quickshell.env("HOME") + "/.config/quickshell/scripts/wallpaper.py", "set", path]
+        setProc.running = true
+    }
+    Process {
+        id: setProc
+        onExited: root.switching = false
+    }
 }

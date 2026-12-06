@@ -24,7 +24,7 @@ Item {
     anchors.fill: parent
 
     readonly property string user: Quickshell.env("USER") || "user"
-    readonly property string wallpaper: "file:///home/crepco/Pictures/wallpapers/wallpaper.png"
+    readonly property string wallpaper: "file://" + Theme.Yoake.wallStill
 
     // ── clock state ──
     property var now: new Date()

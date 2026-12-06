@@ -13,8 +13,11 @@ import "launcher"
 import "lock"
 import "osd"
 import "controls"
+import "wallpaper"
 
 ShellRoot {
+    Background {}
+    Picker {}
     Bar {}
     PopupList {}
     Launcher {}
