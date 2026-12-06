@@ -16,6 +16,7 @@ Scope {
     property string status: ""
     property bool authError: false
     property bool pamReady: false  // true once PAM has prompted
+    signal clearRequested()
 
     function lock() {
         input_ = ""; status = ""; authError = false; pamReady = false
@@ -37,7 +38,9 @@ Scope {
 
     IpcHandler {
         target: "lock"
-        function activate() { root.lock() }
+        function activate(): void { root.lock() }
+        // Look at the design without locking anything: qs ipc call lock preview
+        function preview(): void { root.previewOn = !root.previewOn }
     }
 
     PamContext {
@@ -58,7 +61,7 @@ Scope {
             } else {
                 root.authError = true
                 root.status = "wrong"
-                hiddenInput.text = ""   // also clears input_; stale text would prefix the next attempt
+                root.clearRequested()   // also clears input_; stale text would prefix the next attempt
                 resetTimer.start()
             }
         }
@@ -66,7 +69,7 @@ Scope {
         onError: (err) => {
             root.authError = true
             root.status = "auth error"
-            hiddenInput.text = ""
+            root.clearRequested()
             resetTimer.start()
         }
     }
@@ -89,134 +92,40 @@ Scope {
 
         WlSessionLockSurface {
             color: "#000000"
+            LockContent { ctx: root }
+        }
+    }
 
-            Image {
-                anchors.fill: parent
-                source: "file:///home/crepco/Pictures/wallpapers/wallpaper.png"
-                fillMode: Image.PreserveAspectCrop
-                opacity: 0.65
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                color: Qt.rgba(0.04, 0.04, 0.10, 0.55)
-            }
-
-            ColumnLayout {
-                anchors.centerIn: parent
-                spacing: 14
-                width: 380
-
-                RowLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    spacing: 8
-                    Text {
-                        id: hourText
-                        text: "00"
-                        color: Theme.Yoake.peach
-                        font.family: Theme.Fonts.family
-                        font.pixelSize: 120
-                        font.weight: Font.Bold
-                    }
-                    Text {
-                        text: ":"
-                        color: Theme.Yoake.cream
-                        font.family: Theme.Fonts.family
-                        font.pixelSize: 100
-                    }
-                    Text {
-                        id: minuteText
-                        text: "00"
-                        color: Theme.Yoake.cream
-                        font.family: Theme.Fonts.family
-                        font.pixelSize: 120
-                        font.weight: Font.Bold
-                    }
-                }
-
-                Text {
-                    id: dateText
-                    text: ""
-                    color: Theme.Yoake.fgDim
-                    font.family: Theme.Fonts.family
-                    font.pixelSize: 18
-                    Layout.alignment: Qt.AlignHCenter
-                }
-
-                Item { Layout.preferredHeight: 30 }
-
-                Text {
-                    text: "⚡ " + (Quickshell.env("USER") || "user")
-                    color: Theme.Yoake.mauve
-                    font.family: Theme.Fonts.family
-                    font.pixelSize: 22
-                    Layout.alignment: Qt.AlignHCenter
-                }
-
-                Rectangle {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.preferredWidth: 300
-                    Layout.preferredHeight: 50
-                    radius: 8
-                    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.7)
-                    border.color: root.authError ? Theme.Yoake.rose : Theme.Yoake.peach
-                    border.width: 2
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: root.status !== "" ? root.status : (
-                            root.input_.length === 0 ? "" : "•".repeat(root.input_.length)
-                        )
-                        color: root.input_.length === 0 ? Theme.Yoake.muted : Theme.Yoake.fg
-                        font.family: Theme.Fonts.family
-                        font.pixelSize: 22
-                    }
-                }
-            }
-
-            Timer {
-                interval: 1000; running: true; repeat: true; triggeredOnStart: true
-                onTriggered: {
-                    const now = new Date()
-                    const h = now.getHours()
-                    hourText.text = String(h % 12 || 12).padStart(2, '0')
-                    minuteText.text = String(now.getMinutes()).padStart(2, '0')
-                    const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat']
-                    const months = ['January','February','March','April','May','June','July','August','September','October','November','December']
-                    dateText.text = days[now.getDay()] + ", " + now.getDate() + " " + months[now.getMonth()]
-                                  + "  ·  " + (h >= 12 ? "PM" : "AM")
-                }
-            }
-
-            TextInput {
-                id: hiddenInput
-                anchors.fill: parent
-                color: "transparent"
-                opacity: 0
-                focus: true
-                echoMode: TextInput.Password
-
-                Component.onCompleted: Qt.callLater(forceActiveFocus)
-
-                onTextChanged: root.input_ = text
-
-                Keys.onPressed: (event) => {
-                    if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                        root.submit()
-                        event.accepted = true
-                    } else if (event.key === Qt.Key_Backspace && root.status === "wrong") {
-                        // Clear error state immediately on retype
-                        root.status = ""
-                        root.authError = false
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.ArrowCursor
-                    onClicked: hiddenInput.forceActiveFocus()
-                }
-            }
+    // ── Preview (no session lock, no PAM) ──
+    property bool previewOn: false
+    QtObject {
+        id: fakeCtx
+        property string input_: ""
+        property string status: ""
+        property bool authError: false
+        signal clearRequested()
+        function submit() {
+            if (!input_) return
+            status = "checking…"
+            fakeTimer.start()
+        }
+    }
+    Timer {
+        id: fakeTimer
+        interval: 700
+        onTriggered: { fakeCtx.status = "wrong"; fakeCtx.authError = true; fakeCtx.clearRequested() }
+    }
+    LazyLoader {
+        active: root.previewOn
+        PanelWindow {
+            screen: Quickshell.screens[0]
+            anchors { top: true; left: true; right: true; bottom: true }
+            exclusionMode: ExclusionMode.Ignore
+            WlrLayershell.namespace: "quickshell-lockpreview"
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+            color: "#000000"
+            LockContent { ctx: fakeCtx; preview: true; onExitPreview: root.previewOn = false }
         }
     }
 }
