@@ -8,7 +8,7 @@ Rectangle {
     id: root
     height: 26
     implicitWidth: row.implicitWidth + 24
-    radius: 13
+    radius: 6
     color: ma.containsMouse || Theme.Controls.open === "clock"
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
 

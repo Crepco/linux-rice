@@ -231,7 +231,7 @@ ColumnLayout {
                     spacing: 10
                     Rectangle {
                         Layout.preferredWidth: 36; Layout.preferredHeight: 36
-                        radius: 18
+                        radius: 10
                         color: row.modelData.connected ? Theme.Yoake.slateBlue : Theme.Yoake.surface
                         Text {
                             anchors.centerIn: parent

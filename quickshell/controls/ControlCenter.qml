@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import "../" as Theme
+import "../dashboard"
 
 // Control center — quick tiles + sliders, with Wi-Fi / Bluetooth sub pages
 // that slide in. Page comes from Theme.Controls.page.
@@ -234,20 +235,9 @@ Item {
             }
 
             // ── Now playing (only when something is playing) ──
-            Rectangle {
+            MiniPlayer {
                 Layout.fillWidth: true
-                visible: media.player !== null
-                implicitHeight: media.implicitHeight + 24
-                radius: Theme.Yoake.radiusLg
-                color: Theme.Yoake.surfaceAlt
-                border.width: 1
-                border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
-                MediaCard {
-                    id: media
-                    anchors.left: parent.left; anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.margins: 12
-                }
+                visible: Theme.Media.player !== null
             }
 
             // ── Footer ──

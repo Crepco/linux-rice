@@ -29,7 +29,7 @@ Scope {
             screen: modelData
 
             anchors { top: true; right: true }
-            margins.top: 52
+            margins.top: 46
             margins.right: 12
 
             // Fixed-size, transparent area where popups stack

@@ -12,7 +12,7 @@ Rectangle {
     signal tapped()
 
     implicitWidth: size; implicitHeight: size
-    radius: size / 2
+    radius: Math.round(size * 0.3)
     color: filled ? Theme.Yoake.alpha(accent, ma.containsMouse ? 0.30 : 0.18)
          : ma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
     border.width: 1

@@ -3,3 +3,6 @@ singleton Fonts 1.0 Fonts.qml
 singleton Controls 1.0 Controls.qml
 singleton Brightness 1.0 Brightness.qml
 singleton Net 1.0 Net.qml
+singleton Weather 1.0 Weather.qml
+singleton SysStats 1.0 SysStats.qml
+singleton Media 1.0 Media.qml

@@ -29,7 +29,7 @@ Item {
     Rectangle {
         id: track
         anchors.fill: parent
-        radius: height / 2
+        radius: 10
         color: Theme.Yoake.surfaceAlt
         border.width: 1
         border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
@@ -39,7 +39,7 @@ Item {
             id: fill
             height: parent.height
             width: Math.max(parent.height, parent.width * root.frac)
-            radius: height / 2
+            radius: 10
             color: root.dimmed ? Theme.Yoake.borderMid : root.accent
             Behavior on width { enabled: !ma.pressed; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
             Behavior on color { ColorAnimation { duration: 160 } }

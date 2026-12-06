@@ -1,87 +1,140 @@
 import QtQuick
+import QtQuick.Shapes
 import "../" as Theme
 
-// Dynamic-island style bar pill. Collapsed it hugs its header (the bar row);
-// when `expanded` it morphs — width, height and corner radius spring out —
-// into a panel that shows `panel` below the header. The header never moves:
+// Dynamic island hanging from the top screen edge (notch-style): square top
+// corners flush with the edge, small inward-curved fillets where it meets the
+// edge, rounded bottom corners. When `expanded` it drops down — width, height
+// and bottom radius spring out — revealing `panel` under the header.
 //   side -1 → grows rightwards, 0 → grows both ways, 1 → grows leftwards.
-Rectangle {
+Item {
     id: isl
 
     property int side: 0
+    property bool flush: false      // glued to the screen corner on its `side`
     property bool expanded: false
     property int expandedWidth: 400
     property Component panel: null
     default property alias header: headerHolder.data
 
+    // Concentric bottom corners: inner pills are 26px tall / 6px radius, so the
+    // outer radius is always 6 + inset. Inset grows as the island opens.
+    readonly property real innerRadius: 6
+    property real inset: expanded ? 11 : 4
+    Behavior on inset { NumberAnimation { duration: isl.expanded ? 260 : 200; easing.type: Easing.OutCubic } }
+    readonly property real fillet: 10
+    readonly property color fill: Theme.Yoake.alpha(Theme.Yoake.bg, expanded ? 0.92 : 0.85)
+
     readonly property real headerW: headerHolder.children.length ? headerHolder.children[0].implicitWidth : 0
-    readonly property real collapsedW: headerW + 8   // 4px inset each side = concentric with 13px inner pills
+    readonly property real collapsedW: headerW + 8
     readonly property real bodyW: expandedWidth - 32
 
-    // keep the body alive while collapsing so it can fade out
     property bool _alive: false
     onExpandedChanged: if (expanded) _alive = true; else aliveTimer.restart()
     Timer { id: aliveTimer; interval: 240; onTriggered: isl._alive = isl.expanded }
 
-    // Concentric corners: inner pills are 26px tall / 13px radius, so the outer
-    // radius is always 13 + inset. Inset (and with it the radius) grows as the
-    // island opens, so header pills stay concentric through the whole morph.
-    property real inset: expanded ? 11 : 4
-    Behavior on inset { NumberAnimation { duration: isl.expanded ? 260 : 200; easing.type: Easing.OutCubic } }
-    readonly property real headerY: inset - 4   // header row is 34 tall with 26px pills centered
-
-    y: 8
+    y: 0
     width: expanded ? Math.max(expandedWidth, collapsedW) : collapsedW
-    height: expanded ? headerY + 34 + 10 + (body.item ? body.item.implicitHeight : 0) + 18 : 34
-    radius: 13 + inset
-    color: Theme.Yoake.alpha(Theme.Yoake.bg, expanded ? 0.9 : 0.78)
-    border.color: Theme.Yoake.alpha(Theme.Yoake.peach, expanded ? 0.28 : 0.16)
-    border.width: 1
-    clip: true
+    height: expanded ? 34 + 10 + (body.item ? body.item.implicitHeight : 0) + 20 : 34
 
-    // springy morph: overshoot on open, softer settle on close
-    Behavior on width  { NumberAnimation { duration: isl.expanded ? 300 : 210; easing.type: isl.expanded ? Easing.OutBack : Easing.OutCubic; easing.overshoot: 1.0 } }
-    Behavior on height { NumberAnimation { duration: isl.expanded ? 320 : 210; easing.type: isl.expanded ? Easing.OutBack : Easing.OutCubic; easing.overshoot: 0.8 } }
-    Behavior on color  { ColorAnimation { duration: 160 } }
+    // drop: height bounces at the bottom, width settles a touch quicker
+    Behavior on width  { NumberAnimation { duration: isl.expanded ? 280 : 200; easing.type: Easing.OutCubic } }
+    Behavior on height { NumberAnimation { duration: isl.expanded ? 380 : 220; easing.type: isl.expanded ? Easing.OutBack : Easing.InOutCubic; easing.overshoot: 1.3 } }
 
-    // swallow clicks inside the expanded island (so the click-away catcher doesn't fire)
-    MouseArea { anchors.fill: parent; enabled: isl.expanded }
-
-    // ── header (bar content) — pinned where it sits in the bar ──
-    Item {
-        id: headerHolder
-        y: isl.headerY
-        height: 34
-        width: isl.headerW
-        x: isl.side < 0 ? isl.inset
-         : isl.side > 0 ? isl.width - width - isl.inset
-         : (isl.width - width) / 2
-    }
-
-    // ── divider + panel body ──
+    // ── body ──
     Rectangle {
-        x: 18; y: isl.headerY + 40
-        width: isl.width - 36; height: 1
-        color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.14)
-        opacity: body.opacity
+        id: bg
+        anchors.fill: parent
+        color: isl.fill
+        topLeftRadius: 0
+        topRightRadius: 0
+        bottomLeftRadius: isl.flush && isl.side < 0 ? 0 : isl.innerRadius + isl.inset
+        bottomRightRadius: isl.flush && isl.side > 0 ? 0 : isl.innerRadius + isl.inset
+        clip: true
+        Behavior on color { ColorAnimation { duration: 160 } }
+
+        // swallow clicks inside the expanded island (so the click-away catcher doesn't fire)
+        MouseArea { anchors.fill: parent; enabled: isl.expanded }
+
+        Item {
+            id: headerHolder
+            y: 0
+            height: 34
+            width: isl.headerW
+            x: isl.side < 0 ? isl.inset
+             : isl.side > 0 ? isl.width - width - isl.inset
+             : (isl.width - width) / 2
+        }
+
+        Rectangle {
+            x: 18; y: 40
+            width: isl.width - 36; height: 1
+            color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.14)
+            opacity: body.opacity
+        }
+
+        Loader {
+            id: body
+            y: 34 + 10
+            width: isl.bodyW
+            x: isl.side < 0 ? 16
+             : isl.side > 0 ? isl.width - width - 16
+             : (isl.width - width) / 2
+            active: isl._alive && isl.panel !== null
+            sourceComponent: isl.panel
+
+            opacity: isl.expanded ? 1 : 0
+            Behavior on opacity { NumberAnimation { duration: isl.expanded ? 220 : 100; easing.type: Easing.OutCubic } }
+            // content falls in from above with the drop
+            transform: Translate {
+                y: isl.expanded ? 0 : -18
+                Behavior on y { NumberAnimation { duration: 340; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+            }
+        }
     }
 
-    Loader {
-        id: body
-        y: isl.headerY + 34 + 10
-        width: isl.bodyW
-        x: isl.side < 0 ? 16
-         : isl.side > 0 ? isl.width - width - 16
-         : (isl.width - width) / 2
-        active: isl._alive && isl.panel !== null
-        sourceComponent: isl.panel
-
-        opacity: isl.expanded ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: isl.expanded ? 200 : 100; easing.type: Easing.OutCubic } }
-        // content drifts in slightly as the island opens
-        transform: Translate {
-            y: isl.expanded ? 0 : -10
-            Behavior on y { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
+    // ── inward fillets joining the screen edges ──
+    // top-left (hidden when flush against the left edge)
+    Shape {
+        visible: !(isl.flush && isl.side < 0)
+        x: -isl.fillet; y: 0
+        width: isl.fillet; height: isl.fillet
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            fillColor: isl.fill; strokeWidth: -1
+            PathSvg { path: `M0 0 H${isl.fillet} V${isl.fillet} A${isl.fillet} ${isl.fillet} 0 0 0 0 0 Z` }
+        }
+    }
+    // top-right (hidden when flush against the right edge)
+    Shape {
+        visible: !(isl.flush && isl.side > 0)
+        x: isl.width; y: 0
+        width: isl.fillet; height: isl.fillet
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            fillColor: isl.fill; strokeWidth: -1
+            PathSvg { path: `M0 0 H${isl.fillet} A${isl.fillet} ${isl.fillet} 0 0 0 0 ${isl.fillet} Z` }
+        }
+    }
+    // under a corner-flush island: curve down into the left / right screen edge
+    Shape {
+        visible: isl.flush && isl.side < 0
+        x: 0; y: isl.height
+        width: isl.fillet; height: isl.fillet
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            fillColor: isl.fill; strokeWidth: -1
+            PathSvg { path: `M0 0 H${isl.fillet} A${isl.fillet} ${isl.fillet} 0 0 0 0 ${isl.fillet} Z` }
+        }
+    }
+    Shape {
+        visible: isl.flush && isl.side > 0
+        x: isl.width - isl.fillet; y: isl.height
+        width: isl.fillet; height: isl.fillet
+        preferredRendererType: Shape.CurveRenderer
+        ShapePath {
+            fillColor: isl.fill; strokeWidth: -1
+            PathSvg { path: `M0 0 H${isl.fillet} V${isl.fillet} A${isl.fillet} ${isl.fillet} 0 0 0 0 0 Z` }
         }
     }
 }

@@ -11,7 +11,7 @@ Rectangle {
     id: root
     Layout.preferredHeight: 26
     implicitWidth: row.implicitWidth + 20
-    radius: 13
+    radius: 6
     color: ma.containsMouse || Theme.Controls.open === "cc"
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.16) : Theme.Yoake.alpha(Theme.Yoake.surface, 0.55)
     Behavior on color { ColorAnimation { duration: 150 } }

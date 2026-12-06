@@ -110,8 +110,12 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: parent.height * 0.13 + (1 - root.intro) * 30
         opacity: root.intro
-        spacing: -48
+        spacing: 0
 
+        // hour + minute tightly stacked (negative spacing only here)
+        ColumnLayout {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: -48
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: root.hh
@@ -132,9 +136,10 @@ Item {
             layer.enabled: true
             layer.effect: MultiEffect { shadowEnabled: true; shadowColor: "#80000000"; shadowBlur: 0.8; shadowVerticalOffset: 6 }
         }
+        }
         Text {
             Layout.alignment: Qt.AlignHCenter
-            Layout.topMargin: 56
+            Layout.topMargin: 6
             text: root.dateStr.toUpperCase()
             color: Theme.Yoake.fgDim
             font.family: Theme.Fonts.family
@@ -151,7 +156,7 @@ Item {
             Layout.topMargin: 22
             implicitWidth: mediaRow.implicitWidth + 28
             implicitHeight: 44
-            radius: 22
+            radius: 12
             color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.55)
             border.width: 1
             border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.2)
@@ -228,7 +233,7 @@ Item {
             Layout.topMargin: 4
             Layout.preferredWidth: 320
             Layout.preferredHeight: 52
-            radius: 26
+            radius: 16
             color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.6)
             border.width: 1
             border.color: root.ctx.authError ? Theme.Yoake.rose
@@ -275,7 +280,7 @@ Item {
                 Repeater {
                     model: Math.min(root.ctx.input_.length, 18)
                     Rectangle {
-                        width: 9; height: 9; radius: 4.5
+                        width: 9; height: 9; radius: 2.5
                         color: Theme.Yoake.cream
                         scale: 0
                         Component.onCompleted: scale = 1
@@ -289,7 +294,7 @@ Item {
                 anchors.right: parent.right
                 anchors.rightMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
-                width: 40; height: 40; radius: 20
+                width: 40; height: 40; radius: 11
                 color: root.ctx.input_.length > 0 ? Theme.Yoake.peach : Theme.Yoake.alpha(Theme.Yoake.fg, 0.08)
                 Behavior on color { ColorAnimation { duration: 160 } }
                 Text {
@@ -359,7 +364,7 @@ Item {
         property color tint: Theme.Yoake.fg
         implicitWidth: lbl.implicitWidth + 24
         implicitHeight: 32
-        radius: 16
+        radius: 10
         color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.5)
         border.width: 1
         border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.18)

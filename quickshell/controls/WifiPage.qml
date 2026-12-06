@@ -159,7 +159,7 @@ ColumnLayout {
 
                             Rectangle {
                                 Layout.preferredWidth: 36; Layout.preferredHeight: 36
-                                radius: 18
+                                radius: 10
                                 color: row.modelData.active ? Theme.Yoake.peach : Theme.Yoake.surface
                                 Text {
                                     anchors.centerIn: parent

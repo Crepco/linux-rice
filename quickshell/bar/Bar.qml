@@ -5,6 +5,7 @@ import Quickshell.Wayland
 import "../" as Theme
 import "../controls"
 import "../launcher"
+import "../dashboard"
 
 // Three dynamic islands. Click one and it morphs into its panel:
 //   left   — Arch + workspaces   → app launcher
@@ -12,6 +13,7 @@ import "../launcher"
 //   right  — cpu/mem + status    → control center (Wi-Fi / Bluetooth / displays)
 // The window covers the screen but only takes input on the islands, except
 // while one is open — then a click anywhere else closes it.
+// (Frame.qml / Drawer.qml hold the alternative Caelestia-style frame, unused.)
 Scope {
     Variants {
         model: Quickshell.screens
@@ -35,7 +37,7 @@ Scope {
             WlrLayershell.keyboardFocus: !anyOpen ? WlrKeyboardFocus.None
                 : which === "launcher" ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand
             exclusionMode: ExclusionMode.Normal
-            exclusiveZone: 46
+            exclusiveZone: 38
 
             mask: Region {
                 item: win.anyOpen ? catcher : null
@@ -44,7 +46,6 @@ Scope {
                 Region { item: right }
             }
 
-            // click-away + Esc
             Item {
                 id: catcher
                 anchors.fill: parent
@@ -58,17 +59,16 @@ Scope {
             Island {
                 id: left
                 side: -1
+                flush: true
                 anchors.left: parent.left
-                anchors.leftMargin: 12
                 expanded: win.here && win.which === "launcher"
                 expandedWidth: 640
                 panel: Component { LauncherView {} }
                 RowLayout {
                     height: 34
-                    spacing: 10
+                    spacing: 6
                     ArchMenu {}
                     Workspaces {}
-                    Item { implicitWidth: 2 }   // breathing room after the dots
                 }
             }
 
@@ -77,8 +77,8 @@ Scope {
                 side: 0
                 anchors.horizontalCenter: parent.horizontalCenter
                 expanded: win.here && win.which === "clock"
-                expandedWidth: 580
-                panel: Component { ClockPanel {} }
+                expandedWidth: 820
+                panel: Component { Dashboard {} }
                 Item {
                     implicitWidth: clock.implicitWidth
                     height: 34
@@ -89,8 +89,8 @@ Scope {
             Island {
                 id: right
                 side: 1
+                flush: true
                 anchors.right: parent.right
-                anchors.rightMargin: 12
                 expanded: win.here && (win.which === "cc" || win.which === "monitors")
                 expandedWidth: win.which === "monitors" ? 360 : 412
                 panel: win.which === "monitors" ? monitorsC : ccC
@@ -99,7 +99,7 @@ Scope {
                 RowLayout {
                     height: 34
                     spacing: 6
-                    Item { implicitWidth: 2 }   // leading room before the cpu text
+                    Item { implicitWidth: 2 }
                     Cpu {}
                     Mem {}
                     Separator {}

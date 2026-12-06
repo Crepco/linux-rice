@@ -4,63 +4,88 @@ import Quickshell
 import Quickshell.Hyprland
 import "../" as Theme
 
-// Dot/pill workspace indicator: the active workspace is an elongated pill that
-// stretches; occupied workspaces are dots; empty ones are dim dots.
+// Numbered workspace squares with a sliding active indicator.
+//   active → filled peach square, occupied → number, empty → dim dot.
+// Scroll to cycle workspaces.
 Item {
     id: root
-
-    Layout.preferredHeight: 22
-    implicitWidth: dots.implicitWidth
-    implicitHeight: 10
+    Layout.preferredHeight: 26
+    implicitWidth: row.implicitWidth
+    implicitHeight: 26
 
     readonly property int activeWs: Hyprland.focusedWorkspace?.id ?? 1
+    readonly property int cell: 26
+    readonly property int gap: 2
 
     function occupied(id) {
         const ws = Hyprland.workspaces.values.find(w => w.id === id)
         return ws ? (ws.lastIpcObject?.windows ?? 0) > 0 : false
     }
-
-    // How many to show: at least 5, growing to cover the highest occupied/active.
     function shownCount() {
         let n = Math.max(5, root.activeWs)
         for (const w of Hyprland.workspaces.values)
             if (w.id > n && w.id <= 10) n = w.id
         return n
     }
+    function go(id) { Hyprland.dispatch("hl.dsp.focus({ workspace = " + id + " })") }
 
-    RowLayout {
-        id: dots
-        anchors.centerIn: parent
-        spacing: 6
+    // sliding indicator
+    Rectangle {
+        y: 0
+        width: root.cell; height: root.cell
+        radius: 6
+        x: (root.activeWs - 1) * (root.cell + root.gap)
+        color: Theme.Yoake.peach
+        Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+    }
 
+    Row {
+        id: row
+        y: 0
+        spacing: root.gap
         Repeater {
             model: root.shownCount()
-
-            Rectangle {
-                id: dot
+            Item {
+                id: cellItem
                 required property int index
                 readonly property int wsId: index + 1
                 readonly property bool active: root.activeWs === wsId
-                readonly property bool isOccupied: root.occupied(wsId)
+                readonly property bool busy: root.occupied(wsId)
+                width: root.cell; height: root.cell
 
-                Layout.alignment: Qt.AlignVCenter
-                implicitWidth: active ? 22 : 8
-                implicitHeight: 8
-                radius: 4
-                color: active ? Theme.Yoake.peach
-                     : isOccupied ? Theme.Yoake.cream
-                     : Theme.Yoake.alpha(Theme.Yoake.fg, 0.28)
-
-                Behavior on implicitWidth { Anim {} }
-                Behavior on color { ColorAnimation { duration: 220 } }
-
-                MouseArea {
+                Rectangle {
                     anchors.fill: parent
-                    anchors.margins: -4
+                    radius: 6
+                    color: ma.containsMouse && !cellItem.active ? Theme.Yoake.alpha(Theme.Yoake.fg, 0.08) : "transparent"
+                }
+                Text {
+                    anchors.centerIn: parent
+                    visible: cellItem.active || cellItem.busy
+                    text: cellItem.wsId
+                    color: cellItem.active ? Theme.Yoake.bg : Theme.Yoake.cream
+                    font.family: Theme.Fonts.family
+                    font.pixelSize: Theme.Fonts.sizeSm
+                    font.weight: cellItem.active ? Font.Bold : Font.Medium
+                    Behavior on color { ColorAnimation { duration: 180 } }
+                }
+                Rectangle {
+                    anchors.centerIn: parent
+                    visible: !cellItem.active && !cellItem.busy
+                    width: 5; height: 5; radius: 2.5
+                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.3)
+                }
+                MouseArea {
+                    id: ma
+                    anchors.fill: parent
+                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + dot.wsId + " })")
+                    onClicked: root.go(cellItem.wsId)
                 }
             }
         }
+    }
+
+    WheelHandler {
+        onWheel: e => root.go(e.angleDelta.y > 0 ? Math.max(1, root.activeWs - 1) : Math.min(10, root.activeWs + 1))
     }
 }

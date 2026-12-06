@@ -16,7 +16,7 @@ Rectangle {
     signal opened()
 
     implicitHeight: 60
-    radius: Theme.Yoake.radiusLg
+    radius: 12
     color: active ? accent : (mainMa.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt)
     border.width: 1
     border.color: active ? Qt.lighter(accent, 1.1) : Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
@@ -35,7 +35,7 @@ Rectangle {
 
         Rectangle {
             Layout.preferredWidth: 36; Layout.preferredHeight: 36
-            radius: 18
+            radius: 10
             color: root.active ? Theme.Yoake.alpha(Theme.Yoake.bg, 0.16) : Theme.Yoake.alpha(root.accent, 0.14)
             Text {
                 anchors.centerIn: parent

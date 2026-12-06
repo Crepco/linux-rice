@@ -78,7 +78,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 56
-            radius: Theme.Yoake.radiusLg
+            radius: 10
             color: Theme.Yoake.alpha(Theme.Yoake.surface, 0.7)
             border.width: 1
             border.color: queryInput.activeFocus ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.55) : Theme.Yoake.border
@@ -163,7 +163,7 @@ Item {
             highlightFollowsCurrentItem: true
             highlightMoveDuration: 140
             highlight: Rectangle {
-                radius: Theme.Yoake.radiusMd + 2
+                radius: 8
                 color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.16)
                 border.width: 1
                 border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)

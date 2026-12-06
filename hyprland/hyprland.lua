@@ -46,6 +46,9 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+-- India time for everything Hyprland launches (system clock is UTC until
+-- `sudo timedatectl set-timezone Asia/Kolkata` is run)
+hl.env("TZ", "Asia/Kolkata")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- Icon theme for the Quickshell launcher/notifications (Qt can't find one on its own)
@@ -78,8 +81,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 16,
-        rounding_power = 3,   -- squircle corners
+        rounding       = 12,
+        rounding_power = 2.5,
 
         screen_shader = "~/.config/hypr/shaders/vibrance.glsl",
 

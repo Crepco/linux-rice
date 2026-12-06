@@ -7,7 +7,7 @@ Rectangle {
     id: root
     Layout.preferredHeight: 26
     implicitWidth: 26
-    radius: 13
+    radius: 6
     color: ma.containsMouse || Theme.Controls.open === "power"
          ? Theme.Yoake.alpha(Theme.Yoake.rose, 0.22) : "transparent"
 

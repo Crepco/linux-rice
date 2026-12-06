@@ -7,8 +7,8 @@ import "../" as Theme
 Rectangle {
     id: root
     Layout.preferredHeight: 26
-    implicitWidth: 34
-    radius: 13
+    implicitWidth: 32
+    radius: 6
     color: ma.containsMouse || Theme.Controls.open === "launcher"
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
 
