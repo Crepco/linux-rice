@@ -2,10 +2,12 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
 import Quickshell.Services.UPower
+import Quickshell.Services.Pipewire
 import "../" as Theme
 
-// Hover card under the clock island: what's playing + a line of quick stats.
-// Click the clock (or the card) for the full dashboard.
+// Hover card under the clock island: what's playing (skip, seek by clicking the
+// bar), volume (slider, or scroll anywhere on the card) and a line of quick stats.
+// Click the clock for the full dashboard.
 ColumnLayout {
     id: root
     spacing: 10
@@ -16,6 +18,22 @@ ColumnLayout {
     readonly property real batPct: (bat?.percentage ?? 0) * 100
     readonly property bool charging: bat?.state === UPowerDeviceState.Charging
                                   || bat?.state === UPowerDeviceState.FullyCharged
+
+    readonly property var sink: Pipewire.defaultAudioSink
+    readonly property real vol: (sink?.audio?.volume ?? 0) * 100
+    readonly property bool muted: sink?.audio?.muted ?? false
+    PwObjectTracker { objects: root.sink ? [root.sink] : [] }
+    function setVol(v) {
+        if (!sink) return
+        sink.audio.volume = Math.max(0, Math.min(100, v)) / 100
+        if (muted && v > 0) sink.audio.muted = false
+    }
+
+    // scroll anywhere on the card for volume (the island's own MouseArea sits underneath)
+    WheelHandler {
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+        onWheel: e => root.setVol(root.vol + (e.angleDelta.y > 0 ? 5 : -5))
+    }
 
     // ── now playing ──
     RowLayout {
@@ -67,6 +85,7 @@ ColumnLayout {
             }
             // progress
             Item {
+                id: bar
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 implicitHeight: 4
@@ -78,6 +97,16 @@ ColumnLayout {
                     color: Theme.Yoake.peach
                     Behavior on width { NumberAnimation { duration: 400 } }
                 }
+                // click / drag to seek (taller hit area than the 4px bar)
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.topMargin: -6; anchors.bottomMargin: -6
+                    cursorShape: Qt.PointingHandCursor
+                    enabled: Theme.Media.player?.canSeek ?? false
+                    function seek(x) { Theme.Media.player.position = Math.max(0, Math.min(1, x / bar.width)) * Theme.Media.length }
+                    onPressed: m => seek(m.x)
+                    onPositionChanged: m => { if (pressed) seek(m.x) }
+                }
             }
         }
 
@@ -87,6 +116,67 @@ ColumnLayout {
             Btn { glyph: "\u{F04AE}"; onTapped: Theme.Media.player?.previous() }
             Btn { glyph: Theme.Media.playing ? "\u{F03E4}" : "\u{F040A}"; big: true; onTapped: Theme.Media.player?.togglePlaying() }
             Btn { glyph: "\u{F04AD}"; onTapped: Theme.Media.player?.next() }
+        }
+    }
+
+    // ── volume ──
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 10
+        Text {
+            text: root.muted || root.vol === 0 ? "\u{F075F}" : root.vol < 35 ? "\u{F057F}" : root.vol < 70 ? "\u{F0580}" : "\u{F057E}"
+            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.fg
+            font.family: Theme.Fonts.family
+            font.pixelSize: Theme.Fonts.sizeMd + 2
+            MouseArea {
+                anchors.fill: parent; anchors.margins: -4
+                cursorShape: Qt.PointingHandCursor
+                onClicked: if (root.sink) root.sink.audio.muted = !root.muted
+            }
+        }
+        Item {
+            id: vbar
+            Layout.fillWidth: true
+            implicitHeight: 18
+            property real shown: root.vol
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width; height: 6; radius: 3
+                color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10)
+                Rectangle {
+                    width: parent.width * Math.min(1, vbar.shown / 100)
+                    height: parent.height; radius: 3
+                    color: root.muted ? Theme.Yoake.borderMid : Theme.Yoake.peach
+                    Behavior on width { enabled: !vma.pressed; NumberAnimation { duration: 120 } }
+                }
+            }
+            Rectangle {   // knob
+                x: parent.width * Math.min(1, vbar.shown / 100) - width / 2
+                anchors.verticalCenter: parent.verticalCenter
+                width: 12; height: 12; radius: 6
+                color: Theme.Yoake.fg
+                border.width: 2
+                border.color: root.muted ? Theme.Yoake.borderMid : Theme.Yoake.peach
+                scale: vma.pressed || vma.containsMouse ? 1.15 : 1
+                Behavior on scale { NumberAnimation { duration: 100 } }
+            }
+            MouseArea {
+                id: vma
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                function set(x) { root.setVol(Math.round(Math.max(0, Math.min(1, x / vbar.width)) * 100)) }
+                onPressed: m => set(m.x)
+                onPositionChanged: m => { if (pressed) set(m.x) }
+            }
+        }
+        Text {
+            Layout.preferredWidth: 34
+            horizontalAlignment: Text.AlignRight
+            text: root.muted ? "mute" : Math.round(root.vol) + "%"
+            color: Theme.Yoake.fgDim
+            font.family: Theme.Fonts.family
+            font.pixelSize: Theme.Fonts.sizeSm
         }
     }
 
