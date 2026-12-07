@@ -140,6 +140,7 @@ Item {
                         }
                     }
                 }
+                Item { Layout.fillWidth: true }
                 IconButton {
                     icon: "󰹑"
                     onTapped: {
@@ -162,7 +163,7 @@ Item {
             // ── Quick tiles ──
             GridLayout {
                 Layout.fillWidth: true
-                columns: main.width > 600 ? 4 : 2
+                columns: 2
                 rowSpacing: 8
                 columnSpacing: 8
 

@@ -76,7 +76,8 @@ Scope {
                 side: 0
                 anchors.horizontalCenter: parent.horizontalCenter
                 expanded: win.here && win.which === "clock"
-                expandedWidth: 940
+                // the Controls tab is a compact settings sheet; the rest need the room
+                expandedWidth: Theme.Controls.dashTab === 3 ? 460 : 940
                 panel: Component { Dashboard {} }
                 Item {
                     implicitWidth: clock.implicitWidth
