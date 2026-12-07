@@ -15,31 +15,51 @@ Item {
     property bool expanded: false
     property int expandedWidth: 400
     property Component panel: null
+    property Component peek: null
+    property int peekWidth: 400
+
+    // hover peek: a short delay in so passing the mouse across doesn't flicker it,
+    // a slightly longer one out so moving down into the card keeps it open
+    property bool peeking: false
+    readonly property bool open: expanded || peeking
+    HoverHandler { id: hov; onHoveredChanged: hovered ? peekIn.restart() : peekOut.restart() }
+    Timer { id: peekIn; interval: 220; onTriggered: isl.peeking = hov.hovered && !isl.expanded && isl.peek !== null }
+    Timer { id: peekOut; interval: 260; onTriggered: if (!hov.hovered) isl.peeking = false }
+    onExpandedChanged: if (expanded) peeking = false
+    // live while open; what was showing (and its width) sticks while the island
+    // closes, so the content fades with the shrink instead of vanishing
+    property Component _lastShown: null
+    property real _lastW: peekWidth
+    readonly property Component shown: expanded ? panel : peeking ? peek : _lastShown
+    readonly property real shownW: expanded ? expandedWidth : peeking ? peekWidth : _lastW
+    onShownChanged: if (open) _lastShown = shown
+    onShownWChanged: if (open) _lastW = shownW
     default property alias header: headerHolder.data
 
     // Concentric bottom corners: inner pills are 26px tall / 6px radius, so the
     // outer radius is always 6 + inset. Inset grows as the island opens.
     readonly property real innerRadius: 6
-    property real inset: expanded ? 11 : 4
-    Behavior on inset { NumberAnimation { duration: isl.expanded ? 260 : 200; easing.type: Easing.OutCubic } }
+    property real inset: open ? 11 : 4
+    Behavior on inset { NumberAnimation { duration: isl.open ? 260 : 200; easing.type: Easing.OutCubic } }
     readonly property real fillet: 10
-    readonly property color fill: Theme.Yoake.alpha(Theme.Yoake.bg, expanded ? 0.92 : 0.85)
+    readonly property color fill: Theme.Yoake.alpha(Theme.Yoake.bg, open ? 0.92 : 0.85)
 
     readonly property real headerW: headerHolder.children.length ? headerHolder.children[0].implicitWidth : 0
     readonly property real collapsedW: headerW + 8
-    readonly property real bodyW: expandedWidth - 32
+    readonly property real openW: shownW
+    readonly property real bodyW: openW - 32
 
     property bool _alive: false
-    onExpandedChanged: if (expanded) _alive = true; else aliveTimer.restart()
-    Timer { id: aliveTimer; interval: 240; onTriggered: isl._alive = isl.expanded }
+    onOpenChanged: if (open) _alive = true; else aliveTimer.restart()
+    Timer { id: aliveTimer; interval: 240; onTriggered: isl._alive = isl.open }
 
     y: 0
-    width: expanded ? Math.max(expandedWidth, collapsedW) : collapsedW
-    height: expanded ? 34 + 10 + (body.item ? body.item.implicitHeight : 0) + 20 : 34
+    width: open ? Math.max(openW, collapsedW) : collapsedW
+    height: open ? 34 + 10 + (body.item ? body.item.implicitHeight : 0) + (expanded ? 20 : 14) : 34
 
     // drop: height bounces at the bottom, width settles a touch quicker
-    Behavior on width  { NumberAnimation { duration: isl.expanded ? 280 : 200; easing.type: Easing.OutCubic } }
-    Behavior on height { NumberAnimation { duration: isl.expanded ? 380 : 220; easing.type: isl.expanded ? Easing.OutBack : Easing.InOutCubic; easing.overshoot: 1.3 } }
+    Behavior on width  { NumberAnimation { duration: isl.open ? 280 : 200; easing.type: Easing.OutCubic } }
+    Behavior on height { NumberAnimation { duration: isl.open ? 380 : 220; easing.type: isl.open ? Easing.OutBack : Easing.InOutCubic; easing.overshoot: 1.3 } }
 
     // ── body ──
     Rectangle {
@@ -54,7 +74,7 @@ Item {
         Behavior on color { ColorAnimation { duration: 160 } }
 
         // swallow clicks inside the expanded island (so the click-away catcher doesn't fire)
-        MouseArea { anchors.fill: parent; enabled: isl.expanded }
+        MouseArea { anchors.fill: parent; enabled: isl.open }
 
         Item {
             id: headerHolder
@@ -80,14 +100,14 @@ Item {
             x: isl.side < 0 ? 16
              : isl.side > 0 ? isl.width - width - 16
              : (isl.width - width) / 2
-            active: isl._alive && isl.panel !== null
-            sourceComponent: isl.panel
+            active: isl._alive && isl.shown !== null
+            sourceComponent: isl.shown
 
-            opacity: isl.expanded ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: isl.expanded ? 220 : 100; easing.type: Easing.OutCubic } }
+            opacity: isl.open ? 1 : 0
+            Behavior on opacity { NumberAnimation { duration: isl.open ? 220 : 100; easing.type: Easing.OutCubic } }
             // content falls in from above with the drop
             transform: Translate {
-                y: isl.expanded ? 0 : -18
+                y: isl.open ? 0 : -18
                 Behavior on y { NumberAnimation { duration: 340; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
             }
         }

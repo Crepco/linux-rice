@@ -1,0 +1,147 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell.Widgets
+import Quickshell.Services.UPower
+import "../" as Theme
+
+// Hover card under the clock island: what's playing + a line of quick stats.
+// Click the clock (or the card) for the full dashboard.
+ColumnLayout {
+    id: root
+    spacing: 10
+
+    readonly property bool hasMedia: Theme.Media.player !== null
+    readonly property var bat: UPower.displayDevice
+    readonly property bool hasBat: bat?.isLaptopBattery ?? false
+    readonly property real batPct: (bat?.percentage ?? 0) * 100
+    readonly property bool charging: bat?.state === UPowerDeviceState.Charging
+                                  || bat?.state === UPowerDeviceState.FullyCharged
+
+    // ── now playing ──
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 12
+
+        ClippingRectangle {
+            Layout.preferredWidth: 52; Layout.preferredHeight: 52
+            radius: 10
+            color: Theme.Yoake.surface
+            Image {
+                anchors.fill: parent
+                source: Theme.Media.art
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                sourceSize.width: 104
+                visible: status === Image.Ready
+            }
+            Text {
+                anchors.centerIn: parent
+                visible: Theme.Media.art === ""
+                text: "\u{F075A}"
+                color: Theme.Yoake.muted
+                font.family: Theme.Fonts.family
+                font.pixelSize: 22
+            }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 2
+            Text {
+                Layout.fillWidth: true
+                text: root.hasMedia ? Theme.Media.title : "Nothing playing"
+                color: root.hasMedia ? Theme.Yoake.fg : Theme.Yoake.muted
+                font.family: Theme.Fonts.family
+                font.pixelSize: Theme.Fonts.sizeMd
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+            }
+            Text {
+                Layout.fillWidth: true
+                visible: root.hasMedia
+                text: Theme.Media.artist || Theme.Media.player?.identity || ""
+                color: Theme.Yoake.fgDim
+                font.family: Theme.Fonts.family
+                font.pixelSize: Theme.Fonts.sizeSm
+                elide: Text.ElideRight
+            }
+            // progress
+            Item {
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                implicitHeight: 4
+                visible: root.hasMedia && Theme.Media.length > 0
+                Rectangle { anchors.fill: parent; radius: 2; color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10) }
+                Rectangle {
+                    width: parent.width * Theme.Media.progress
+                    height: parent.height; radius: 2
+                    color: Theme.Yoake.peach
+                    Behavior on width { NumberAnimation { duration: 400 } }
+                }
+            }
+        }
+
+        RowLayout {
+            visible: root.hasMedia
+            spacing: 4
+            Btn { glyph: "\u{F04AE}"; onTapped: Theme.Media.player?.previous() }
+            Btn { glyph: Theme.Media.playing ? "\u{F03E4}" : "\u{F040A}"; big: true; onTapped: Theme.Media.player?.togglePlaying() }
+            Btn { glyph: "\u{F04AD}"; onTapped: Theme.Media.player?.next() }
+        }
+    }
+
+    // ── quick stats ──
+    Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.12) }
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 6
+        Stat {
+            glyph: Theme.Weather.icon
+            label: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "° " + Theme.Weather.label : "…"
+            tint: Theme.Yoake.cream
+        }
+        Item { Layout.fillWidth: true }
+        Stat { glyph: "\u{F0EE0}"; label: Math.round(Theme.SysStats.cpu) + "%"; tint: Theme.Yoake.peach }
+        Stat { glyph: "\u{F035B}"; label: Math.round(Theme.SysStats.mem) + "%"; tint: Theme.Yoake.slateBlue }
+        Stat {
+            visible: root.hasBat
+            glyph: root.charging ? "\u{F0084}" : "\u{F0079}"
+            label: Math.round(root.batPct) + "%"
+            tint: root.charging ? Theme.Yoake.sage : root.batPct <= 15 ? Theme.Yoake.rose : Theme.Yoake.fgDim
+        }
+    }
+
+    component Stat: Row {
+        property string glyph: ""
+        property string label: ""
+        property color tint: Theme.Yoake.fgDim
+        spacing: 5
+        Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: parent.label
+            color: Theme.Yoake.fgDim
+            font.family: Theme.Fonts.family
+            font.pixelSize: Theme.Fonts.sizeSm
+        }
+    }
+
+    component Btn: Rectangle {
+        property string glyph: ""
+        property bool big: false
+        signal tapped()
+        implicitWidth: big ? 34 : 28; implicitHeight: implicitWidth
+        radius: big ? 10 : 8
+        color: big ? Theme.Yoake.peach : (bma.containsMouse ? Theme.Yoake.surface : "transparent")
+        scale: bma.pressed ? 0.9 : 1
+        Behavior on scale { NumberAnimation { duration: 100 } }
+        Text {
+            anchors.centerIn: parent
+            text: parent.glyph
+            color: parent.big ? Theme.Yoake.bg : Theme.Yoake.fg
+            font.family: Theme.Fonts.family
+            font.pixelSize: parent.big ? 17 : 15
+        }
+        MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
+    }
+}

@@ -9,7 +9,7 @@ import "../dashboard"
 
 // Three dynamic islands. Click one and it morphs into its panel:
 //   left   — Arch + workspaces   → app launcher
-//   center — date / clock        → media + calendar
+//   center — date / clock        → dashboard (hover: now playing + quick stats)
 //   right  — wifi / bluetooth / battery icons (click → the center's Controls tab)
 // The window covers the screen but only takes input on the islands, except
 // while one is open — then a click anywhere else closes it.
@@ -79,6 +79,7 @@ Scope {
                 // the Controls tab is a compact settings sheet; the rest need the room
                 expandedWidth: Theme.Controls.dashTab === 3 ? 460 : 940
                 panel: Component { Dashboard {} }
+                peek: Component { Peek {} }      // hover: now playing + quick stats
                 Item {
                     implicitWidth: clock.implicitWidth
                     height: 34
