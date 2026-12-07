@@ -20,6 +20,14 @@ Scope {
         function close(): void { Theme.Controls.close() }
     }
 
+    // qs ipc call theme <toggle|dark|light>
+    IpcHandler {
+        target: "theme"
+        function toggle(): void { Theme.Yoake.setMode("toggle") }
+        function dark(): void { Theme.Yoake.setMode("dark") }
+        function light(): void { Theme.Yoake.setMode("light") }
+    }
+
     LazyLoader {
         // Only the power menu still uses a separate overlay — everything else
         // morphs out of its bar island (see bar/Island.qml).

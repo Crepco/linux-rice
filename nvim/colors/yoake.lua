@@ -3,8 +3,6 @@
 
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then vim.cmd("syntax reset") end
-vim.g.colors_name = "yoake"
-vim.o.background = "dark"
 
 local c = {
   bg        = "#20202F",
@@ -46,6 +44,7 @@ do
       c.sage, c.teal, c.rose = w.sage, w.teal, w.rose
       c.gold = w.gold or c.gold
       c.dynamic = true
+      c.light = t.mode == "light"
     end
   end
 end
@@ -59,10 +58,14 @@ local function blend(fg, bg, a)
   return out
 end
 
+-- set 'background' before claiming the colorscheme name, so changing it doesn't re-source this file
+vim.o.background = c.light and "light" or "dark"
+vim.g.colors_name = "yoake"
+
 if c.dynamic then
   c.comment = blend(c.muted, c.bg, 0.8)
   c.blue = blend(c.slate, c.cream, 0.55)
-  c.bg_dark = blend(c.bg, "#000000", 0.8)
+  c.bg_dark = blend(c.bg, "#000000", c.light and 0.94 or 0.8)
 end
 
 local hl = {

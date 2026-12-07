@@ -4,6 +4,7 @@
   wallpaper.py list            JSON list of wallpapers (thumbs + palettes cached)
   wallpaper.py set <path>      switch wallpaper, regenerate colours, recolour apps
   wallpaper.py apply           re-push the current colours to every app
+  wallpaper.py mode [dark|light|toggle]   switch light / dark (no arg: print it)
 
 Wallpapers live in ~/Pictures/wallpapers (images, .gif, .mp4/.webm/.mkv/.mov).
 Quickshell draws the wallpaper itself (images, gifs and videos) and reads
@@ -31,6 +32,16 @@ STARSHIP = HOME / ".config" / "starship.toml"
 FF_SRC = HOME / ".config" / "fastfetch" / "logo.png"          # original artwork (untouched)
 FF_OUT = CACHE / "fastfetch-logo.png"                           # recoloured copy fastfetch shows
 PALETTES = Path(__file__).resolve().parent.parent / "palettes"   # fixed palettes (e.g. Rosé Pine)
+GTK_TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "gtk.css"
+GTK_CSS = [HOME / ".config" / "gtk-3.0" / "gtk.css", HOME / ".config" / "gtk-4.0" / "gtk.css"]
+MODE_FILE = CACHE / "mode"
+
+
+def get_mode() -> str:
+    try:
+        return "light" if MODE_FILE.read_text().strip() == "light" else "dark"
+    except Exception:
+        return "dark"
 
 IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 ANIM = {".gif"}
@@ -158,6 +169,7 @@ def hmix(a, b, t):
     return (a + d * t) % 360
 
 
+@__import__("functools").lru_cache(maxsize=8)
 def sample(still: Path):
     """Quantise to a handful of colours → [(weight, L, C, H)] in OKLCH."""
     r = run("magick", str(still), "-resize", "240x240^", "-colors", "16", "-format", "%c", "histogram:info:-")
@@ -174,7 +186,7 @@ def sample(still: Path):
     return cols
 
 
-def palette(still: Path) -> dict:
+def palette(still: Path, mode: str = "dark") -> dict:
     """Colour-theory palette from the wallpaper.
 
     * base     — the hue of the image's shadows, as a tinted (not grey) dark ramp
@@ -184,6 +196,8 @@ def palette(still: Path) -> dict:
       (±40°), so the accents stay in the wallpaper's own colour family
     * red/green/yellow/blue/cyan — kept recognisable but pulled 25% toward the
       primary hue and given its chroma, so they sit in the same family
+    * light mode keeps every hue and chroma and flips the lightness ramp: a
+      tinted paper background, dark tinted text, deeper accents for contrast
     """
     import math
     cols = sample(still) or [[1.0, 0.6, 0.08, 30.0]]
@@ -219,6 +233,9 @@ def palette(still: Path) -> dict:
     th, t_src = pick([ph, sh], (ph - 40 * side) % 360)   # else the analogous hue on the other side
     sc = clamp((s_src or src_c) * 1.3, 0.07, 0.14)
     tc = clamp((t_src or src_c) * 1.2, 0.06, 0.12)
+
+    if mode == "light":
+        return _light(bh, bc, ph, ac, sh, sc, th, tc)
 
     # semantic colours: canonical hue nudged toward the primary
     def sem(hue, L=0.76, Cm=1.0):
@@ -256,6 +273,45 @@ def palette(still: Path) -> dict:
     return c
 
 
+def _light(bh, bc, ph, ac, sh, sc, th, tc) -> dict:
+    """Same hues as the dark palette on a light ramp. Accents sit around L 0.55–0.62
+    so they keep ≥ 4.5:1-ish contrast on the paper background."""
+    def sem(hue, L=0.58, Cm=1.0):
+        return oklch(L, clamp(ac * Cm, 0.10, 0.16), hmix(hue, ph, 0.25))
+
+    c = {
+        # warm-paper ramp, tinted with the shadow hue
+        "bg":         oklch(0.965, bc * 0.55, bh),
+        "surfaceAlt": oklch(0.935, bc * 0.70, bh),
+        "surface":    oklch(0.900, bc * 0.85, bh),
+        "border":     oklch(0.840, bc * 0.90, bh),
+        "borderMid":  oklch(0.720, bc * 0.90, bh),
+        # text: deep and tinted, never pure black
+        "fg":         oklch(0.300, 0.035, hmix(bh, ph, 0.3)),
+        "fgDim":      oklch(0.450, 0.035, hmix(bh, ph, 0.4)),
+        "muted":      oklch(0.580, 0.035, bh),
+        # accents
+        "peach":      oklch(0.600, ac, ph),
+        "peachHi":    oklch(0.530, ac, ph),
+        "cream":      oklch(0.560, sc, sh),
+        "slateBlue":  oklch(0.580, tc, th),
+        "mauve":      oklch(0.580, sc * 0.85, hmix(ph, sh, 0.5)),
+        "purple":     oklch(0.540, tc * 0.90, hmix(sh, th, 0.5)),
+        # semantic
+        "rose":       sem(18, 0.56),
+        "sage":       sem(150, 0.58),
+        "gold":       sem(85, 0.64),
+        "teal":       sem(195, 0.58),
+    }
+    blue = sem(255, 0.52)
+    deep = lambda hue, L: sem(hue, L, 1.05)
+    # light terminals: color0 is the light end, color7/15 the dark text end
+    c["ansi"] = [c["surface"], c["rose"], c["sage"], c["gold"], blue, c["mauve"], c["teal"], c["fgDim"],
+                 c["borderMid"], deep(18, 0.48), deep(150, 0.50), deep(85, 0.56), deep(255, 0.45),
+                 oklch(0.50, sc * 0.9, hmix(ph, sh, 0.5)), deep(195, 0.50), c["fg"]]
+    return c
+
+
 # ─────────────────────────────── index ────────────────────────────────
 
 def load_index():
@@ -265,23 +321,29 @@ def load_index():
         return {}
 
 
-def fixed_palette(p: Path):
-    """A hand-picked palette for this wallpaper, if palettes/wallpapers.json names one."""
+def fixed_palette(p: Path, mode: str):
+    """A hand-picked palette for this wallpaper, if palettes/wallpapers.json names one
+    (its "colorsLight" in light mode, when it has one)."""
     try:
         name = json.loads((PALETTES / "wallpapers.json").read_text()).get(p.stem)
-        return json.loads((PALETTES / f"{name}.json").read_text())["colors"] if name else None
+        if not name:
+            return None
+        f = json.loads((PALETTES / f"{name}.json").read_text())
+        return f.get("colorsLight") if mode == "light" and "colorsLight" in f else f["colors"]
     except Exception as ex:
         print(f"palette override for {p.name}: {ex}", file=sys.stderr)
         return None
 
 
 def entry(p: Path, index: dict) -> dict:
+    """Index entry with "colors" set for the current light/dark mode."""
+    mode = get_mode()
     e = _entry(p, index)
-    fixed = fixed_palette(p)
-    return {**e, "colors": fixed} if fixed else e
+    colors = fixed_palette(p, mode) or (e["colorsLight"] if mode == "light" else e["colors"])
+    return {**e, "colors": colors, "mode": mode}
 
 
-PALETTE_VERSION = 2   # bump when palette() changes so cached colours are rebuilt
+PALETTE_VERSION = 3   # bump when palette() changes so cached colours are rebuilt
 
 
 def _entry(p: Path, index: dict) -> dict:
@@ -289,13 +351,14 @@ def _entry(p: Path, index: dict) -> dict:
     e = index.get(key)
     if e and Path(e["thumb"]).exists() and Path(e["still"]).exists():
         if e.get("pv") != PALETTE_VERSION:
-            e["colors"], e["pv"] = palette(Path(e["still"])), PALETTE_VERSION
+            st = Path(e["still"])
+            e["colors"], e["colorsLight"], e["pv"] = palette(st), palette(st, "light"), PALETTE_VERSION
         return e
     still = still_of(p, key)
     e = {
         "path": str(p), "name": p.stem, "kind": kind_of(p), "key": key,
         "still": str(still), "thumb": str(thumb_of(still, key)),
-        "colors": palette(still), "pv": PALETTE_VERSION,
+        "colors": palette(still), "colorsLight": palette(still, "light"), "pv": PALETTE_VERSION,
     }
     index[key] = e
     return e
@@ -377,8 +440,11 @@ def apply_fastfetch(c):
     """Gradient-map the fastfetch logo onto the palette: shadows → bg, mids → accents, highlights → cream."""
     if not FF_SRC.exists():
         return
-    deep = hls(*(lambda h, l, s: (h, l * 0.55, s))(*colorsys.rgb_to_hls(*[int(c["bg"][i:i + 2], 16) / 255 for i in (1, 3, 5)])))
-    stops = [deep, c["bg"], c["slateBlue"], c["peach"], c["cream"], "#FFFFFF"]
+    if get_mode() == "light":   # light: shadows → text colour, highlights → paper
+        stops = [c["fg"], c["slateBlue"], c["peach"], c["cream"], c["bg"], "#FFFFFF"]
+    else:
+        deep = hls(*(lambda h, l, s: (h, l * 0.55, s))(*colorsys.rgb_to_hls(*[int(c["bg"][i:i + 2], 16) / 255 for i in (1, 3, 5)])))
+        stops = [deep, c["bg"], c["slateBlue"], c["peach"], c["cream"], "#FFFFFF"]
     clut = THUMBS / "clut.png"
     run("magick", *[f"xc:{s}" for s in stops], "+append", "-filter", "Triangle", "-resize", "256x1!", str(clut))
     tmp = FF_OUT.with_suffix(".tmp.png")
@@ -401,8 +467,33 @@ def apply_starship(c):
     STARSHIP.write_text(s)
 
 
+def apply_gtk(c):
+    """Fill templates/gtk.css with the palette and flip GTK / libadwaita / portals to light or dark."""
+    light = get_mode() == "light"
+    if GTK_TEMPLATE.exists():
+        from string import Template
+        css = Template(GTK_TEMPLATE.read_text()).safe_substitute(
+            {**{k: v.lower() for k, v in c.items() if isinstance(v, str)},
+             "shade": "alpha(black, 0.12)" if light else "alpha(black, 0.36)"})
+        for f in GTK_CSS:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(css)
+    # GTK3 reads settings.ini at start; GTK4 / libadwaita / browsers follow the portal setting live
+    ini = HOME / ".config" / "gtk-3.0" / "settings.ini"
+    if ini.exists():
+        t = ini.read_text()
+        t = re.sub(r"^gtk-theme-name=.*$", f"gtk-theme-name={'Adwaita' if light else 'Adwaita-dark'}", t, flags=re.M)
+        t = re.sub(r"^gtk-application-prefer-dark-theme=.*$", f"gtk-application-prefer-dark-theme={'false' if light else 'true'}", t, flags=re.M)
+        t = re.sub(r"^gtk-icon-theme-name=.*$", f"gtk-icon-theme-name={'Papirus' if light else 'Papirus-Dark'}", t, flags=re.M)
+        ini.write_text(t)
+    gs = ["gsettings", "set", "org.gnome.desktop.interface"]
+    run(*gs, "color-scheme", "prefer-light" if light else "prefer-dark")
+    run(*gs, "gtk-theme", "Adwaita" if light else "Adwaita-dark")
+    run(*gs, "icon-theme", "Papirus" if light else "Papirus-Dark")
+
+
 def apply_all(c):
-    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship):
+    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk):
         try:
             f(c)
         except Exception as ex:  # one app failing shouldn't stop the rest
@@ -417,12 +508,29 @@ def cmd_set(path):
     index = load_index()
     e = entry(p, index)
     INDEX.write_text(json.dumps(index))
-    theme = {"wallpaper": e["path"], "kind": e["kind"], "still": e["still"], "colors": e["colors"]}
+    theme = {"wallpaper": e["path"], "kind": e["kind"], "still": e["still"], "mode": e["mode"], "colors": e["colors"]}
     tmp = THEME.with_suffix(".tmp")
     tmp.write_text(json.dumps(theme, indent=2))
     tmp.replace(THEME)          # atomic: Quickshell's file watcher never sees half a file
     apply_all(e["colors"])
     print(json.dumps(theme))
+
+
+def cmd_mode(arg):
+    cur = get_mode()
+    if arg is None:
+        print(cur)
+        return
+    new = {"toggle": "light" if cur == "dark" else "dark"}.get(arg, arg)
+    if new not in ("dark", "light"):
+        sys.exit("mode must be dark, light or toggle")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    MODE_FILE.write_text(new + "\n")
+    try:
+        wall = json.loads(THEME.read_text())["wallpaper"]
+    except Exception:
+        wall = str(WALL_DIR / "wallpaper.png")
+    cmd_set(wall)
 
 
 def cmd_apply():
@@ -435,6 +543,8 @@ if __name__ == "__main__":
         cmd_list()
     elif a[:1] == ["set"] and len(a) == 2:
         cmd_set(a[1])
+    elif a[:1] == ["mode"] and len(a) <= 2:
+        cmd_mode(a[1] if len(a) == 2 else None)
     elif a[:1] == ["apply"]:
         cmd_apply()
     else:

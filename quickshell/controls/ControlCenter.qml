@@ -217,6 +217,16 @@ Item {
                         Theme.Controls.nightLight = on
                     }
                 }
+                QuickTile {
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
+                    icon: Theme.Yoake.light ? "\u{F05A8}" : "\u{F0594}"
+                    title: Theme.Yoake.light ? "Light mode" : "Dark mode"
+                    subtitle: "Colours from your wallpaper"
+                    active: true
+                    accent: Theme.Yoake.light ? Theme.Yoake.mauve : Theme.Yoake.slateBlue
+                    onToggled: Theme.Yoake.setMode("toggle")
+                }
             }
 
             // ── Footer ──

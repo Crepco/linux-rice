@@ -17,6 +17,7 @@ Singleton {
     readonly property string wallpaper: theme?.wallpaper ?? (Quickshell.env("HOME") + "/Pictures/wallpapers/wallpaper.png")
     readonly property string wallKind: theme?.kind ?? "image"
     readonly property string wallStill: theme?.still ?? wallpaper
+    readonly property bool light: theme?.mode === "light"
 
     FileView {
         path: root.themePath
@@ -87,5 +88,13 @@ Singleton {
     Process {
         id: setProc
         onExited: root.switching = false
+    }
+
+    // light / dark: same wallpaper colours on a flipped lightness ramp
+    function setMode(mode) {      // "dark" | "light" | "toggle"
+        if (switching) return
+        switching = true
+        setProc.command = [Quickshell.env("HOME") + "/.config/quickshell/scripts/wallpaper.py", "mode", mode]
+        setProc.running = true
     }
 }
