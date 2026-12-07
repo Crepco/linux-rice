@@ -59,7 +59,7 @@ disabled = true
 disabled = true
 
 [palettes.yoake]
-peach = "#d9b7aa"
-cream = "#e1cbd2"
-rose = "#c37f7f"
-muted = "#9f899e"
+peach = "#5ccff0"
+cream = "#b2cfff"
+rose = "#cc82b6"
+muted = "#6d8c97"
