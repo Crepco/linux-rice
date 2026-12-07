@@ -2,9 +2,10 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
+import Quickshell.Services.Pipewire
 import "../" as Theme
 
-// Dashboard tab: weather + vertical clock | profile + calendar | gauges | mini player
+// Dashboard tab: weather + vertical clock | profile + calendar | gauges | volume + brightness | mini player
 RowLayout {
     id: root
     spacing: 12
@@ -200,7 +201,40 @@ RowLayout {
         }
     }
 
-    // ── Column D: mini player ──
+    // ── Column D: volume + brightness ──
+    readonly property var sink: Pipewire.defaultAudioSink
+    readonly property real vol: (sink?.audio?.volume ?? 0) * 100
+    readonly property bool muted: sink?.audio?.muted ?? false
+    PwObjectTracker { objects: root.sink ? [root.sink] : [] }
+
+    Card {
+        Layout.preferredWidth: 116
+        Layout.fillHeight: true
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 12
+            spacing: 10
+            VSlider {
+                Layout.fillHeight: true
+                icon: root.muted || root.vol === 0 ? "󰝟" : root.vol < 35 ? "󰕿" : root.vol < 70 ? "󰖀" : "󰕾"
+                dimmed: root.muted
+                accent: Theme.Yoake.peach
+                value: root.vol
+                onMoved: v => { if (root.sink) { root.sink.audio.volume = v / 100; if (root.muted && v > 0) root.sink.audio.muted = false } }
+                onIconClicked: if (root.sink) root.sink.audio.muted = !root.muted
+            }
+            VSlider {
+                Layout.fillHeight: true
+                icon: Theme.Brightness.percent < 35 ? "󰃞" : Theme.Brightness.percent < 70 ? "󰃟" : "󰃠"
+                from: 1
+                accent: Theme.Yoake.cream
+                value: Theme.Brightness.percent
+                onMoved: v => Theme.Brightness.setPercent(v)
+            }
+        }
+    }
+
+    // ── Column E: mini player ──
     Card {
         Layout.preferredWidth: 190
         Layout.fillHeight: true

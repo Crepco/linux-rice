@@ -76,7 +76,7 @@ Scope {
                 side: 0
                 anchors.horizontalCenter: parent.horizontalCenter
                 expanded: win.here && win.which === "clock"
-                expandedWidth: 820
+                expandedWidth: 940
                 panel: Component { Dashboard {} }
                 Item {
                     implicitWidth: clock.implicitWidth

@@ -8,7 +8,7 @@ import Quickshell.Services.UPower
 import "../" as Theme
 import "../dashboard"
 
-// Control center — quick tiles + sliders, with Wi-Fi / Bluetooth sub pages
+// Control center — settings only: quick tiles, with Wi-Fi / Bluetooth / Displays sub pages
 // that slide in. Page comes from Theme.Controls.page.
 Item {
     id: root
@@ -216,37 +216,6 @@ Item {
                         Theme.Controls.nightLight = on
                     }
                 }
-            }
-
-            // ── Sliders ──
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 8
-                BigSlider {
-                    Layout.fillWidth: true
-                    icon: main.muted || main.vol === 0 ? "󰝟" : main.vol < 35 ? "󰕿" : main.vol < 70 ? "󰖀" : "󰕾"
-                    label: main.muted ? "Muted" : Math.round(main.vol) + "%"
-                    dimmed: main.muted
-                    accent: Theme.Yoake.peach
-                    value: main.vol
-                    onMoved: v => { if (main.sink) { main.sink.audio.volume = v / 100; if (main.muted && v > 0) main.sink.audio.muted = false } }
-                    onIconClicked: if (main.sink) main.sink.audio.muted = !main.muted
-                }
-                BigSlider {
-                    Layout.fillWidth: true
-                    icon: Theme.Brightness.percent < 35 ? "󰃞" : Theme.Brightness.percent < 70 ? "󰃟" : "󰃠"
-                    label: Theme.Brightness.percent + "%"
-                    from: 1
-                    accent: Theme.Yoake.cream
-                    value: Theme.Brightness.percent
-                    onMoved: v => Theme.Brightness.setPercent(v)
-                }
-            }
-
-            // ── Now playing (only when something is playing) ──
-            MiniPlayer {
-                Layout.fillWidth: true
-                visible: Theme.Media.player !== null
             }
 
             // ── Footer ──
