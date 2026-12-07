@@ -266,7 +266,7 @@ Scope {
                 }
             }
 
-            // ── caption under the focused card: name + generated palette ──
+            // ── under the focused card: its generated palette ──
             Column {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: win.cy + win.bigH / 2 + 26
@@ -274,15 +274,6 @@ Scope {
                 opacity: win.intro
                 visible: win.sel !== null
 
-                Text {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: win.sel?.name ?? ""
-                    color: Theme.Yoake.fg
-                    font.family: Theme.Fonts.family
-                    font.pixelSize: Theme.Fonts.sizeLg
-                    font.weight: Font.DemiBold
-                    style: Text.Raised; styleColor: "#80000000"
-                }
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 6
