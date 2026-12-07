@@ -30,6 +30,7 @@ SPICE = HOME / ".config" / "spicetify" / "Themes" / "text" / "color.ini"
 STARSHIP = HOME / ".config" / "starship.toml"
 FF_SRC = HOME / ".config" / "fastfetch" / "logo.png"          # original artwork (untouched)
 FF_OUT = CACHE / "fastfetch-logo.png"                           # recoloured copy fastfetch shows
+PALETTES = Path(__file__).resolve().parent.parent / "palettes"   # fixed palettes (e.g. Rosé Pine)
 
 IMAGE = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 ANIM = {".gif"}
@@ -182,7 +183,23 @@ def load_index():
         return {}
 
 
+def fixed_palette(p: Path):
+    """A hand-picked palette for this wallpaper, if palettes/wallpapers.json names one."""
+    try:
+        name = json.loads((PALETTES / "wallpapers.json").read_text()).get(p.stem)
+        return json.loads((PALETTES / f"{name}.json").read_text())["colors"] if name else None
+    except Exception as ex:
+        print(f"palette override for {p.name}: {ex}", file=sys.stderr)
+        return None
+
+
 def entry(p: Path, index: dict) -> dict:
+    e = _entry(p, index)
+    fixed = fixed_palette(p)
+    return {**e, "colors": fixed} if fixed else e
+
+
+def _entry(p: Path, index: dict) -> dict:
     key = key_of(p)
     if key in index and Path(index[key]["thumb"]).exists() and Path(index[key]["still"]).exists():
         return index[key]
@@ -222,7 +239,8 @@ def apply_hypr(c):
 
 
 def apply_kitty(c):
-    ansi = [c["surface"], c["rose"], c["sage"], c["gold"], c["slateBlue"], c["mauve"], c["teal"], c["fgDim"],
+    ansi = c.get("ansi") or [
+            c["surface"], c["rose"], c["sage"], c["gold"], c["slateBlue"], c["mauve"], c["teal"], c["fgDim"],
             c["borderMid"], c["peach"], hls(0.41, 0.72, 0.22), c["cream"], hls(0.6, 0.75, 0.3), c["peachHi"],
             hls(0.5, 0.7, 0.2), c["fg"]]
     lines = [
