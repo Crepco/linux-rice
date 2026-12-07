@@ -7,7 +7,7 @@
 | File | Purpose |
 | --- | --- |
 | [kitty.conf](kitty.conf) | Main config — includes the theme, sets font, cursor, opacity |
-| [yoake.conf](yoake.conf) | Standalone Yoake color scheme (sourced from `kitty.conf`) |
+| [cyberpunk.conf](cyberpunk.conf) | Standalone Yoake color scheme (sourced from `kitty.conf`) |
 
 ## Settings of note
 
@@ -21,7 +21,7 @@ From [kitty.conf](kitty.conf):
 
 ## Color scheme — Yoake (夜明け)
 
-A warm twilight palette — peach/cream cloud tones on a deep night-slate base. Defined in [yoake.conf](yoake.conf), MIT-licensed. Highlights:
+A warm twilight palette — peach/cream cloud tones on a deep night-slate base. Defined in [cyberpunk.conf](cyberpunk.conf), MIT-licensed. Highlights:
 
 | Role | Hex |
 | --- | --- |

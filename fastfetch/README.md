@@ -23,7 +23,7 @@ The kitty graphics protocol only works in kitty — running fastfetch elsewhere 
 
 ## Colors
 
-Keys use ANSI color `31` (terminal `color1`), which resolves to **peach `#e2aaa1`** through the kitty [Yoake theme](../kitty/yoake.conf). The decorative bars at the top and bottom step through ANSI `31`–`36`. Because the colors are ANSI-indexed, fastfetch automatically matches whatever terminal palette is active.
+Keys use ANSI color `31` (terminal `color1`), which resolves to **peach `#e2aaa1`** through the kitty [Yoake theme](../kitty/cyberpunk.conf). The decorative bars at the top and bottom step through ANSI `31`–`36`. Because the colors are ANSI-indexed, fastfetch automatically matches whatever terminal palette is active.
 
 ## Modules
 
