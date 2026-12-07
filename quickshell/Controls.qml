@@ -4,23 +4,25 @@ import Quickshell.Hyprland
 
 // Shared open-state for the bar islands / popups.
 //   open: "" | "cc" | "monitors" | "clock" | "launcher" | "power"
-//   page: control-center sub page — "main" | "wifi" | "bluetooth"
+//   page: control-center sub page — "main" | "wifi" | "bluetooth" | "monitors"
 //   screen: monitor the island opened on (focused monitor at open time)
 QtObject {
     property string open: ""
     property string page: "main"
     property string screen: ""
-    property int dashTab: 0           // clock dashboard: 0 dashboard, 1 media, 2 performance
+    property int dashTab: 0           // clock dashboard: 0 dashboard, 1 media, 2 performance, 3 controls
 
     property bool dnd: false
     property bool nightLight: false
 
     function _resolve(name) {
         switch (name) {
-            case "wifi":       return { open: "cc", page: "wifi" }
-            case "bluetooth":  return { open: "cc", page: "bluetooth" }
-            case "system": case "cc": case "volume": case "brightness":
-                               return { open: "cc", page: "main" }
+            // the control center lives in the middle island's "Controls" tab
+            case "wifi":       return { open: "clock", page: "wifi", tab: 3 }
+            case "bluetooth":  return { open: "clock", page: "bluetooth", tab: 3 }
+            case "monitors":   return { open: "clock", page: "monitors", tab: 3 }
+            case "system": case "cc": case "volume": case "brightness": case "controls":
+                               return { open: "clock", page: "main", tab: 3 }
             case "dashboard":   return { open: "clock", page: "main", tab: 0 }
             case "media":       return { open: "clock", page: "main", tab: 1 }
             case "performance": return { open: "clock", page: "main", tab: 2 }
@@ -35,7 +37,7 @@ QtObject {
     }
     function toggle(name) {
         const r = _resolve(name)
-        if (open === r.open && (r.open !== "cc" || page === r.page)
+        if (open === r.open && page === r.page
             && (r.tab === undefined || r.tab === dashTab)) close()
         else _set(r)
     }

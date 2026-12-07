@@ -10,7 +10,7 @@ import "../dashboard"
 // Three dynamic islands. Click one and it morphs into its panel:
 //   left   — Arch + workspaces   → app launcher
 //   center — date / clock        → media + calendar
-//   right  — cpu/mem + status    → control center (Wi-Fi / Bluetooth / displays)
+//   right  — wifi / bluetooth / battery icons (click → the center's Controls tab)
 // The window covers the screen but only takes input on the islands, except
 // while one is open — then a click anywhere else closes it.
 // (Frame.qml / Drawer.qml hold the alternative Caelestia-style frame, unused.)
@@ -25,8 +25,7 @@ Scope {
 
             readonly property string which: Theme.Controls.open
             readonly property bool here: Theme.Controls.screen === "" || Theme.Controls.screen === modelData.name
-            readonly property bool anyOpen: here && (which === "cc" || which === "monitors"
-                                                    || which === "clock" || which === "launcher")
+            readonly property bool anyOpen: here && (which === "clock" || which === "launcher")
 
             anchors { top: true; left: true; right: true }
             implicitHeight: modelData.height
@@ -50,7 +49,7 @@ Scope {
                 id: catcher
                 anchors.fill: parent
                 focus: true
-                Keys.onEscapePressed: Theme.Controls.open === "cc" && Theme.Controls.page !== "main"
+                Keys.onEscapePressed: Theme.Controls.page !== "main"
                     ? Theme.Controls.go("main") : Theme.Controls.close()
                 MouseArea { anchors.fill: parent; enabled: win.anyOpen; onClicked: Theme.Controls.close() }
             }
@@ -91,20 +90,10 @@ Scope {
                 side: 1
                 flush: true
                 anchors.right: parent.right
-                expanded: win.here && (win.which === "cc" || win.which === "monitors")
-                expandedWidth: win.which === "monitors" ? 360 : 412
-                panel: win.which === "monitors" ? monitorsC : ccC
-                Component { id: ccC; ControlCenter {} }
-                Component { id: monitorsC; MonitorsPanel {} }
                 RowLayout {
                     height: 34
-                    spacing: 6
-                    Item { implicitWidth: 2 }
-                    Cpu {}
-                    Mem {}
-                    Separator {}
+                    spacing: 0
                     Status {}
-                    PowerButton {}
                 }
             }
 

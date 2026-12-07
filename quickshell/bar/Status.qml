@@ -5,14 +5,14 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import "../" as Theme
 
-// Status cluster (wifi · bluetooth · volume · battery). One hover pill —
-// click opens the control center; scroll changes volume.
+// Status cluster (wifi · bluetooth · battery). One hover pill — click opens
+// the Controls tab of the middle island; scroll changes volume.
 Rectangle {
     id: root
     Layout.preferredHeight: 26
     implicitWidth: row.implicitWidth + 20
     radius: 6
-    color: ma.containsMouse || Theme.Controls.open === "cc"
+    color: ma.containsMouse || (Theme.Controls.open === "clock" && Theme.Controls.dashTab === 3)
          ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.16) : Theme.Yoake.alpha(Theme.Yoake.surface, 0.55)
     Behavior on color { ColorAnimation { duration: 150 } }
 
@@ -52,10 +52,6 @@ Rectangle {
             text: !root.btOn ? "󰂲" : root.btConn ? "󰂱" : "󰂯"
             color: root.btConn ? Theme.Yoake.slateBlue : root.btOn ? Theme.Yoake.fg : Theme.Yoake.muted
         }
-        Glyph {
-            text: root.muted || root.vol === 0 ? "󰝟" : root.vol < 35 ? "󰕿" : root.vol < 70 ? "󰖀" : "󰕾"
-            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.fg
-        }
         RowLayout {
             visible: root.hasBat
             spacing: 4
@@ -69,11 +65,6 @@ Rectangle {
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
             }
-        }
-        Glyph {
-            visible: Theme.Controls.dnd
-            text: "󰂛"
-            color: Theme.Yoake.mauve
         }
     }
 

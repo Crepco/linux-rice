@@ -30,7 +30,8 @@ Item {
         id: pager
         width: parent.width
         sourceComponent: root.shownPage === "wifi" ? wifiC
-                       : root.shownPage === "bluetooth" ? btC : mainC
+                       : root.shownPage === "bluetooth" ? btC
+                       : root.shownPage === "monitors" ? monC : mainC
         onLoaded: { item.width = Qt.binding(() => pager.width); enter.restart() }
 
         ParallelAnimation {
@@ -42,6 +43,14 @@ Item {
 
     Component { id: wifiC; WifiPage {} }
     Component { id: btC;   BluetoothPage {} }
+    Component {
+        id: monC
+        ColumnLayout {
+            spacing: 10
+            IconButton { icon: "󰁍"; onTapped: Theme.Controls.go("main") }
+            MonitorsPanel { Layout.fillWidth: true }
+        }
+    }
 
     Component {
         id: mainC
@@ -153,7 +162,7 @@ Item {
             // ── Quick tiles ──
             GridLayout {
                 Layout.fillWidth: true
-                columns: 2
+                columns: main.width > 600 ? 4 : 2
                 rowSpacing: 8
                 columnSpacing: 8
 
@@ -247,7 +256,7 @@ Item {
                 ActionButton {
                     Layout.fillWidth: true
                     text: "󰍹  Displays"
-                    onTapped: Theme.Controls.show("monitors")
+                    onTapped: Theme.Controls.go("monitors")
                 }
                 ActionButton {
                     Layout.fillWidth: true

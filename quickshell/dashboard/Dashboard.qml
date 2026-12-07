@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
 import "../" as Theme
+import "../controls"
 
-// Clock-island dashboard: tabs for Dashboard / Media / Performance.
+// Clock-island dashboard: tabs for Dashboard / Media / Performance / Controls.
 ColumnLayout {
     id: root
     spacing: 14
 
     readonly property int tab: Theme.Controls.dashTab
-    readonly property var tabs: [["󰕮", "Dashboard"], ["󰝚", "Media"], ["󰓅", "Performance"]]
+    readonly property var tabs: [["󰕮", "Dashboard"], ["󰝚", "Media"], ["󰓅", "Performance"], ["󰒓", "Controls"]]
 
     // ── Tab bar ──
     Item {
@@ -86,7 +87,7 @@ ColumnLayout {
     Loader {
         id: page
         Layout.fillWidth: true
-        sourceComponent: root.tab === 0 ? homeC : root.tab === 1 ? mediaC : perfC
+        sourceComponent: [homeC, mediaC, perfC, ccC][root.tab] ?? homeC
         onLoaded: enter.restart()
         ParallelAnimation {
             id: enter
@@ -97,4 +98,5 @@ ColumnLayout {
     Component { id: homeC; Home {} }
     Component { id: mediaC; MediaPage {} }
     Component { id: perfC; Performance {} }
+    Component { id: ccC; ControlCenter {} }
 }
