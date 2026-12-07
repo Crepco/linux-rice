@@ -27,6 +27,7 @@ THEME = CACHE / "theme.json"
 KITTY = HOME / ".config" / "kitty" / "yoake-colors.conf"
 HYPR = CACHE / "hypr-colors.lua"
 SPICE = HOME / ".config" / "spicetify" / "Themes" / "text" / "color.ini"
+STARSHIP = HOME / ".config" / "starship.toml"
 FF_SRC = HOME / ".config" / "fastfetch" / "logo.png"          # original artwork (untouched)
 FF_OUT = CACHE / "fastfetch-logo.png"                           # recoloured copy fastfetch shows
 
@@ -280,8 +281,22 @@ def apply_fastfetch(c):
         tmp.replace(FF_OUT)
 
 
+def apply_starship(c):
+    """Rewrite the [palettes.yoake] block; starship re-reads its config on every prompt."""
+    if not STARSHIP.exists():
+        return
+    s = STARSHIP.read_text()
+    block = "[palettes.yoake]\n" + "".join(f'{k} = "{v.lower()}"\n' for k, v in {
+        "peach": c["peach"], "cream": c["cream"], "rose": c["rose"], "muted": c["muted"]}.items())
+    if re.search(r"^\[palettes\.yoake\]", s, flags=re.M):
+        s = re.sub(r"^\[palettes\.yoake\]\n[^\[]*", block, s, flags=re.M)
+    else:
+        s = s.rstrip() + "\n\n" + block
+    STARSHIP.write_text(s)
+
+
 def apply_all(c):
-    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch):
+    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship):
         try:
             f(c)
         except Exception as ex:  # one app failing shouldn't stop the rest

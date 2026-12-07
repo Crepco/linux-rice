@@ -1,0 +1,65 @@
+# Yoake (夜明け) starship prompt
+# Line 1: folder icon + directory
+# Line 2: small arrow + cursor
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$line_break\
+$character"""
+
+add_newline = true
+
+# colours come from the yoake palette at the bottom, rewritten by
+# ~/.config/quickshell/scripts/wallpaper.py whenever the wallpaper changes
+palette = "yoake"
+
+[character]
+success_symbol = "[ ›](peach)"
+error_symbol   = "[ ›](rose)"
+vimcmd_symbol  = "[ ‹](muted)"
+
+[directory]
+format = "[ ](cream)[$path]($style)[$read_only]($read_only_style) "
+style = "bold cream"
+read_only = " "
+read_only_style = "rose"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "~"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = " "
+style = "muted"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "peach"
+conflicted = "≠"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+[cmd_duration]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[palettes.yoake]
+peach = "#a7d4dc"
+cream = "#c6d4e6"
+rose = "#c37f7f"
+muted = "#89939f"
