@@ -96,18 +96,78 @@ def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
 
+# OKLCH: perceptual lightness / chroma / hue, so equal numbers look equally
+# bright and vivid whatever the hue (HSL lies about this — yellow vs blue).
+
+def _srgb_to_lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _lin_to_srgb(c):
+    return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def rgb_to_oklch(r, g, b):
+    r, g, b = _srgb_to_lin(r), _srgb_to_lin(g), _srgb_to_lin(b)
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
+    a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+    bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    import math
+    return L, math.hypot(a, bb), (math.degrees(math.atan2(bb, a)) % 360)
+
+
+def _oklch_to_lin(L, C, H):
+    import math
+    a, b = C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+    l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    return (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+            -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+            -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+
+
+def oklch(L, C, H):
+    """OKLCH → hex, pulling chroma in until the colour fits in sRGB (keeps hue + lightness)."""
+    L = clamp(L, 0, 1)
+    lo, hi = 0.0, max(C, 0)
+    if all(-1e-4 <= v <= 1 + 1e-4 for v in _oklch_to_lin(L, hi, H)):
+        lo = hi
+    else:
+        for _ in range(24):
+            mid = (lo + hi) / 2
+            if all(-1e-4 <= v <= 1 + 1e-4 for v in _oklch_to_lin(L, mid, H)):
+                lo = mid
+            else:
+                hi = mid
+    return hexc(*(_lin_to_srgb(clamp(v, 0, 1)) for v in _oklch_to_lin(L, lo, H)))
+
+
+def hdist(a, b):
+    """Angular distance between two hues in degrees."""
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+def hmix(a, b, t):
+    """Move hue a toward hue b by fraction t along the short way round."""
+    d = ((b - a + 180) % 360) - 180
+    return (a + d * t) % 360
+
+
 def sample(still: Path):
-    """Quantise to a handful of colours → [(weight, h, l, s)]."""
-    r = run("magick", str(still), "-resize", "200x200^", "-colors", "12", "-format", "%c", "histogram:info:-")
+    """Quantise to a handful of colours → [(weight, L, C, H)] in OKLCH."""
+    r = run("magick", str(still), "-resize", "240x240^", "-colors", "16", "-format", "%c", "histogram:info:-")
     cols, total = [], 0
     for line in r.stdout.splitlines():
         m = re.search(r"(\d+):\s*\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)", line)
         if not m:
             continue
         n = int(m.group(1))
-        rgb = [float(m.group(i)) / 255 for i in (2, 3, 4)]
-        h, l, s = colorsys.rgb_to_hls(*rgb)
-        cols.append([n, h, l, s])
+        cols.append([n, *rgb_to_oklch(*(float(m.group(i)) / 255 for i in (2, 3, 4)))])
         total += n
     for c in cols:
         c[0] /= max(total, 1)
@@ -115,63 +175,85 @@ def sample(still: Path):
 
 
 def palette(still: Path) -> dict:
-    cols = sample(still)
-    if not cols:
-        cols = [[1.0, 0.66, 0.4, 0.2]]
+    """Colour-theory palette from the wallpaper.
 
-    # primary accent: vivid, mid-to-light, and reasonably present
-    def score(c):
-        w, h, l, s = c
-        light = 1 - abs(l - 0.62) * 1.6
-        return s * max(light, 0.05) * (w ** 0.35)
-
-    accent = max(cols, key=score)
-    ah, al, as_ = accent[1], accent[2], accent[3]
-    if as_ < 0.08:          # monochrome wallpaper: borrow a warm default
-        ah, as_ = 0.03, 0.4
-
-    # secondary: a different hue, prefer bright
-    others = [c for c in cols if hue_dist(c[1], ah) > 0.06 and c[3] > 0.1]
-    if others:
-        sec = max(others, key=lambda c: c[3] * (0.3 + c[2]) * (c[0] ** 0.3))
-        sh, ss = sec[1], sec[3]
-    else:
-        sh, ss = ah + 0.07, as_
-
-    # tertiary: the hue furthest from the accent (cool counterpoint)
-    far = [c for c in cols if c[3] > 0.12 and c[0] >= 0.04 and hue_dist(c[1], ah) >= 0.12]
-    th = max(far, key=lambda c: c[0] * c[3])[1] if far else ah + 0.12   # else: analogous shift
-
-    # base: the hue of the dark areas (circular weighted mean)
+    * base     — the hue of the image's shadows, as a tinted (not grey) dark ramp
+    * primary  — the image's most striking colour, pushed to a vivid, readable accent
+    * second / third — other real hues from the image, each ≥ 35° away so they
+      don't repeat; a one-colour image falls back to its analogous neighbours
+      (±40°), so the accents stay in the wallpaper's own colour family
+    * red/green/yellow/blue/cyan — kept recognisable but pulled 25% toward the
+      primary hue and given its chroma, so they sit in the same family
+    """
     import math
-    dark = [c for c in cols if c[2] < 0.45] or cols
-    x = sum(c[0] * math.cos(2 * math.pi * c[1]) for c in dark)
-    y = sum(c[0] * math.sin(2 * math.pi * c[1]) for c in dark)
-    bh = (math.atan2(y, x) / (2 * math.pi)) % 1.0 if (x or y) else ah
-    bs = clamp(sum(c[0] * c[3] for c in dark) / max(sum(c[0] for c in dark), 1e-6), 0.1, 0.24)
+    cols = sample(still) or [[1.0, 0.6, 0.08, 30.0]]
 
-    a_s = clamp(as_, 0.38, 0.62)
-    s_s = clamp(ss, 0.3, 0.55)
-    return {
-        "bg":        hls(bh, 0.150, bs),
-        "surface":   hls(bh, 0.250, bs * 0.8),
-        "surfaceAlt": hls(bh, 0.195, bs * 0.85),
-        "border":    hls(bh, 0.350, bs * 0.6),
-        "borderMid": hls(bh, 0.480, bs * 0.45),
-        "fg":        hls(sh, 0.840, s_s * 0.9),
-        "fgDim":     hls(sh, 0.760, 0.16),
-        "muted":     hls(bh + 0.05, 0.580, 0.10),
-        "peach":     hls(ah, 0.760, a_s),
-        "peachHi":   hls(ah + 0.015, 0.810, a_s),
-        "cream":     hls(sh, 0.840, s_s * 0.9),
-        "mauve":     hls(bh + 0.05, 0.600, 0.14),
-        "purple":    hls(bh + 0.05, 0.600, 0.14),
-        "slateBlue": hls(th, 0.620, clamp(as_ * 0.6, 0.22, 0.38)),
-        "sage":      hls(0.41, 0.620, 0.16),
-        "teal":      hls(0.50, 0.580, 0.13),
-        "rose":      hls(0.0, 0.630, 0.36),
-        "gold":      hls(0.105, 0.700, 0.45),
+    # base hue: chroma-weighted circular mean of the darker half of the image
+    dark = [c for c in cols if c[1] < 0.55] or cols
+    x = sum(c[0] * c[2] * math.cos(math.radians(c[3])) for c in dark)
+    y = sum(c[0] * c[2] * math.sin(math.radians(c[3])) for c in dark)
+    bh = math.degrees(math.atan2(y, x)) % 360 if (abs(x) + abs(y)) > 1e-5 else 280.0
+    dark_c = sum(c[0] * c[2] for c in dark) / max(sum(c[0] for c in dark), 1e-6)
+    bc = clamp(dark_c * 0.55, 0.018, 0.045)
+
+    # accents: colourful areas, salience = chroma × presence (ignore near-greys)
+    vivid = [c for c in cols if c[2] > 0.025 and c[0] > 0.004]
+    sal = lambda c: c[2] ** 1.3 * c[0] ** 0.35 * (1.15 - abs(c[1] - 0.65))
+    vivid.sort(key=sal, reverse=True)
+
+    p = vivid[0] if vivid else [0, 0.7, 0.06, hmix(bh, bh + 30, 1)]
+    ph, src_c = p[3], p[2]
+    # accents get at least this much chroma, more if the image is vivid
+    ac = clamp(src_c * 1.35, 0.085, 0.16)
+
+    def pick(avoid, fallback):
+        # only clearly coloured areas count: greys with a faint cast turn to mud when boosted
+        for c in vivid:
+            if c[2] >= 0.05 and c[0] >= 0.01 and all(hdist(c[3], a) >= 35 for a in avoid):
+                return c[3], c[2]
+        return fallback, None
+
+    # second accent: real image hue if there is one, else analogous (toward the base hue's side)
+    side = 1 if ((bh - ph + 360) % 360) < 180 else -1
+    sh, s_src = pick([ph], (ph + 40 * side) % 360)
+    th, t_src = pick([ph, sh], (ph - 40 * side) % 360)   # else the analogous hue on the other side
+    sc = clamp((s_src or src_c) * 1.3, 0.07, 0.14)
+    tc = clamp((t_src or src_c) * 1.2, 0.06, 0.12)
+
+    # semantic colours: canonical hue nudged toward the primary
+    def sem(hue, L=0.76, Cm=1.0):
+        return oklch(L, clamp(ac * Cm, 0.09, 0.15), hmix(hue, ph, 0.25))
+
+    c = {
+        # tinted dark ramp
+        "bg":         oklch(0.205, bc, bh),
+        "surfaceAlt": oklch(0.250, bc * 1.05, bh),
+        "surface":    oklch(0.300, bc * 1.10, bh),
+        "border":     oklch(0.370, bc * 1.00, bh),
+        "borderMid":  oklch(0.490, bc * 0.90, bh),
+        # text: near-white with a breath of the primary, dim text leans to the base
+        "fg":         oklch(0.930, 0.022, ph),
+        "fgDim":      oklch(0.780, 0.030, hmix(bh, ph, 0.4)),
+        "muted":      oklch(0.620, 0.038, bh),
+        # accents
+        "peach":      oklch(0.800, ac, ph),
+        "peachHi":    oklch(0.870, ac * 0.80, ph),
+        "cream":      oklch(0.850, sc, sh),
+        "slateBlue":  oklch(0.760, tc, th),
+        "mauve":      oklch(0.760, sc * 0.80, hmix(ph, sh, 0.5)),
+        "purple":     oklch(0.720, tc * 0.85, hmix(sh, th, 0.5)),
+        # semantic
+        "rose":       sem(18, 0.70),
+        "sage":       sem(150, 0.78),
+        "gold":       sem(85, 0.84),
+        "teal":       sem(195, 0.78),
     }
+    blue = sem(255, 0.72)
+    bright = lambda hue, L: sem(hue, L, 0.85)
+    c["ansi"] = [c["surface"], c["rose"], c["sage"], c["gold"], blue, c["mauve"], c["teal"], c["fgDim"],
+                 c["borderMid"], bright(18, 0.78), bright(150, 0.85), bright(85, 0.90), bright(255, 0.80),
+                 oklch(0.84, sc * 0.7, hmix(ph, sh, 0.5)), bright(195, 0.85), c["fg"]]
+    return c
 
 
 # ─────────────────────────────── index ────────────────────────────────
@@ -199,15 +281,21 @@ def entry(p: Path, index: dict) -> dict:
     return {**e, "colors": fixed} if fixed else e
 
 
+PALETTE_VERSION = 2   # bump when palette() changes so cached colours are rebuilt
+
+
 def _entry(p: Path, index: dict) -> dict:
     key = key_of(p)
-    if key in index and Path(index[key]["thumb"]).exists() and Path(index[key]["still"]).exists():
-        return index[key]
+    e = index.get(key)
+    if e and Path(e["thumb"]).exists() and Path(e["still"]).exists():
+        if e.get("pv") != PALETTE_VERSION:
+            e["colors"], e["pv"] = palette(Path(e["still"])), PALETTE_VERSION
+        return e
     still = still_of(p, key)
     e = {
         "path": str(p), "name": p.stem, "kind": kind_of(p), "key": key,
         "still": str(still), "thumb": str(thumb_of(still, key)),
-        "colors": palette(still),
+        "colors": palette(still), "pv": PALETTE_VERSION,
     }
     index[key] = e
     return e
