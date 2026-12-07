@@ -73,6 +73,9 @@ Singleton {
 
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
 
+    // set by lock/LockScreen.qml — the live wallpaper pauses while locked
+    property bool locked: false
+
     // ── wallpaper switching ──
     property bool switching: false
     function setWallpaper(path) {

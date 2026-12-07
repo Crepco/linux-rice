@@ -12,6 +12,7 @@ Scope {
     id: root
 
     property bool locked: false
+    onLockedChanged: Theme.Yoake.locked = locked
     property string input_: ""
     property string status: ""
     property bool authError: false

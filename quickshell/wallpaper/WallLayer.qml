@@ -14,7 +14,8 @@ Item {
     Image {
         anchors.fill: parent
         visible: root.kind === "image" || (root.kind === "video" && video.status !== Loader.Ready)
-        source: root.kind === "image" ? "file://" + root.path : root.kind === "video" ? "file://" + root.still : ""
+        source: root.kind === "image" ? "file://" + root.path
+              : root.kind === "video" && video.status !== Loader.Ready ? "file://" + root.still : ""
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         cache: false

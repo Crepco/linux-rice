@@ -3,6 +3,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import "../" as Theme
 
 Variants {
@@ -20,12 +21,18 @@ Variants {
 
         property Item current: null
 
+        // live wallpapers only play while they can be seen: paused under a
+        // fullscreen window on this monitor and behind the lock screen
+        readonly property bool live: !(Hyprland.monitorFor(win.screen)?.activeWorkspace?.hasFullscreen ?? false)
+                                     && !Theme.Yoake.locked
+
         Component { id: layerComp; WallLayer {} }
 
         function show() {
             const y = Theme.Yoake
             if (current && current.path === y.wallpaper) return
             const next = layerComp.createObject(stage, { path: y.wallpaper, kind: y.wallKind, still: y.wallStill, opacity: 0, scale: 1.06 })
+            next.playing = Qt.binding(() => win.live)
             const prev = current
             current = next
             next.ready.connect(() => {

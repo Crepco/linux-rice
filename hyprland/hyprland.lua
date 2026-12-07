@@ -29,7 +29,10 @@ local lock = "qs ipc call lock activate"
 -------------------
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("quickshell")
+	-- Quickshell on the AMD iGPU (the one driving the screen) instead of the
+	-- NVIDIA dGPU: Mesa EGL + VA-API video decode. MALLOC_ARENA_MAX trims
+	-- glibc's per-thread heaps, which bloat Qt's many threads.
+	hl.exec_cmd("env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json LIBVA_DRIVER_NAME=radeonsi QT_FFMPEG_DECODING_HW_DEVICE_TYPES=vaapi MALLOC_ARENA_MAX=2 quickshell")
 	-- wallpaper: drawn by Quickshell (wallpaper/Background.qml); pick one with SUPER+SHIFT+W
 	-- Polkit auth agent — without it GUI apps can never show a password prompt
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
