@@ -54,14 +54,7 @@ return {
       dashboard = {
         enabled = true,
         preset = {
-          header = table.concat({
-            "██╗   ██╗ ██████╗  █████╗ ██╗  ██╗███████╗",
-            "╚██╗ ██╔╝██╔═══██╗██╔══██╗██║ ██╔╝██╔════╝",
-            " ╚████╔╝ ██║   ██║███████║█████╔╝ █████╗  ",
-            "  ╚██╔╝  ██║   ██║██╔══██║██╔═██╗ ██╔══╝  ",
-            "   ██║   ╚██████╔╝██║  ██║██║  ██╗███████╗",
-            "   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝",
-          }, "\n"),
+          header = girl,
           keys = {
             { icon = "󰈞 ", key = "f", desc = "Find file",    action = ":lua Snacks.picker.files()" },
             { icon = "󰊄 ", key = "g", desc = "Grep text",    action = ":lua Snacks.picker.grep()" },
@@ -72,13 +65,10 @@ return {
             { icon = "󰗼 ", key = "q", desc = "Quit",         action = ":qa" },
           },
         },
-        -- art on the left, logo + menu on the right; on narrow windows the
-        -- second pane is dropped, so the menu goes first
         sections = {
           { section = "header", padding = 2 },
           { section = "keys", gap = 1, padding = 2 },
           { section = "startup" },
-          { pane = 2, text = { girl, hl = "SnacksDashboardHeader" }, padding = 1, align = "center" },
         },
       },
     },
