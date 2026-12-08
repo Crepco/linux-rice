@@ -10,7 +10,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 24
     radius: 6
     color: ma.containsMouse || Theme.Controls.open === "clock"
-         ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
+         ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18) : "transparent"
 
     property string currentTime: ""
     property string meridiem: ""
@@ -41,21 +41,21 @@ Rectangle {
 
         Text {
             text: root.dateStr
-            color: Theme.Yoake.fgDim
+            color: Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
             Layout.rightMargin: 8
         }
         Text {
             text: root.currentTime
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             font.weight: Font.DemiBold
         }
         Text {
             text: root.meridiem
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm - 2
             Layout.alignment: Qt.AlignBottom

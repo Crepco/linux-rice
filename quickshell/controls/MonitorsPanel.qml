@@ -95,13 +95,13 @@ ColumnLayout {
         spacing: 8
         Text {
             text: "󰍹"
-            color: Theme.Yoake.peach
+            color: Theme.Shizuku.peach
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Displays"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
@@ -115,7 +115,7 @@ ColumnLayout {
     Text {
         visible: root.monitors.length === 0
         text: root.busy ? "Loading…" : "No monitors found"
-        color: Theme.Yoake.muted
+        color: Theme.Shizuku.muted
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm
     }
@@ -129,8 +129,8 @@ ColumnLayout {
             Layout.fillWidth: true
             implicitHeight: monCol.implicitHeight + 20
             radius: 8
-            color: Theme.Yoake.surfaceAlt
-            border.color: Theme.Yoake.border
+            color: Theme.Shizuku.surfaceAlt
+            border.color: Theme.Shizuku.border
             border.width: 1
 
             ColumnLayout {
@@ -146,7 +146,7 @@ ColumnLayout {
                     spacing: 8
                     Text {
                         text: mon.name
-                        color: Theme.Yoake.fg
+                        color: Theme.Shizuku.fg
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeMd
                         Layout.fillWidth: true
@@ -155,7 +155,7 @@ ColumnLayout {
                         text: mon.width + "x" + mon.height + " @ "
                             + Math.round(mon.refresh) + "Hz  ·  "
                             + mon.x + "," + mon.y
-                        color: Theme.Yoake.fgDim
+                        color: Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                     }
@@ -167,7 +167,7 @@ ColumnLayout {
                     spacing: 6
                     Text {
                         text: "Rotate"
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         Layout.fillWidth: true
@@ -191,7 +191,7 @@ ColumnLayout {
                     visible: root.monitors.length > 1
                     Text {
                         text: "Place"
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         Layout.fillWidth: true
@@ -202,7 +202,7 @@ ColumnLayout {
                         delegate: PillButton {
                             required property var modelData
                             text: modelData.label
-                            accent: Theme.Yoake.slateBlue
+                            accent: Theme.Shizuku.slateBlue
                             onTapped: root.place(mon, modelData.side)
                         }
                     }
@@ -213,7 +213,7 @@ ColumnLayout {
 
     Text {
         text: "Runtime only — edit hyprland.conf to persist"
-        color: Theme.Yoake.muted
+        color: Theme.Shizuku.muted
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm
         Layout.alignment: Qt.AlignHCenter

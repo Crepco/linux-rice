@@ -24,7 +24,7 @@ Scope {
     IpcHandler {
         target: "wallpaper"
         function toggle(): void { root.toggle() }
-        function set(path: string): void { Theme.Yoake.setWallpaper(path) }
+        function set(path: string): void { Theme.Shizuku.setWallpaper(path) }
     }
 
     Process {
@@ -65,7 +65,7 @@ Scope {
             function step(d) { if (n) cur = (cur + d + n) % n }
             function apply() {
                 if (!sel) return
-                Theme.Yoake.setWallpaper(sel.path)
+                Theme.Shizuku.setWallpaper(sel.path)
                 root.close()
             }
 
@@ -73,12 +73,12 @@ Scope {
             Connections {
                 target: root
                 function onWallsChanged() {
-                    const i = root.walls.findIndex(w => w.path === Theme.Yoake.wallpaper)
+                    const i = root.walls.findIndex(w => w.path === Theme.Shizuku.wallpaper)
                     win.cur = Math.max(0, i)
                 }
             }
             Component.onCompleted: {
-                const i = root.walls.findIndex(w => w.path === Theme.Yoake.wallpaper)
+                const i = root.walls.findIndex(w => w.path === Theme.Shizuku.wallpaper)
                 cur = Math.max(0, i)
                 introAnim.start()
             }
@@ -89,7 +89,7 @@ Scope {
             // soft dim so the cards read over any wallpaper
             Rectangle {
                 anchors.fill: parent
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.5 * win.intro)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.5 * win.intro)
             }
             MouseArea { anchors.fill: parent; onClicked: root.close() }
 
@@ -184,7 +184,7 @@ Scope {
                                                      0, 0, 0, 1)
                             }
 
-                            Rectangle { anchors.fill: parent; color: Theme.Yoake.surface }
+                            Rectangle { anchors.fill: parent; color: Theme.Shizuku.surface }
                             Image {
                                 anchors.fill: parent
                                 source: "file://" + card.modelData.thumb
@@ -216,7 +216,7 @@ Scope {
                             anchors.fill: parent
                             color: "transparent"
                             border.width: card.isCur ? 2 : 0
-                            border.color: Theme.Yoake.peach
+                            border.color: Theme.Shizuku.peach
                         }
                     }
 
@@ -229,12 +229,12 @@ Scope {
                         Rectangle {
                             visible: card.modelData.kind !== "image"
                             implicitWidth: badge.implicitWidth + 14; implicitHeight: 20; radius: 6
-                            color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.75)
+                            color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.75)
                             Text {
                                 id: badge
                                 anchors.centerIn: parent
                                 text: card.modelData.kind === "video" ? "LIVE" : "GIF"
-                                color: Theme.Yoake.peach
+                                color: Theme.Shizuku.peach
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: 10
                                 font.weight: Font.Bold
@@ -242,14 +242,14 @@ Scope {
                             }
                         }
                         Rectangle {
-                            visible: card.modelData.path === Theme.Yoake.wallpaper
+                            visible: card.modelData.path === Theme.Shizuku.wallpaper
                             implicitWidth: cur.implicitWidth + 14; implicitHeight: 20; radius: 6
-                            color: Theme.Yoake.peach
+                            color: Theme.Shizuku.peach
                             Text {
                                 id: cur
                                 anchors.centerIn: parent
                                 text: "CURRENT"
-                                color: Theme.Yoake.bg
+                                color: Theme.Shizuku.bg
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: 10
                                 font.weight: Font.Bold
@@ -298,7 +298,7 @@ Scope {
                 anchors.bottomMargin: 36
                 opacity: 0.8 * win.intro
                 text: "←  →  browse      enter  apply      esc  close"
-                color: Theme.Yoake.fgDim
+                color: Theme.Shizuku.fgDim
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
                 style: Text.Raised; styleColor: "#80000000"
@@ -309,7 +309,7 @@ Scope {
                 anchors.centerIn: parent
                 visible: root.loading
                 text: "Preparing thumbnails…"
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
             }
@@ -317,7 +317,7 @@ Scope {
                 anchors.centerIn: parent
                 visible: !root.loading && root.walls.length === 0
                 text: "Drop images, gifs or videos into ~/Pictures/wallpapers"
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
             }

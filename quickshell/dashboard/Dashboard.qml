@@ -33,7 +33,7 @@ ColumnLayout {
                         anchors.margins: 2
                         anchors.bottomMargin: 6
                         radius: 8
-                        color: tma.containsMouse && !tabItem.active ? Theme.Yoake.alpha(Theme.Yoake.fg, 0.05) : "transparent"
+                        color: tma.containsMouse && !tabItem.active ? Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.05) : "transparent"
                     }
                     Column {
                         anchors.centerIn: parent
@@ -42,7 +42,7 @@ ColumnLayout {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: tabItem.modelData[0]
-                            color: tabItem.active ? Theme.Yoake.peach : Theme.Yoake.muted
+                            color: tabItem.active ? Theme.Shizuku.peach : Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: 17
                             Behavior on color { ColorAnimation { duration: 160 } }
@@ -50,7 +50,7 @@ ColumnLayout {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: tabItem.modelData[1]
-                            color: tabItem.active ? Theme.Yoake.fg : Theme.Yoake.muted
+                            color: tabItem.active ? Theme.Shizuku.fg : Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                             font.weight: tabItem.active ? Font.DemiBold : Font.Normal
@@ -71,14 +71,14 @@ ColumnLayout {
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width; height: 1
-            color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.14)
+            color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.14)
         }
         Rectangle {
             anchors.bottom: parent.bottom
             height: 3; radius: 1.5
             width: 72
             x: (root.tab + 0.5) * (parent.width / root.tabs.length) - width / 2
-            color: Theme.Yoake.peach
+            color: Theme.Shizuku.peach
             Behavior on x { NumberAnimation { duration: 280; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
         }
     }

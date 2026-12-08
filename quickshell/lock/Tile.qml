@@ -7,7 +7,7 @@ import "../" as Theme
 
 Rectangle {
     radius: 22
-    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.06)
+    color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06)
     border.width: 1
-    border.color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.06)
+    border.color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06)
 }

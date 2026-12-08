@@ -38,7 +38,7 @@ ColumnLayout {
             Layout.preferredWidth: 56
             Layout.preferredHeight: 56
             radius: 8
-            color: Theme.Yoake.surfaceAlt
+            color: Theme.Shizuku.surfaceAlt
 
             Image {
                 anchors.fill: parent
@@ -50,7 +50,7 @@ ColumnLayout {
                 anchors.centerIn: parent
                 text: "󰝚"  // music note placeholder
                 visible: !root.player || (root.player.trackArtUrl ?? "") === ""
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeLg
             }
@@ -61,7 +61,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Text {
                 text: root.player?.trackTitle || "Nothing playing"
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
                 font.weight: Font.DemiBold
@@ -70,7 +70,7 @@ ColumnLayout {
             }
             Text {
                 text: root.player?.trackArtist || (root.player ? (root.player.identity ?? "") : "open a player to begin")
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
                 elide: Text.ElideRight
@@ -123,7 +123,7 @@ ColumnLayout {
                         width: parent.width
                         radius: width / 2
                         // dawn gradient across the bars: peach → slate
-                        color: viz.mix(Theme.Yoake.peach, Theme.Yoake.slateBlue,
+                        color: viz.mix(Theme.Shizuku.peach, Theme.Shizuku.slateBlue,
                                        parent.index / (viz.barCount - 1))
                         height: {
                             const amp = Math.min(1, (peakMon.peak ?? 0) * 1.7)
@@ -150,8 +150,8 @@ ColumnLayout {
             property bool enabled_: true
             signal tapped()
             text: glyph
-            color: !enabled_ ? Theme.Yoake.alpha(Theme.Yoake.muted, 0.4)
-                 : bma.containsMouse ? Theme.Yoake.peachHi : Theme.Yoake.peach
+            color: !enabled_ ? Theme.Shizuku.alpha(Theme.Shizuku.muted, 0.4)
+                 : bma.containsMouse ? Theme.Shizuku.peachHi : Theme.Shizuku.peach
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
             MouseArea {

@@ -1,6 +1,6 @@
 # hyprland
 
-[Hyprland](https://hypr.land) compositor config. Yoake-themed window borders (peach → cream gradient active border @ 45°), gentle blur, rounded corners, and a slide animation for workspace switching.
+[Hyprland](https://hypr.land) compositor config. Shizuku-themed window borders (peach → cream gradient active border @ 45°), gentle blur, rounded corners, and a slide animation for workspace switching.
 
 Place these files in `~/.config/hypr/` (the tool reads from `hypr/`, not `hyprland/`).
 

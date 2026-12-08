@@ -24,7 +24,7 @@ Item {
     anchors.fill: parent
 
     readonly property string user: Quickshell.env("USER") || "user"
-    readonly property string wallpaper: "file://" + Theme.Yoake.wallStill
+    readonly property string wallpaper: "file://" + Theme.Shizuku.wallStill
 
     // ── clock state ──
     property var now: new Date()
@@ -37,7 +37,7 @@ Item {
     NumberAnimation { id: introAnim; target: root; property: "intro"; from: 0; to: 1; duration: 420; easing.type: Easing.OutCubic }
 
     // ── Wallpaper (sharp, dimmed a touch) ──
-    Rectangle { anchors.fill: parent; color: Theme.Yoake.bg }
+    Rectangle { anchors.fill: parent; color: Theme.Shizuku.bg }
     Image {
         id: wall
         anchors.fill: parent
@@ -79,14 +79,14 @@ Item {
                 brightness: -0.04
                 saturation: -0.1
             }
-            Rectangle { anchors.fill: parent; color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.42) }
+            Rectangle { anchors.fill: parent; color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.42) }
         }
         Rectangle {
             anchors.fill: parent
             radius: 30
             color: "transparent"
             border.width: 1
-            border.color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10)
+            border.color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.10)
         }
 
         RowLayout {
@@ -111,23 +111,23 @@ Item {
                         spacing: 18
                         Text {
                             text: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "°C" : "--°"
-                            color: Theme.Yoake.fg
+                            color: Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: 38
                             font.weight: Font.Light
                         }
                         Text {
                             text: Theme.Weather.icon
-                            color: Theme.Yoake.cream
+                            color: Theme.Shizuku.cream
                             font.family: Theme.Fonts.family
                             font.pixelSize: 34
                         }
-                        Rectangle { implicitWidth: 1; implicitHeight: 50; color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.15) }
+                        Rectangle { implicitWidth: 1; implicitHeight: 50; color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.15) }
                         ColumnLayout {
                             spacing: 2
-                            Text { text: Theme.Weather.ready ? Theme.Weather.label : "Loading…"; color: Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; font.weight: Font.DemiBold }
-                            Text { visible: Theme.Weather.ready; text: "Feels like " + Math.round(Theme.Weather.feels) + "°C"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
-                            Text { visible: Theme.Weather.ready; text: "High " + Math.round(Theme.Weather.hi) + "° · Low " + Math.round(Theme.Weather.lo) + "°"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                            Text { text: Theme.Weather.ready ? Theme.Weather.label : "Loading…"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; font.weight: Font.DemiBold }
+                            Text { visible: Theme.Weather.ready; text: "Feels like " + Math.round(Theme.Weather.feels) + "°C"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                            Text { visible: Theme.Weather.ready; text: "High " + Math.round(Theme.Weather.hi) + "° · Low " + Math.round(Theme.Weather.lo) + "°"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
                         }
                     }
                 }
@@ -141,10 +141,10 @@ Item {
                         spacing: 10
                         Rectangle {
                             implicitWidth: 24; implicitHeight: 24; radius: 7
-                            color: Theme.Yoake.peach
-                            Text { anchors.centerIn: parent; text: "\u{F0142}"; color: Theme.Yoake.bg; font.family: Theme.Fonts.family; font.pixelSize: 16 }
+                            color: Theme.Shizuku.peach
+                            Text { anchors.centerIn: parent; text: "\u{F0142}"; color: Theme.Shizuku.bg; font.family: Theme.Fonts.family; font.pixelSize: 16 }
                         }
-                        Text { text: "yoakefetch.sh"; color: Theme.Yoake.fgDim; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                        Text { text: "shizukufetch.sh"; color: Theme.Shizuku.fgDim; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
                     RowLayout {
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -152,7 +152,7 @@ Item {
                         spacing: 30
                         Text {
                             text: "\u{F08C7}"
-                            color: Theme.Yoake.peach
+                            color: Theme.Shizuku.peach
                             font.family: Theme.Fonts.family
                             font.pixelSize: 96
                         }
@@ -170,7 +170,7 @@ Item {
                         anchors.bottomMargin: 18
                         spacing: 10
                         Repeater {
-                            model: [Theme.Yoake.surface, Theme.Yoake.slateBlue, Theme.Yoake.teal, Theme.Yoake.sage, Theme.Yoake.mauve, Theme.Yoake.rose, Theme.Yoake.peach, Theme.Yoake.cream]
+                            model: [Theme.Shizuku.surface, Theme.Shizuku.slateBlue, Theme.Shizuku.teal, Theme.Shizuku.sage, Theme.Shizuku.mauve, Theme.Shizuku.rose, Theme.Shizuku.peach, Theme.Shizuku.cream]
                             Rectangle { required property color modelData; width: 20; height: 20; radius: 10; color: modelData }
                         }
                     }
@@ -182,7 +182,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: 22
-                    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.35)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.35)
                     readonly property bool has: Theme.Media.player !== null
 
                     Image {
@@ -210,7 +210,7 @@ Item {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             text: Theme.Media.title
-                            color: Theme.Yoake.fg
+                            color: Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeLg + 1
                             font.weight: Font.DemiBold
@@ -221,7 +221,7 @@ Item {
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignHCenter
                             text: Theme.Media.artist
-                            color: Theme.Yoake.fgDim
+                            color: Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                             elide: Text.ElideRight
@@ -239,8 +239,8 @@ Item {
                         anchors.centerIn: parent
                         visible: !mediaCard.has
                         spacing: 6
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F0388}"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: 40 }
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "Nothing playing"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F0388}"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "Nothing playing"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
 
                     // spectrum dots along the bottom
@@ -259,7 +259,7 @@ Item {
                                 anchors.bottom: parent.bottom
                                 width: 4; radius: 2
                                 height: 4 + v * 26
-                                color: Theme.Yoake.cream
+                                color: Theme.Shizuku.cream
                                 opacity: 0.35 + v * 0.65
                             }
                         }
@@ -281,7 +281,7 @@ Item {
                     spacing: 10
                     Text {
                         text: String(root.hour % 12 || 12).padStart(2, "0")
-                        color: Theme.Yoake.peach
+                        color: Theme.Shizuku.peach
                         font.family: Theme.Fonts.family
                         font.pixelSize: 112
                         font.weight: Font.Light
@@ -291,14 +291,14 @@ Item {
                         spacing: -10
                         Text {
                             text: String(root.now.getMinutes()).padStart(2, "0")
-                            color: Theme.Yoake.cream
+                            color: Theme.Shizuku.cream
                             font.family: Theme.Fonts.family
                             font.pixelSize: 58
                             font.weight: Font.Medium
                         }
                         Text {
                             text: root.hour >= 12 ? "PM" : "AM"
-                            color: Theme.Yoake.fgDim
+                            color: Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: 38
                         }
@@ -307,7 +307,7 @@ Item {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     text: Qt.formatDate(root.now, "dddd · d MMM").toUpperCase()
-                    color: Theme.Yoake.fg
+                    color: Theme.Shizuku.fg
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeLg + 3
                     font.letterSpacing: 2
@@ -345,7 +345,7 @@ Item {
                         maskThresholdMin: 0.5
                         maskSpreadAtMin: 1.0
                     }
-                    Pentagon { anchors.fill: parent; fill: "transparent"; stroke: Theme.Yoake.alpha(Theme.Yoake.peach, 0.55); strokeW: 2 }
+                    Pentagon { anchors.fill: parent; fill: "transparent"; stroke: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.55); strokeW: 2 }
                 }
 
                 Item { Layout.fillHeight: true }
@@ -356,15 +356,15 @@ Item {
                     implicitWidth: greet.implicitWidth + 32
                     implicitHeight: 34
                     radius: 11
-                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.07)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.07)
                     border.width: 1
-                    border.color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.08)
+                    border.color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.08)
                     Text {
                         id: greet
                         anchors.centerIn: parent
                         textFormat: Text.StyledText
                         text: (root.hour < 5 || root.hour >= 21 ? "\u{F0594}" : "\u{F05A8}") + "  " + root.greeting + ", <b>" + root.user + "</b>"
-                        color: Theme.Yoake.fgDim
+                        color: Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm + 1
                     }
@@ -378,11 +378,11 @@ Item {
                     Layout.preferredWidth: 300
                     Layout.preferredHeight: 46
                     radius: 14
-                    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.45)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.45)
                     border.width: 1
-                    border.color: root.ctx.authError ? Theme.Yoake.rose
-                                : input.activeFocus ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.55)
-                                : Theme.Yoake.alpha(Theme.Yoake.fg, 0.12)
+                    border.color: root.ctx.authError ? Theme.Shizuku.rose
+                                : input.activeFocus ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.55)
+                                : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.12)
                     Behavior on border.color { ColorAnimation { duration: 180 } }
 
                     transform: Translate { id: shakeT; x: 0 }
@@ -400,7 +400,7 @@ Item {
                         anchors.leftMargin: 16
                         anchors.verticalCenter: parent.verticalCenter
                         text: "\u{F033E}"
-                        color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
+                        color: root.ctx.authError ? Theme.Shizuku.rose : Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: 15
                     }
@@ -410,7 +410,7 @@ Item {
                         text: root.ctx.status === "checking…" ? "Checking…"
                             : root.ctx.authError ? (root.ctx.status === "wrong" ? "Wrong password" : "Authentication error")
                             : "Enter your password"
-                        color: root.ctx.authError ? Theme.Yoake.rose : Theme.Yoake.muted
+                        color: root.ctx.authError ? Theme.Shizuku.rose : Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm + 1
                     }
@@ -421,7 +421,7 @@ Item {
                             model: Math.min(root.ctx.input_.length, 16)
                             Rectangle {
                                 width: 8; height: 8; radius: 2.5
-                                color: Theme.Yoake.cream
+                                color: Theme.Shizuku.cream
                                 scale: 0
                                 Component.onCompleted: scale = 1
                                 Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutBack; easing.overshoot: 2 } }
@@ -433,13 +433,13 @@ Item {
                         anchors.rightMargin: 5
                         anchors.verticalCenter: parent.verticalCenter
                         width: 36; height: 36; radius: 10
-                        color: root.ctx.input_.length > 0 ? Theme.Yoake.peach : "transparent"
+                        color: root.ctx.input_.length > 0 ? Theme.Shizuku.peach : "transparent"
                         Behavior on color { ColorAnimation { duration: 160 } }
                         Text {
                             id: arrow
                             anchors.centerIn: parent
                             text: root.ctx.status === "checking…" ? "\u{F0453}" : "\u{F0054}"
-                            color: root.ctx.input_.length > 0 ? Theme.Yoake.bg : Theme.Yoake.muted
+                            color: root.ctx.input_.length > 0 ? Theme.Shizuku.bg : Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: 17
                             RotationAnimator on rotation {
@@ -459,7 +459,7 @@ Item {
                     spacing: 18
                     PowerGlyph { glyph: "\u{F0594}"; tip: "suspend"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "suspend"]) }
                     PowerGlyph { glyph: "\u{F0709}"; tip: "reboot"; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "reboot"]) }
-                    PowerGlyph { glyph: "\u{F0425}"; tip: "power off"; hot: Theme.Yoake.rose; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "poweroff"]) }
+                    PowerGlyph { glyph: "\u{F0425}"; tip: "power off"; hot: Theme.Shizuku.rose; onTapped: if (!root.preview) Quickshell.execDetached(["systemctl", "poweroff"]) }
                 }
 
                 Item { Layout.fillHeight: true; Layout.maximumHeight: 30 }
@@ -481,11 +481,11 @@ Item {
                         anchors.margins: 14
                         spacing: 12
                         WaveTile {
-                            glyph: "\u{F0EE0}"; value: Theme.SysStats.cpu / 100; accent: Theme.Yoake.peach
+                            glyph: "\u{F0EE0}"; value: Theme.SysStats.cpu / 100; accent: Theme.Shizuku.peach
                             label: Theme.SysStats.temp > 0 ? Math.round(Theme.SysStats.temp) + "°C" : ""
                         }
-                        WaveTile { glyph: "\u{F035B}"; value: Theme.SysStats.mem / 100; accent: Theme.Yoake.cream }
-                        WaveTile { glyph: "\u{F02CA}"; value: Theme.SysStats.disk / 100; accent: Theme.Yoake.slateBlue }
+                        WaveTile { glyph: "\u{F035B}"; value: Theme.SysStats.mem / 100; accent: Theme.Shizuku.cream }
+                        WaveTile { glyph: "\u{F02CA}"; value: Theme.SysStats.disk / 100; accent: Theme.Shizuku.slateBlue }
                     }
                 }
 
@@ -502,7 +502,7 @@ Item {
                         Text {
                             text: Theme.Notifs.count === 0 ? "Notifications"
                                 : Theme.Notifs.count + (Theme.Notifs.count === 1 ? " notification" : " notifications")
-                            color: Theme.Yoake.muted
+                            color: Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                             font.weight: Font.DemiBold
@@ -511,7 +511,7 @@ Item {
                         Text {
                             visible: Theme.Notifs.count > 0
                             text: "Clear"
-                            color: clr.containsMouse ? Theme.Yoake.peach : Theme.Yoake.muted
+                            color: clr.containsMouse ? Theme.Shizuku.peach : Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                             MouseArea { id: clr; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Theme.Notifs.clear() }
@@ -534,8 +534,8 @@ Item {
                         anchors.centerIn: parent
                         visible: Theme.Notifs.count === 0
                         spacing: 8
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F009B}"; color: Theme.Yoake.alpha(Theme.Yoake.muted, 0.6); font.family: Theme.Fonts.family; font.pixelSize: 40 }
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "All caught up"; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F009B}"; color: Theme.Shizuku.alpha(Theme.Shizuku.muted, 0.6); font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "All caught up"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
                 }
             }
@@ -552,8 +552,8 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: 24
         implicitWidth: hint.implicitWidth + 24; implicitHeight: 30; radius: 10
-        color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.6)
-        Text { id: hint; anchors.centerIn: parent; text: "PREVIEW · esc to close"; color: Theme.Yoake.mauve; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+        color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.6)
+        Text { id: hint; anchors.centerIn: parent; text: "PREVIEW · esc to close"; color: Theme.Shizuku.mauve; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
     }
 
     // ── Input capture ──

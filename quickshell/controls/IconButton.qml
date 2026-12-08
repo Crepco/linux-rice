@@ -5,7 +5,7 @@ import "../" as Theme
 Rectangle {
     id: root
     property string icon: ""
-    property color accent: Theme.Yoake.fg
+    property color accent: Theme.Shizuku.fg
     property bool filled: false
     property int size: 34
     property bool spinning: false
@@ -13,10 +13,10 @@ Rectangle {
 
     implicitWidth: size; implicitHeight: size
     radius: Math.round(size * 0.3)
-    color: filled ? Theme.Yoake.alpha(accent, ma.containsMouse ? 0.30 : 0.18)
-         : ma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
+    color: filled ? Theme.Shizuku.alpha(accent, ma.containsMouse ? 0.30 : 0.18)
+         : ma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
     border.width: 1
-    border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
+    border.color: Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
     Behavior on color { ColorAnimation { duration: 140 } }
     scale: ma.pressed ? 0.92 : 1
     Behavior on scale { NumberAnimation { duration: 110 } }

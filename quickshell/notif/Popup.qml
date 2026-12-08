@@ -11,9 +11,9 @@ Rectangle {
 
     Layout.preferredWidth: 360
     implicitHeight: content.implicitHeight + 24
-    radius: Theme.Yoake.radiusLg
-    color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.88)
-    border.color: critical ? Theme.Yoake.rose : Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)
+    radius: Theme.Shizuku.radiusLg
+    color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.88)
+    border.color: critical ? Theme.Shizuku.rose : Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.30)
     border.width: 1
 
     readonly property bool critical: notif?.urgency === NotificationUrgency.Critical
@@ -54,7 +54,7 @@ Rectangle {
             }
             Text {
                 text: root.notif?.appName ?? ""
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
                 Layout.fillWidth: true
@@ -63,15 +63,15 @@ Rectangle {
             // Dismiss button
             Text {
                 text: "✕"
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
                     onClicked: if (root.notif) root.notif.dismiss()
-                    onEntered: parent.color = Theme.Yoake.peach
-                    onExited: parent.color = Theme.Yoake.muted
+                    onEntered: parent.color = Theme.Shizuku.peach
+                    onExited: parent.color = Theme.Shizuku.muted
                     hoverEnabled: true
                 }
             }
@@ -100,7 +100,7 @@ Rectangle {
                 // Summary
                 Text {
                     text: root.notif?.summary ?? ""
-                    color: Theme.Yoake.fg
+                    color: Theme.Shizuku.fg
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeMd
                     font.weight: Font.DemiBold
@@ -113,12 +113,12 @@ Rectangle {
                 Text {
                     visible: text !== ""
                     text: (root.notif?.body ?? "").replace(/\n/g, "<br/>")
-                    color: Theme.Yoake.fgDim
+                    color: Theme.Shizuku.fgDim
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm
                     wrapMode: Text.WordWrap
                     textFormat: Text.StyledText
-                    linkColor: Theme.Yoake.slateBlue
+                    linkColor: Theme.Shizuku.slateBlue
                     onLinkActivated: link => Qt.openUrlExternally(link)
                     Layout.fillWidth: true
                     maximumLineCount: 4
@@ -141,13 +141,13 @@ Rectangle {
                     Layout.preferredHeight: 26
                     radius: 6
                     color: actMa.containsMouse
-                        ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.25)
-                        : Theme.Yoake.alpha(Theme.Yoake.bg, 0.55)
+                        ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.25)
+                        : Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.55)
 
                     Text {
                         anchors.centerIn: parent
                         text: modelData.text || "Open"
-                        color: Theme.Yoake.peach
+                        color: Theme.Shizuku.peach
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         elide: Text.ElideRight

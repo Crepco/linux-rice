@@ -5,7 +5,7 @@ import "../" as Theme
 Rectangle {
     id: root
     property string text: ""
-    property color accent: Theme.Yoake.peach
+    property color accent: Theme.Shizuku.peach
     property bool active: false
     signal tapped()
 
@@ -13,7 +13,7 @@ Rectangle {
     implicitWidth: label.implicitWidth + 18
     radius: 6
     color: ma.containsMouse || root.active
-         ? Theme.Yoake.alpha(accent, 0.22) : Theme.Yoake.surfaceAlt
+         ? Theme.Shizuku.alpha(accent, 0.22) : Theme.Shizuku.surfaceAlt
 
     Text {
         id: label

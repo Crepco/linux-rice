@@ -26,7 +26,7 @@ Item {
         width: 168; height: 168
         radius: 46
         antialiasing: true
-        color: Theme.Yoake.fg
+        color: Theme.Shizuku.fg
         scale: 0.2
         rotation: -260
         opacity: 0
@@ -46,7 +46,7 @@ Item {
                 preferredRendererType: Shape.CurveRenderer
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: Theme.Yoake.bg
+                    strokeColor: Theme.Shizuku.bg
                     strokeWidth: 9
                     capStyle: ShapePath.RoundCap
                     PathSvg { path: "M33 48 V33 A17 17 0 0 1 67 33 V48" }
@@ -58,13 +58,13 @@ Item {
                 radius: 11
                 color: "transparent"
                 border.width: 9
-                border.color: Theme.Yoake.bg
+                border.color: Theme.Shizuku.bg
                 antialiasing: true
             }
             // keyhole
             Rectangle {
                 x: 50 - 6.5; y: 67 - 6.5; width: 13; height: 13; radius: 6.5
-                color: Theme.Yoake.bg
+                color: Theme.Shizuku.bg
             }
         }
     }

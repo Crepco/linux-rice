@@ -79,9 +79,9 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 56
             radius: 10
-            color: Theme.Yoake.alpha(Theme.Yoake.surface, 0.7)
+            color: Theme.Shizuku.alpha(Theme.Shizuku.surface, 0.7)
             border.width: 1
-            border.color: queryInput.activeFocus ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.55) : Theme.Yoake.border
+            border.color: queryInput.activeFocus ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.55) : Theme.Shizuku.border
 
             RowLayout {
                 anchors.fill: parent
@@ -91,17 +91,17 @@ Item {
 
                 Text {
                     text: "󰍉"
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     font.family: Theme.Fonts.family
                     font.pixelSize: 22
                 }
                 TextInput {
                     id: queryInput
                     Layout.fillWidth: true
-                    color: Theme.Yoake.fg
+                    color: Theme.Shizuku.fg
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeXl
-                    selectionColor: Theme.Yoake.alpha(Theme.Yoake.peach, 0.4)
+                    selectionColor: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.4)
                     focus: true
                     clip: true
                     Component.onCompleted: Qt.callLater(forceActiveFocus)
@@ -123,14 +123,14 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "Search apps…"
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font: parent.font
                         visible: parent.text === ""
                     }
                 }
                 Text {
                     text: root.filtered.length + (root.filtered.length === 1 ? " app" : " apps")
-                    color: Theme.Yoake.muted
+                    color: Theme.Shizuku.muted
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm
                 }
@@ -141,7 +141,7 @@ Item {
             Layout.leftMargin: 8
             Layout.topMargin: 2
             text: queryInput.text ? "Results" : "Suggested"
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm - 1
             font.weight: Font.DemiBold
@@ -164,15 +164,15 @@ Item {
             highlightMoveDuration: 140
             highlight: Rectangle {
                 radius: 8
-                color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.16)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.16)
                 border.width: 1
-                border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)
+                border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.30)
                 Rectangle {
                     anchors.left: parent.left
                     anchors.leftMargin: 4
                     anchors.verticalCenter: parent.verticalCenter
                     width: 3; height: parent.height * 0.45; radius: 2
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                 }
             }
 
@@ -180,7 +180,7 @@ Item {
                 anchors.centerIn: parent
                 visible: root.filtered.length === 0
                 text: "No apps match “" + queryInput.text + "”"
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
             }
@@ -217,7 +217,7 @@ Item {
                         Text {
                             Layout.fillWidth: true
                             text: rowItem.entry?.name ?? ""
-                            color: rowItem.current ? Theme.Yoake.cream : Theme.Yoake.fg
+                            color: rowItem.current ? Theme.Shizuku.cream : Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeMd + 1
                             font.weight: rowItem.current ? Font.DemiBold : Font.Normal
@@ -227,7 +227,7 @@ Item {
                             Layout.fillWidth: true
                             visible: text !== ""
                             text: rowItem.entry?.comment || rowItem.entry?.genericName || ""
-                            color: Theme.Yoake.muted
+                            color: Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                             elide: Text.ElideRight
@@ -238,12 +238,12 @@ Item {
                         Layout.preferredHeight: 22
                         Layout.preferredWidth: enterHint.implicitWidth + 14
                         radius: 6
-                        color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.18)
+                        color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18)
                         Text {
                             id: enterHint
                             anchors.centerIn: parent
                             text: "↵"
-                            color: Theme.Yoake.peach
+                            color: Theme.Shizuku.peach
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                         }
@@ -275,21 +275,21 @@ Item {
                         Layout.preferredHeight: 20
                         Layout.preferredWidth: k.implicitWidth + 12
                         radius: 5
-                        color: Theme.Yoake.surfaceAlt
+                        color: Theme.Shizuku.surfaceAlt
                         border.width: 1
-                        border.color: Theme.Yoake.border
+                        border.color: Theme.Shizuku.border
                         Text {
                             id: k
                             anchors.centerIn: parent
                             text: modelData[0]
-                            color: Theme.Yoake.fgDim
+                            color: Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm - 2
                         }
                     }
                     Text {
                         text: modelData[1]
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm - 1
                     }
@@ -297,8 +297,8 @@ Item {
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: "  Yoake"
-                color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.6)
+                text: "  Shizuku"
+                color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.6)
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm - 1
             }

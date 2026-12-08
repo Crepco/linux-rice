@@ -148,13 +148,13 @@ ColumnLayout {
         spacing: 8
         Text {
             text: root.powered ? "\uF293" : "\uF294"
-            color: root.powered ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+            color: root.powered ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Bluetooth"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
@@ -162,12 +162,12 @@ ColumnLayout {
         PillButton {
             text: root.scanning ? "Scanning…" : "󰂰  Scan"
             visible: root.powered
-            accent: root.scanning ? Theme.Yoake.peach : Theme.Yoake.fgDim
+            accent: root.scanning ? Theme.Shizuku.peach : Theme.Shizuku.fgDim
             onTapped: root.scanning ? root.stopScan() : root.startScan()
         }
         PillButton {
             text: root.powered ? "\uF293" : "\uF294"
-            accent: root.powered ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+            accent: root.powered ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
             onTapped: root.run("bluetoothctl power " + (root.powered ? "off" : "on"))
         }
     }
@@ -181,7 +181,7 @@ ColumnLayout {
         Text {
             visible: root.devices.length === 0
             text: root.scanning ? "Searching for devices…" : (root.busy ? "Loading…" : "No devices — tap Scan")
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
             Layout.topMargin: 4
@@ -194,8 +194,8 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32
                 radius: 6
-                color: devMa.containsMouse ? Theme.Yoake.surface
-                     : modelData.connected ? Theme.Yoake.alpha(Theme.Yoake.slateBlue, 0.18)
+                color: devMa.containsMouse ? Theme.Shizuku.surface
+                     : modelData.connected ? Theme.Shizuku.alpha(Theme.Shizuku.slateBlue, 0.18)
                      : "transparent"
 
                 RowLayout {
@@ -205,15 +205,15 @@ ColumnLayout {
                     spacing: 8
                     Text {
                         text: "\uF293"
-                        color: modelData.connected ? Theme.Yoake.slateBlue
-                             : modelData.paired ? Theme.Yoake.fgDim : Theme.Yoake.muted
+                        color: modelData.connected ? Theme.Shizuku.slateBlue
+                             : modelData.paired ? Theme.Shizuku.fgDim : Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeMd
                     }
                     Text {
                         text: modelData.name
-                        color: modelData.connected ? Theme.Yoake.slateBlue
-                             : modelData.paired ? Theme.Yoake.fg : Theme.Yoake.fgDim
+                        color: modelData.connected ? Theme.Shizuku.slateBlue
+                             : modelData.paired ? Theme.Shizuku.fg : Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         elide: Text.ElideRight
@@ -222,7 +222,7 @@ ColumnLayout {
                     // Status mark: check = connected, dot = paired (matches Wi-Fi panel)
                     Text {
                         text: modelData.connected ? "" : (modelData.paired ? "\u00B7" : "")
-                        color: modelData.connected ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+                        color: modelData.connected ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                     }

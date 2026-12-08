@@ -9,7 +9,7 @@ Shape {
     property real barH: 40
     property real border: 8
     property real innerRadius: 20
-    property color fill: Theme.Yoake.bg
+    property color fill: Theme.Shizuku.bg
 
     anchors.fill: parent
     preferredRendererType: Shape.CurveRenderer

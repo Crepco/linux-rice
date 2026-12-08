@@ -14,13 +14,13 @@ Item {
         spacing: 5
         Text {
             text: ""  // sun
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
         }
         Text {
             text: Theme.Brightness.percent + "%"
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

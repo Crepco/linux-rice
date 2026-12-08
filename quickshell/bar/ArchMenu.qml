@@ -10,12 +10,12 @@ Rectangle {
     implicitWidth: 32
     radius: 6
     color: ma.containsMouse || Theme.Controls.open === "launcher"
-         ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
+         ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18) : "transparent"
 
     Text {
         anchors.centerIn: parent
         text: ""  // Arch Linux logo (Nerd Font)
-        color: Theme.Yoake.peach
+        color: Theme.Shizuku.peach
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeLg
     }

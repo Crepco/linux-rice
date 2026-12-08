@@ -42,7 +42,7 @@ Item {
     property real inset: open ? 11 : 4
     Behavior on inset { NumberAnimation { duration: isl.open ? 260 : 200; easing.type: Easing.OutCubic } }
     readonly property real fillet: 10
-    readonly property color fill: Theme.Yoake.alpha(Theme.Yoake.bg, open ? 0.92 : 0.85)
+    readonly property color fill: Theme.Shizuku.alpha(Theme.Shizuku.bg, open ? 0.92 : 0.85)
 
     readonly property real headerW: headerHolder.children.length ? headerHolder.children[0].implicitWidth : 0
     readonly property real collapsedW: headerW + 8
@@ -89,7 +89,7 @@ Item {
         Rectangle {
             x: 18; y: 40
             width: isl.width - 36; height: 1
-            color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.14)
+            color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.14)
             opacity: body.opacity
         }
 

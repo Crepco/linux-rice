@@ -1,6 +1,6 @@
 # linux-rice
 
-**Yoake (夜明け)** — an Arch + Hyprland desktop that recolours itself from whatever wallpaper you pick. The whole shell is hand-written in [Quickshell](https://quickshell.org/) (QML): no separate bar, launcher, notification or wallpaper daemon.
+**Shizuku** — an Arch + Hyprland desktop that recolours itself from whatever wallpaper you pick. The whole shell is hand-written in [Quickshell](https://quickshell.org/) (QML): no separate bar, launcher, notification or wallpaper daemon.
 
 ![Desktop](screenshots/desktop.jpg)
 
@@ -56,7 +56,7 @@ sudo pacman -S --needed sddm && ./sddm/install.sh
 Preview it, and only then switch it on:
 
 ```bash
-sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/yoake
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/shizuku
 ```
 
 ```bash

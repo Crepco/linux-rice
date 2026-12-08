@@ -1,5 +1,5 @@
 // Lockscreen — Wayland session-lock + PAM auth
-// Yoake palette: peach hour, cream minute
+// Shizuku palette: peach hour, cream minute
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -12,7 +12,7 @@ Scope {
     id: root
 
     property bool locked: false
-    onLockedChanged: Theme.Yoake.locked = locked
+    onLockedChanged: Theme.Shizuku.locked = locked
     property string input_: ""
     property string status: ""
     property bool authError: false

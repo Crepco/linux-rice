@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
-# Installs the Yoake SDDM theme. Does NOT switch your login manager on; after
+# Installs the Shizuku SDDM theme. Does NOT switch your login manager on; after
 # previewing, run:  sudo systemctl enable sddm
 set -euo pipefail
 [ "$EUID" -eq 0 ] || exec sudo "$0" "$@"
 user="${SUDO_USER:?run this as your own user, it will ask for sudo}"
 home="$(getent passwd "$user" | cut -d: -f6)"
 dir="$(cd "$(dirname "$0")" && pwd)"
-dst=/usr/share/sddm/themes/yoake
+dst=/usr/share/sddm/themes/shizuku
 
 install -d "$dst" /etc/sddm.conf.d
-install -m644 "$dir"/yoake/{Main.qml,metadata.desktop,theme.conf} "$dst/"
+install -m644 "$dir"/shizuku/{Main.qml,metadata.desktop,theme.conf} "$dst/"
 # only these two belong to you, so changing wallpaper updates the login screen
 for f in theme.conf.user background.jpg; do
     [ -e "$dst/$f" ] || install -m644 /dev/null "$dst/$f"
     chown "$user" "$dst/$f"
 done
-printf '[Theme]\nCurrent=yoake\n' > /etc/sddm.conf.d/yoake.conf
+printf '[Theme]\nCurrent=shizuku\n' > /etc/sddm.conf.d/shizuku.conf
 
 # fill in the current wallpaper and colours
 sudo -u "$user" HOME="$home" python3 - "$home/.config/quickshell/scripts/wallpaper.py" <<'PY'

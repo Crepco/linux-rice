@@ -3,13 +3,13 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Yoake (夜明け) palette. Colours follow the wallpaper: scripts/wallpaper.py
-// writes ~/.cache/yoake/theme.json and every colour here eases to the new value.
+// Shizuku palette. Colours follow the wallpaper: scripts/wallpaper.py
+// writes ~/.cache/shizuku/theme.json and every colour here eases to the new value.
 // The literals below are the original palette, used until a theme exists.
 Singleton {
     id: root
 
-    readonly property string themePath: Quickshell.env("HOME") + "/.cache/yoake/theme.json"
+    readonly property string themePath: Quickshell.env("HOME") + "/.cache/shizuku/theme.json"
     property var theme: null
     readonly property var c: theme?.colors ?? ({})
 

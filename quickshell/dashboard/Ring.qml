@@ -7,8 +7,8 @@ Item {
     id: root
     property real value: 0          // 0..1
     property real thickness: 6
-    property color accent: Theme.Yoake.peach
-    property color track: Theme.Yoake.alpha(Theme.Yoake.fg, 0.1)
+    property color accent: Theme.Shizuku.peach
+    property color track: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.1)
     property real startAngle: -90
     property real sweep: 360        // total arc span (e.g. 270 for a gap at the bottom)
     default property alias content: inner.data

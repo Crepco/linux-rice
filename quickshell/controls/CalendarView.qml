@@ -32,11 +32,11 @@ ColumnLayout {
             implicitWidth: 22
             implicitHeight: 22
             radius: 6
-            color: nma.containsMouse ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : "transparent"
+            color: nma.containsMouse ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18) : "transparent"
             Text {
                 anchors.centerIn: parent
                 text: parent.glyph
-                color: Theme.Yoake.peach
+                color: Theme.Shizuku.peach
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
             }
@@ -52,7 +52,7 @@ ColumnLayout {
         NavButton { glyph: ""; onTapped: root.step(-1) }
         Text {
             text: Qt.formatDate(new Date(root.year, root.month, 1), "MMMM yyyy")
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             font.weight: Font.DemiBold
@@ -71,7 +71,7 @@ ColumnLayout {
             Text {
                 required property string modelData
                 text: modelData
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm - 1
                 horizontalAlignment: Text.AlignHCenter
@@ -106,12 +106,12 @@ ColumnLayout {
                     width: 24
                     height: 22
                     radius: 7
-                    color: parent.isToday ? Theme.Yoake.peach : "transparent"
+                    color: parent.isToday ? Theme.Shizuku.peach : "transparent"
 
                     Text {
                         anchors.centerIn: parent
                         text: parent.parent.valid ? parent.parent.day : ""
-                        color: parent.parent.isToday ? Theme.Yoake.bg : Theme.Yoake.fgDim
+                        color: parent.parent.isToday ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         font.weight: parent.parent.isToday ? Font.Bold : Font.Normal

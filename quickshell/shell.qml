@@ -1,4 +1,4 @@
-// Yoake (夜明け) Quickshell — entry point
+// Shizuku Quickshell — entry point
 // Phase 1+2: bar
 // Phase 3: notifications
 // Phase 4: launcher

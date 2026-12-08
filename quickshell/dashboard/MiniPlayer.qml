@@ -9,9 +9,9 @@ Rectangle {
     id: root
     implicitHeight: col.implicitHeight + 24
     radius: 12
-    color: Theme.Yoake.alpha(Theme.Yoake.surface, 0.45)
+    color: Theme.Shizuku.alpha(Theme.Shizuku.surface, 0.45)
     border.width: 1
-    border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.55)
+    border.color: Theme.Shizuku.alpha(Theme.Shizuku.border, 0.55)
     clip: true
 
     Cava { id: cava }
@@ -44,7 +44,7 @@ Rectangle {
                 ClippingRectangle {
                     anchors.centerIn: parent
                     width: 56; height: 56; radius: 28
-                    color: Theme.Yoake.surface
+                    color: Theme.Shizuku.surface
                     Image {
                         anchors.fill: parent
                         source: Theme.Media.art
@@ -55,10 +55,10 @@ Rectangle {
                     Text {
                         anchors.centerIn: parent
                         visible: Theme.Media.art === ""
-                        text: "󰎈"; color: Theme.Yoake.muted
+                        text: "󰎈"; color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family; font.pixelSize: 22
                     }
-                    Rectangle { anchors.centerIn: parent; width: 10; height: 10; radius: 5; color: Theme.Yoake.bg; opacity: 0.85 }
+                    Rectangle { anchors.centerIn: parent; width: 10; height: 10; radius: 5; color: Theme.Shizuku.bg; opacity: 0.85 }
                     RotationAnimator on rotation { from: 0; to: 360; duration: 12000; loops: Animation.Infinite; running: Theme.Media.playing }
                 }
             }
@@ -69,7 +69,7 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: Theme.Media.title
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeMd
                     font.weight: Font.Bold
@@ -78,7 +78,7 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: Theme.Media.artist || " "
-                    color: Theme.Yoake.fgDim
+                    color: Theme.Shizuku.fgDim
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm
                     elide: Text.ElideRight
@@ -86,7 +86,7 @@ Rectangle {
                 Text {
                     Layout.fillWidth: true
                     text: (Theme.Media.player?.identity ?? "")
-                    color: Theme.Yoake.muted
+                    color: Theme.Shizuku.muted
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm - 2
                     elide: Text.ElideRight
@@ -122,7 +122,7 @@ Rectangle {
                         width: parent.width
                         height: Math.max(3, parent.v * parent.height)
                         radius: 1.5
-                        color: Qt.tint(Theme.Yoake.peach, Theme.Yoake.alpha(Theme.Yoake.cream, parent.bi / parent.half))
+                        color: Qt.tint(Theme.Shizuku.peach, Theme.Shizuku.alpha(Theme.Shizuku.cream, parent.bi / parent.half))
                         opacity: 0.5 + parent.v * 0.5
                     }
                 }
@@ -133,7 +133,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            Text { text: Theme.Media.fmt(Theme.Media.position); color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
+            Text { text: Theme.Media.fmt(Theme.Media.position); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
             Item {
                 id: seek
                 Layout.fillWidth: true
@@ -142,8 +142,8 @@ Rectangle {
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width; height: 4; radius: 2
-                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.1)
-                    Rectangle { width: parent.width * Theme.Media.progress; height: parent.height; radius: 2; color: Theme.Yoake.peach }
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.1)
+                    Rectangle { width: parent.width * Theme.Media.progress; height: parent.height; radius: 2; color: Theme.Shizuku.peach }
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -152,7 +152,7 @@ Rectangle {
                     onClicked: m => Theme.Media.player.position = Math.min(1, Math.max(0, m.x / width)) * Theme.Media.length
                 }
             }
-            Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
+            Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
         }
     }
 
@@ -162,10 +162,10 @@ Rectangle {
         signal tapped()
         implicitWidth: big ? 38 : 30; implicitHeight: implicitWidth
         radius: big ? 11 : 8
-        color: big ? Theme.Yoake.peach : (bma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.alpha(Theme.Yoake.fg, 0.06))
+        color: big ? Theme.Shizuku.peach : (bma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06))
         scale: bma.pressed ? 0.92 : 1
         Behavior on scale { NumberAnimation { duration: 110 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Yoake.bg : Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 18 : 15 }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 18 : 15 }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
     }
 }

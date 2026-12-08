@@ -47,13 +47,13 @@ Rectangle {
         spacing: 6
         Text {
             text: "\uF2DB"  // microchip
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
         }
         Text {
             text: Math.round(root.cpuPercent) + "%"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

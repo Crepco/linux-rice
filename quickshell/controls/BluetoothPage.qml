@@ -94,7 +94,7 @@ ColumnLayout {
             spacing: 0
             Text {
                 text: "Bluetooth"
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeLg
                 font.weight: Font.Bold
@@ -103,7 +103,7 @@ ColumnLayout {
                 text: !root.adapter ? "No adapter found"
                     : !root.on ? "Off"
                     : root.adapter.discovering ? "Discoverable as " + root.adapter.name : root.adapter.name
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm - 1
                 elide: Text.ElideRight
@@ -114,7 +114,7 @@ ColumnLayout {
             visible: root.on
             icon: "󰑐"
             spinning: root.adapter?.discovering ?? false
-            accent: spinning ? Theme.Yoake.peach : Theme.Yoake.fg
+            accent: spinning ? Theme.Shizuku.peach : Theme.Shizuku.fg
             onTapped: root.adapter.discovering = !root.adapter.discovering
         }
         Switch {
@@ -137,14 +137,14 @@ ColumnLayout {
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: root.on ? "󰂰" : "󰂲"
-            color: Theme.Yoake.borderMid
+            color: Theme.Shizuku.borderMid
             font.family: Theme.Fonts.family
             font.pixelSize: 40
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: root.on ? "Searching for devices…" : "Bluetooth is turned off"
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }
@@ -179,7 +179,7 @@ ColumnLayout {
     component SectionLabel: Text {
         Layout.leftMargin: 6
         Layout.bottomMargin: 2
-        color: Theme.Yoake.muted
+        color: Theme.Shizuku.muted
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm - 1
         font.weight: Font.DemiBold
@@ -198,9 +198,9 @@ ColumnLayout {
             readonly property bool open: root.expanded === modelData.address
             Layout.fillWidth: true
             implicitHeight: col.implicitHeight + 12
-            radius: Theme.Yoake.radiusMd
-            color: modelData.connected ? Theme.Yoake.alpha(Theme.Yoake.slateBlue, 0.22)
-                 : open || ma.containsMouse ? Theme.Yoake.surfaceAlt : "transparent"
+            radius: Theme.Shizuku.radiusMd
+            color: modelData.connected ? Theme.Shizuku.alpha(Theme.Shizuku.slateBlue, 0.22)
+                 : open || ma.containsMouse ? Theme.Shizuku.surfaceAlt : "transparent"
             Behavior on color { ColorAnimation { duration: 140 } }
             Behavior on implicitHeight { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
             clip: true
@@ -232,11 +232,11 @@ ColumnLayout {
                     Rectangle {
                         Layout.preferredWidth: 36; Layout.preferredHeight: 36
                         radius: 10
-                        color: row.modelData.connected ? Theme.Yoake.slateBlue : Theme.Yoake.surface
+                        color: row.modelData.connected ? Theme.Shizuku.slateBlue : Theme.Shizuku.surface
                         Text {
                             anchors.centerIn: parent
                             text: root.glyph(row.modelData)
-                            color: row.modelData.connected ? Theme.Yoake.bg : Theme.Yoake.fgDim
+                            color: row.modelData.connected ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: 17
                         }
@@ -247,7 +247,7 @@ ColumnLayout {
                         Text {
                             Layout.fillWidth: true
                             text: row.modelData.name
-                            color: Theme.Yoake.fg
+                            color: Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeMd
                             font.weight: row.modelData.connected ? Font.DemiBold : Font.Normal
@@ -257,7 +257,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             visible: text !== ""
                             text: root.status(row.modelData)
-                            color: row.modelData.connected ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+                            color: row.modelData.connected ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                             elide: Text.ElideRight
@@ -266,7 +266,7 @@ ColumnLayout {
                     Text {
                         visible: row.busy
                         text: "󰑓"
-                        color: Theme.Yoake.peach
+                        color: Theme.Shizuku.peach
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeMd
                         RotationAnimator on rotation { running: row.busy; from: 0; to: 360; duration: 800; loops: Animation.Infinite }
@@ -274,7 +274,7 @@ ColumnLayout {
                     Text {
                         visible: !row.busy && !row.modelData.paired
                         text: "Pair"
-                        color: Theme.Yoake.peach
+                        color: Theme.Shizuku.peach
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         font.weight: Font.DemiBold

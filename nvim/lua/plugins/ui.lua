@@ -95,7 +95,7 @@ return {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
     opts = function()
-      local c = package.loaded["yoake.palette"]
+      local c = package.loaded["shizuku.palette"]
       local function mode(col)
         return { a = { fg = c.bg, bg = col, gui = "bold" }, b = { fg = col, bg = c.surface2 }, c = { fg = c.fg_dim, bg = "NONE" } }
       end

@@ -6,7 +6,7 @@ Custom GLSL screen shaders applied by Hyprland via the `decoration { screen_shad
 
 | File | Effect |
 | --- | --- |
-| [vibrance.glsl](vibrance.glsl) | Boosts color saturation to **1.6** — a "digital vibrance" look that punches up the Yoake palette |
+| [vibrance.glsl](vibrance.glsl) | Boosts color saturation to **1.6** — a "digital vibrance" look that punches up the Shizuku palette |
 
 ## How it works
 

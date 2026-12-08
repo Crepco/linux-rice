@@ -1,13 +1,13 @@
 # kitty
 
-[kitty](https://sw.kovidgoyal.net/kitty/) terminal config — paired with the **Yoake (夜明け)** color scheme.
+[kitty](https://sw.kovidgoyal.net/kitty/) terminal config — paired with the **Shizuku** color scheme.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | [kitty.conf](kitty.conf) | Main config — includes the theme, sets font, cursor, opacity |
-| [cyberpunk.conf](cyberpunk.conf) | Standalone Yoake color scheme (sourced from `kitty.conf`) |
+| [cyberpunk.conf](cyberpunk.conf) | Standalone Shizuku color scheme (sourced from `kitty.conf`) |
 
 ## Settings of note
 
@@ -19,7 +19,7 @@ From [kitty.conf](kitty.conf):
 - **Scrollback:** 10 000 lines
 - **`confirm_os_window_close`:** disabled
 
-## Color scheme — Yoake (夜明け)
+## Color scheme — Shizuku
 
 A warm twilight palette — peach/cream cloud tones on a deep night-slate base. Defined in [cyberpunk.conf](cyberpunk.conf), MIT-licensed. Highlights:
 

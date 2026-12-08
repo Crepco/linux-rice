@@ -69,7 +69,7 @@ hl.config({
 
 		border_size = 2,
 
-		-- Yoake border — sunlit cloud gradient that slowly rotates (see borderangle anim)
+		-- Shizuku border — sunlit cloud gradient that slowly rotates (see borderangle anim)
 		col = {
 			active_border = { colors = { "rgba(e2aaa1ff)", "rgba(e9cdb0ff)", "rgba(7a8ca8ff)" }, angle = 45 },
 			inactive_border = "rgba(4d4f6355)",
@@ -321,4 +321,4 @@ hl.window_rule({
 })
 
 -- Border colours generated from the current wallpaper (quickshell/scripts/wallpaper.py)
-pcall(dofile, os.getenv("HOME") .. "/.cache/yoake/hypr-colors.lua")
+pcall(dofile, os.getenv("HOME") .. "/.cache/shizuku/hypr-colors.lua")

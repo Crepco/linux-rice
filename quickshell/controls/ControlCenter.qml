@@ -101,13 +101,13 @@ Item {
                     radius: 22
                     gradient: Gradient {
                         orientation: Gradient.Horizontal
-                        GradientStop { position: 0; color: Theme.Yoake.peach }
-                        GradientStop { position: 1; color: Theme.Yoake.cream }
+                        GradientStop { position: 0; color: Theme.Shizuku.peach }
+                        GradientStop { position: 1; color: Theme.Shizuku.cream }
                     }
                     Text {
                         anchors.centerIn: parent
                         text: "\uF303"
-                        color: Theme.Yoake.bg
+                        color: Theme.Shizuku.bg
                         font.family: Theme.Fonts.family
                         font.pixelSize: 20
                     }
@@ -117,7 +117,7 @@ Item {
                     spacing: 1
                     Text {
                         text: Quickshell.env("USER") || "user"
-                        color: Theme.Yoake.fg
+                        color: Theme.Shizuku.fg
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeLg
                         font.weight: Font.Bold
@@ -126,15 +126,15 @@ Item {
                         spacing: 8
                         Text {
                             text: main.uptime
-                            color: Theme.Yoake.muted
+                            color: Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                         }
                         Text {
                             visible: main.hasBat
                             text: (main.charging ? "󰂄 " : "󰁹 ") + Math.round(main.batPct) + "%"
-                            color: main.charging ? Theme.Yoake.sage
-                                 : main.batPct <= 15 ? Theme.Yoake.rose : Theme.Yoake.fgDim
+                            color: main.charging ? Theme.Shizuku.sage
+                                 : main.batPct <= 15 ? Theme.Shizuku.rose : Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                         }
@@ -154,7 +154,7 @@ Item {
                 }
                 IconButton {
                     icon: "󰐥"
-                    accent: Theme.Yoake.rose
+                    accent: Theme.Shizuku.rose
                     filled: true
                     onTapped: Theme.Controls.show("power")
                 }
@@ -190,7 +190,7 @@ Item {
                             : main.btConnected.length > 1 ? main.btConnected.length + " devices"
                             : "On"
                     active: main.bt?.enabled ?? false
-                    accent: Theme.Yoake.slateBlue
+                    accent: Theme.Shizuku.slateBlue
                     hasPage: true
                     onToggled: if (main.bt) main.bt.enabled = !main.bt.enabled
                     onOpened: Theme.Controls.go("bluetooth")
@@ -201,7 +201,7 @@ Item {
                     title: "Silent"
                     subtitle: Theme.Controls.dnd ? "Popups hidden" : "Off"
                     active: Theme.Controls.dnd
-                    accent: Theme.Yoake.mauve
+                    accent: Theme.Shizuku.mauve
                     onToggled: Theme.Controls.dnd = !Theme.Controls.dnd
                 }
                 QuickTile {
@@ -210,7 +210,7 @@ Item {
                     title: "Night Light"
                     subtitle: Theme.Controls.nightLight ? "4500K" : "Off"
                     active: Theme.Controls.nightLight
-                    accent: Theme.Yoake.cream
+                    accent: Theme.Shizuku.cream
                     onToggled: {
                         const on = !Theme.Controls.nightLight
                         Quickshell.execDetached(on ? ["hyprsunset", "-t", "4500"] : ["pkill", "-x", "hyprsunset"])
@@ -219,19 +219,19 @@ Item {
                 }
                 QuickTile {
                     Layout.fillWidth: true
-                    icon: Theme.Yoake.light ? "\u{F05A8}" : "\u{F0594}"
-                    title: Theme.Yoake.light ? "Light mode" : "Dark mode"
+                    icon: Theme.Shizuku.light ? "\u{F05A8}" : "\u{F0594}"
+                    title: Theme.Shizuku.light ? "Light mode" : "Dark mode"
                     subtitle: "From wallpaper"
                     active: true
-                    accent: Theme.Yoake.light ? Theme.Yoake.mauve : Theme.Yoake.slateBlue
-                    onToggled: Theme.Yoake.setMode("toggle")
+                    accent: Theme.Shizuku.light ? Theme.Shizuku.mauve : Theme.Shizuku.slateBlue
+                    onToggled: Theme.Shizuku.setMode("toggle")
                 }
                 QuickTile {
                     Layout.fillWidth: true
                     icon: "\u{F020A}"
                     title: "Pick colour"
                     subtitle: "Copies the hex"
-                    accent: Theme.Yoake.peach
+                    accent: Theme.Shizuku.peach
                     onToggled: {
                         Theme.Controls.close()
                         Quickshell.execDetached(["bash", "-c", "sleep 0.4; c=$(hyprpicker -a) && [ -n \"$c\" ] && notify-send 'Colour copied' \"$c\""])

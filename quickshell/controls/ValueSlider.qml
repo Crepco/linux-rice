@@ -9,7 +9,7 @@ Item {
 
     property real value: 0          // external/actual value, 0..100
     property real from: 0           // brightness uses 1 to avoid full-off
-    property color accent: Theme.Yoake.peach
+    property color accent: Theme.Shizuku.peach
     signal moved(real v)
 
     implicitHeight: 18
@@ -32,7 +32,7 @@ Item {
         width: parent.width
         height: 5
         radius: 2.5
-        color: Theme.Yoake.surface
+        color: Theme.Shizuku.surface
 
         // Fill
         Rectangle {
@@ -50,7 +50,7 @@ Item {
         height: 14
         radius: 7
         color: root.accent
-        border.color: Theme.Yoake.bg
+        border.color: Theme.Shizuku.bg
         border.width: 2
         y: (parent.height - height) / 2
         x: root.frac * (parent.width - width)

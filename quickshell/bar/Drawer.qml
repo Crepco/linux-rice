@@ -46,7 +46,7 @@ Item {
         preferredRendererType: Shape.CurveRenderer
         visible: d.h > 0.5
         ShapePath {
-            fillColor: Theme.Yoake.bg
+            fillColor: Theme.Shizuku.bg
             strokeWidth: -1
             PathSvg {
                 path: {

@@ -59,9 +59,9 @@ Scope {
 
             Rectangle {
                 anchors.fill: parent
-                radius: Theme.Yoake.radiusXl
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.88)
-                border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.30)
+                radius: Theme.Shizuku.radiusXl
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.88)
+                border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.30)
                 border.width: 1
 
                 ColumnLayout {
@@ -74,13 +74,13 @@ Scope {
                         spacing: 10
                         Text {
                             text: root.icon()
-                            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.peach
+                            color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.peach
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeLg
                         }
                         Text {
                             text: root.muted ? "muted" : Math.round(root.value) + "%"
-                            color: Theme.Yoake.fg
+                            color: Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeMd
                             Layout.fillWidth: true
@@ -92,13 +92,13 @@ Scope {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 8
                         radius: 4
-                        color: Theme.Yoake.surface
+                        color: Theme.Shizuku.surface
 
                         Rectangle {
                             width: parent.width * Math.min(1, Math.max(0, root.value / 100))
                             height: parent.height
                             radius: 4
-                            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.peach
+                            color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.peach
 
                             Behavior on width {
                                 NumberAnimation { duration: 180; easing.type: Easing.OutCubic }

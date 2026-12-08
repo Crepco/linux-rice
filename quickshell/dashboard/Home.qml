@@ -35,7 +35,7 @@ RowLayout {
                     spacing: 10
                     Text {
                         text: Theme.Weather.icon
-                        color: Theme.Yoake.cream
+                        color: Theme.Shizuku.cream
                         font.family: Theme.Fonts.family
                         font.pixelSize: 42
                     }
@@ -43,14 +43,14 @@ RowLayout {
                         spacing: -2
                         Text {
                             text: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "°C" : "--°"
-                            color: Theme.Yoake.fg
+                            color: Theme.Shizuku.fg
                             font.family: Theme.Fonts.family
                             font.pixelSize: 26
                             font.weight: Font.Bold
                         }
                         Text {
                             text: Theme.Weather.ready ? Theme.Weather.label : "Loading…"
-                            color: Theme.Yoake.fgDim
+                            color: Theme.Shizuku.fgDim
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeSm
                         }
@@ -59,14 +59,14 @@ RowLayout {
                 Text {
                     Layout.topMargin: 4
                     text: "󰍎 " + Theme.Weather.city
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm
                 }
                 Text {
                     visible: Theme.Weather.ready
                     text: "󰔏 " + Math.round(Theme.Weather.lo) + "° / " + Math.round(Theme.Weather.hi) + "°   󰖎 " + Theme.Weather.humidity + "%"
-                    color: Theme.Yoake.muted
+                    color: Theme.Shizuku.muted
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm - 1
                 }
@@ -82,7 +82,7 @@ RowLayout {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     text: String(root.now.getHours() % 12 || 12).padStart(2, "0")
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     font.family: Theme.Fonts.family
                     font.pixelSize: 46
                     font.weight: Font.ExtraBold
@@ -95,7 +95,7 @@ RowLayout {
                         model: 3
                         Rectangle {
                             width: 5; height: 5; radius: 2.5
-                            color: Theme.Yoake.cream
+                            color: Theme.Shizuku.cream
                             opacity: root.now.getSeconds() % 3 === index ? 1 : 0.3
                             Behavior on opacity { NumberAnimation { duration: 300 } }
                         }
@@ -104,7 +104,7 @@ RowLayout {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     text: String(root.now.getMinutes()).padStart(2, "0")
-                    color: Theme.Yoake.cream
+                    color: Theme.Shizuku.cream
                     font.family: Theme.Fonts.family
                     font.pixelSize: 46
                     font.weight: Font.Light
@@ -113,7 +113,7 @@ RowLayout {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 8
                     text: root.now.getHours() >= 12 ? "PM" : "AM"
-                    color: Theme.Yoake.muted
+                    color: Theme.Shizuku.muted
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeMd
                     font.weight: Font.DemiBold
@@ -143,10 +143,10 @@ RowLayout {
                         radius: 29
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: Theme.Yoake.peach }
-                            GradientStop { position: 1; color: Theme.Yoake.cream }
+                            GradientStop { position: 0; color: Theme.Shizuku.peach }
+                            GradientStop { position: 1; color: Theme.Shizuku.cream }
                         }
-                        Text { anchors.centerIn: parent; text: ""; color: Theme.Yoake.bg; font.family: Theme.Fonts.family; font.pixelSize: 26 }
+                        Text { anchors.centerIn: parent; text: ""; color: Theme.Shizuku.bg; font.family: Theme.Fonts.family; font.pixelSize: 26 }
                     }
                     // ~/.face overrides the default avatar if you add one
                     ClippingRectangle {
@@ -162,7 +162,7 @@ RowLayout {
                     spacing: 5
                     Text {
                         text: Quickshell.env("USER") || "user"
-                        color: Theme.Yoake.fg
+                        color: Theme.Shizuku.fg
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeLg
                         font.weight: Font.Bold
@@ -170,7 +170,7 @@ RowLayout {
                     Row {
                         spacing: 6
                         Chip { text: "󰖲 Hyprland" }
-                        Chip { text: "󰔟 " + Theme.SysStats.uptime; tint: Theme.Yoake.peach }
+                        Chip { text: "󰔟 " + Theme.SysStats.uptime; tint: Theme.Shizuku.peach }
                     }
                 }
             }
@@ -195,9 +195,9 @@ RowLayout {
         ColumnLayout {
             anchors.centerIn: parent
             spacing: 14
-            Gauge { value: Theme.SysStats.cpu / 100; glyph: "󰻠"; label: Math.round(Theme.SysStats.cpu) + "%"; accent: Theme.Yoake.peach }
-            Gauge { value: Theme.SysStats.mem / 100; glyph: "󰍛"; label: Math.round(Theme.SysStats.mem) + "%"; accent: Theme.Yoake.cream }
-            Gauge { value: Theme.SysStats.disk / 100; glyph: "󰋊"; label: Math.round(Theme.SysStats.disk) + "%"; accent: Theme.Yoake.slateBlue }
+            Gauge { value: Theme.SysStats.cpu / 100; glyph: "󰻠"; label: Math.round(Theme.SysStats.cpu) + "%"; accent: Theme.Shizuku.peach }
+            Gauge { value: Theme.SysStats.mem / 100; glyph: "󰍛"; label: Math.round(Theme.SysStats.mem) + "%"; accent: Theme.Shizuku.cream }
+            Gauge { value: Theme.SysStats.disk / 100; glyph: "󰋊"; label: Math.round(Theme.SysStats.disk) + "%"; accent: Theme.Shizuku.slateBlue }
         }
     }
 
@@ -218,7 +218,7 @@ RowLayout {
                 Layout.fillHeight: true
                 icon: root.muted || root.vol === 0 ? "󰝟" : root.vol < 35 ? "󰕿" : root.vol < 70 ? "󰖀" : "󰕾"
                 dimmed: root.muted
-                accent: Theme.Yoake.peach
+                accent: Theme.Shizuku.peach
                 value: root.vol
                 onMoved: v => { if (root.sink) { root.sink.audio.volume = v / 100; if (root.muted && v > 0) root.sink.audio.muted = false } }
                 onIconClicked: if (root.sink) root.sink.audio.muted = !root.muted
@@ -227,7 +227,7 @@ RowLayout {
                 Layout.fillHeight: true
                 icon: Theme.Brightness.percent < 35 ? "󰃞" : Theme.Brightness.percent < 70 ? "󰃟" : "󰃠"
                 from: 1
-                accent: Theme.Yoake.cream
+                accent: Theme.Shizuku.cream
                 value: Theme.Brightness.percent
                 onMoved: v => Theme.Brightness.setPercent(v)
             }
@@ -252,7 +252,7 @@ RowLayout {
                 ClippingRectangle {
                     anchors.centerIn: parent
                     width: 108; height: 108; radius: 54
-                    color: Theme.Yoake.surface
+                    color: Theme.Shizuku.surface
                     Image {
                         anchors.fill: parent
                         source: Theme.Media.art
@@ -264,7 +264,7 @@ RowLayout {
                         anchors.centerIn: parent
                         visible: Theme.Media.art === ""
                         text: "󰎈"
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: 36
                     }
@@ -274,7 +274,7 @@ RowLayout {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: Theme.Media.title
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
                 font.weight: Font.DemiBold
@@ -284,7 +284,7 @@ RowLayout {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
                 text: Theme.Media.artist || " "
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm - 1
                 elide: Text.ElideRight
@@ -302,9 +302,9 @@ RowLayout {
 
     component Chip: Rectangle {
         property alias text: lbl.text
-        property color tint: Theme.Yoake.fgDim
+        property color tint: Theme.Shizuku.fgDim
         implicitWidth: lbl.implicitWidth + 16; implicitHeight: 22; radius: 6
-        color: Theme.Yoake.alpha(tint, 0.12)
+        color: Theme.Shizuku.alpha(tint, 0.12)
         Text { id: lbl; anchors.centerIn: parent; color: parent.tint; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
     }
 
@@ -316,8 +316,8 @@ RowLayout {
         thickness: 5
         Column {
             anchors.centerIn: parent
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.glyph; color: Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: 15 }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.label; color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: 9 }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 15 }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.label; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: 9 }
         }
     }
 
@@ -327,10 +327,10 @@ RowLayout {
         signal tapped()
         implicitWidth: big ? 42 : 32; implicitHeight: implicitWidth
         radius: big ? 12 : 9
-        color: big ? Theme.Yoake.peach : (bma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.alpha(Theme.Yoake.fg, 0.06))
+        color: big ? Theme.Shizuku.peach : (bma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06))
         scale: bma.pressed ? 0.92 : 1
         Behavior on scale { NumberAnimation { duration: 110 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Yoake.bg : Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 20 : 16 }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 20 : 16 }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
     }
 }

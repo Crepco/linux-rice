@@ -48,8 +48,8 @@ Item {
     }
 
     function color_() {
-        if (netState === "disconnected") return Theme.Yoake.rose
-        return Theme.Yoake.slateBlue
+        if (netState === "disconnected") return Theme.Shizuku.rose
+        return Theme.Shizuku.slateBlue
     }
 
     RowLayout {

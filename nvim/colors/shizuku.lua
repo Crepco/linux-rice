@@ -1,4 +1,4 @@
--- Yoake (夜明け) — dawn-sky palette shared with the Quickshell / Hyprland rice.
+-- Shizuku — dawn-sky palette shared with the Quickshell / Hyprland rice.
 -- Background is left transparent so kitty's blur shows through; floats are solid.
 
 vim.cmd("highlight clear")
@@ -28,9 +28,9 @@ local c = {
   none      = "NONE",
 }
 
--- follow the wallpaper: quickshell/scripts/wallpaper.py writes ~/.cache/yoake/theme.json
+-- follow the wallpaper: quickshell/scripts/wallpaper.py writes ~/.cache/shizuku/theme.json
 do
-  local f = io.open(vim.fn.expand("~/.cache/yoake/theme.json"), "r")
+  local f = io.open(vim.fn.expand("~/.cache/shizuku/theme.json"), "r")
   if f then
     local ok, t = pcall(vim.json.decode, f:read("*a"))
     f:close()
@@ -60,7 +60,7 @@ end
 
 -- set 'background' before claiming the colorscheme name, so changing it doesn't re-source this file
 vim.o.background = c.light and "light" or "dark"
-vim.g.colors_name = "yoake"
+vim.g.colors_name = "shizuku"
 
 if c.dynamic then
   c.comment = blend(c.muted, c.bg, 0.8)
@@ -255,4 +255,4 @@ local term = { c.surface, c.rose, c.sage, c.gold, c.slate, c.mauve, c.teal, c.fg
 for i, col in ipairs(term) do vim.g["terminal_color_" .. (i - 1)] = col end
 
 -- shared with lualine
-package.loaded["yoake.palette"] = c
+package.loaded["shizuku.palette"] = c

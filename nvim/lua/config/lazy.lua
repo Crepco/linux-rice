@@ -12,7 +12,7 @@ vim.opt.rtp:prepend(path)
 
 require("lazy").setup({
     spec = { { import = "plugins" } },
-    install = { colorscheme = { "yoake" } },
+    install = { colorscheme = { "shizuku" } },
     checker = { enabled = true, notify = false },   -- check for updates quietly
     change_detection = { notify = false },
     rocks = { enabled = false },                     -- no plugin here needs luarocks
@@ -22,4 +22,4 @@ require("lazy").setup({
     },
 })
 
-vim.cmd.colorscheme("yoake")
+vim.cmd.colorscheme("shizuku")

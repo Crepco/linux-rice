@@ -1,12 +1,12 @@
 // ╔══════════════════════════════════════════════════╗
-// ║  Yoake (夜明け) — Fastfetch for Hyprland          ║
+// ║  Shizuku — Fastfetch for Hyprland          ║
 // ║  peach · cream · sage on deep night slate         ║
 // ╚══════════════════════════════════════════════════╝
 
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
     "logo": {
-        "source": "~/.cache/yoake/fastfetch-logo.png",   // recoloured from logo.png by quickshell/scripts/wallpaper.py
+        "source": "~/.cache/shizuku/fastfetch-logo.png",   // recoloured from logo.png by quickshell/scripts/wallpaper.py
         "type": "kitty",
         "height": 13,
         "padding": {

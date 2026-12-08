@@ -40,7 +40,7 @@ RowLayout {
                     width: 4
                     height: 4 + parent.v * 52
                     radius: 2
-                    color: Qt.tint(Theme.Yoake.peach, Theme.Yoake.alpha(Theme.Yoake.cream, parent.bi / Math.max(1, viz.n)))
+                    color: Qt.tint(Theme.Shizuku.peach, Theme.Shizuku.alpha(Theme.Shizuku.cream, parent.bi / Math.max(1, viz.n)))
                     opacity: 0.45 + parent.v * 0.55
                 }
             }
@@ -52,7 +52,7 @@ RowLayout {
             width: viz.artR * 2 + 12; height: width
             thickness: 3
             value: Theme.Media.progress
-            track: Theme.Yoake.alpha(Theme.Yoake.fg, 0.08)
+            track: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.08)
         }
 
         // vinyl-style spinning art
@@ -60,7 +60,7 @@ RowLayout {
             id: art
             anchors.centerIn: parent
             width: viz.artR * 2; height: width; radius: width / 2
-            color: Theme.Yoake.surface
+            color: Theme.Shizuku.surface
             Image {
                 anchors.fill: parent
                 source: Theme.Media.art
@@ -72,7 +72,7 @@ RowLayout {
                 anchors.centerIn: parent
                 visible: Theme.Media.art === ""
                 text: "󰎈"
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: 48
             }
@@ -80,9 +80,9 @@ RowLayout {
             Rectangle {
                 anchors.centerIn: parent
                 width: 18; height: 18; radius: 9
-                color: Theme.Yoake.bg
+                color: Theme.Shizuku.bg
                 border.width: 2
-                border.color: Theme.Yoake.alpha(Theme.Yoake.cream, 0.5)
+                border.color: Theme.Shizuku.alpha(Theme.Shizuku.cream, 0.5)
             }
             RotationAnimator on rotation {
                 from: 0; to: 360; duration: 14000
@@ -101,7 +101,7 @@ RowLayout {
         Text {
             Layout.fillWidth: true
             text: Theme.Media.title
-            color: Theme.Yoake.peach
+            color: Theme.Shizuku.peach
             font.family: Theme.Fonts.family
             font.pixelSize: 24
             font.weight: Font.Bold
@@ -110,7 +110,7 @@ RowLayout {
         Text {
             Layout.fillWidth: true
             text: Theme.Media.artist || "Unknown artist"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
             elide: Text.ElideRight
@@ -118,7 +118,7 @@ RowLayout {
         Text {
             Layout.fillWidth: true
             text: Theme.Media.album || "Unknown album"
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
             elide: Text.ElideRight
@@ -163,17 +163,17 @@ RowLayout {
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width; height: 6; radius: 3
-                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.1)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.1)
                     Rectangle {
                         width: parent.width * seek.frac; height: parent.height; radius: 3
-                        color: Theme.Yoake.peach
+                        color: Theme.Shizuku.peach
                     }
                 }
                 Rectangle {
                     x: seek.frac * (seek.width - width)
                     anchors.verticalCenter: parent.verticalCenter
                     width: 14; height: 14; radius: 4
-                    color: Theme.Yoake.cream
+                    color: Theme.Shizuku.cream
                     visible: seek.canSeek
                 }
                 MouseArea {
@@ -192,9 +192,9 @@ RowLayout {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: Theme.Media.fmt(seek.frac * Theme.Media.length); color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                Text { text: Theme.Media.fmt(seek.frac * Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
                 Item { Layout.fillWidth: true }
-                Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Yoake.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
             }
         }
 
@@ -210,14 +210,14 @@ RowLayout {
                     required property var modelData
                     readonly property bool cur: Theme.Media.player === modelData
                     implicitWidth: pl.implicitWidth + 18; implicitHeight: 26; radius: 7
-                    color: cur ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.2) : pma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.alpha(Theme.Yoake.fg, 0.05)
+                    color: cur ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.2) : pma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.05)
                     border.width: cur ? 1 : 0
-                    border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.4)
+                    border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.4)
                     Text {
                         id: pl
                         anchors.centerIn: parent
                         text: (parent.modelData.isPlaying ? "󰐊 " : "") + (parent.modelData.identity || "Player")
-                        color: parent.cur ? Theme.Yoake.peach : Theme.Yoake.fgDim
+                        color: parent.cur ? Theme.Shizuku.peach : Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm - 1
                     }
@@ -234,15 +234,15 @@ RowLayout {
         signal tapped()
         implicitWidth: big ? 54 : 38; implicitHeight: implicitWidth
         radius: big ? 16 : 10
-        color: big ? Theme.Yoake.peach
-             : on ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.2)
-             : bma.containsMouse ? Theme.Yoake.surface : Theme.Yoake.alpha(Theme.Yoake.fg, 0.06)
+        color: big ? Theme.Shizuku.peach
+             : on ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.2)
+             : bma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06)
         scale: bma.pressed ? 0.92 : 1
         Behavior on scale { NumberAnimation { duration: 110 } }
         Text {
             anchors.centerIn: parent
             text: parent.glyph
-            color: parent.big ? Theme.Yoake.bg : parent.on ? Theme.Yoake.peach : Theme.Yoake.fg
+            color: parent.big ? Theme.Shizuku.bg : parent.on ? Theme.Shizuku.peach : Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: parent.big ? 26 : 18
         }

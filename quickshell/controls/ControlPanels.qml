@@ -23,9 +23,9 @@ Scope {
     // qs ipc call theme <toggle|dark|light>
     IpcHandler {
         target: "theme"
-        function toggle(): void { Theme.Yoake.setMode("toggle") }
-        function dark(): void { Theme.Yoake.setMode("dark") }
-        function light(): void { Theme.Yoake.setMode("light") }
+        function toggle(): void { Theme.Shizuku.setMode("toggle") }
+        function dark(): void { Theme.Shizuku.setMode("dark") }
+        function light(): void { Theme.Shizuku.setMode("light") }
     }
 
     LazyLoader {
@@ -78,9 +78,9 @@ Scope {
                 width: panelWin.centered ? content.implicitWidth + 40
                      : panelWin.which === "cc" ? 404 : 340
                 implicitHeight: content.implicitHeight + 32
-                radius: panelWin.isPower ? Theme.Yoake.radiusXl + 4 : Theme.Yoake.radiusXl
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, panelWin.isPower ? 0.94 : 0.86)
-                border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.28)
+                radius: panelWin.isPower ? Theme.Shizuku.radiusXl + 4 : Theme.Shizuku.radiusXl
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, panelWin.isPower ? 0.94 : 0.86)
+                border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.28)
                 border.width: 1
                 clip: true
 
@@ -90,7 +90,7 @@ Scope {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: parent.width - parent.radius * 2
                     height: 1
-                    color: Theme.Yoake.alpha(Theme.Yoake.cream, 0.18)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.cream, 0.18)
                 }
 
                 // open animation: drop + fade

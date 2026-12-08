@@ -12,7 +12,7 @@ Scope {
     id: root
     property bool open: false
     property var items: []          // { line, text, image }
-    readonly property string thumbs: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/yoake-clip"
+    readonly property string thumbs: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/shizuku-clip"
 
     function toggle() { open ? close() : show() }
     function show() { open = true; lister.running = true }
@@ -84,10 +84,10 @@ Scope {
                 id: card
                 width: 560; height: 520
                 anchors.centerIn: parent
-                radius: Theme.Yoake.radiusLg
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.94)
+                radius: Theme.Shizuku.radiusLg
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.94)
                 border.width: 1
-                border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.25)
+                border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.25)
                 MouseArea { anchors.fill: parent }   // clicks inside don't close
 
                 NumberAnimation on scale { from: 0.94; to: 1; duration: 220; easing.type: Easing.OutBack }
@@ -102,18 +102,18 @@ Scope {
                         Layout.fillWidth: true
                         implicitHeight: 48
                         radius: 10
-                        color: Theme.Yoake.alpha(Theme.Yoake.surface, 0.7)
+                        color: Theme.Shizuku.alpha(Theme.Shizuku.surface, 0.7)
                         RowLayout {
                             anchors.fill: parent
                             anchors.leftMargin: 14; anchors.rightMargin: 10
                             spacing: 12
-                            Text { text: "\u{F014C}"; color: Theme.Yoake.peach; font.family: Theme.Fonts.family; font.pixelSize: 20 }
+                            Text { text: "\u{F014C}"; color: Theme.Shizuku.peach; font.family: Theme.Fonts.family; font.pixelSize: 20 }
                             TextInput {
                                 id: query
                                 Layout.fillWidth: true
                                 clip: true
                                 focus: true
-                                color: Theme.Yoake.fg
+                                color: Theme.Shizuku.fg
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: Theme.Fonts.sizeLg
                                 Component.onCompleted: Qt.callLater(forceActiveFocus)
@@ -132,18 +132,18 @@ Scope {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: parent.text === ""
                                     text: "Search clipboard…"
-                                    color: Theme.Yoake.muted
+                                    color: Theme.Shizuku.muted
                                     font: parent.font
                                 }
                             }
                             Rectangle {
                                 implicitWidth: wipeText.implicitWidth + 18; implicitHeight: 28; radius: 8
-                                color: wipeMa.containsMouse ? Theme.Yoake.alpha(Theme.Yoake.rose, 0.25) : "transparent"
+                                color: wipeMa.containsMouse ? Theme.Shizuku.alpha(Theme.Shizuku.rose, 0.25) : "transparent"
                                 Text {
                                     id: wipeText
                                     anchors.centerIn: parent
                                     text: "Clear all"
-                                    color: Theme.Yoake.rose
+                                    color: Theme.Shizuku.rose
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: Theme.Fonts.sizeSm
                                 }
@@ -152,7 +152,7 @@ Scope {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: { root.act('cliphist wipe; rm -rf "$XDG_RUNTIME_DIR/yoake-clip"'); root.items = [] }
+                                    onClicked: { root.act('cliphist wipe; rm -rf "$XDG_RUNTIME_DIR/shizuku-clip"'); root.items = [] }
                                 }
                             }
                         }
@@ -173,7 +173,7 @@ Scope {
                             anchors.centerIn: parent
                             visible: win.shown.length === 0
                             text: root.items.length ? "No matches" : "Nothing copied yet"
-                            color: Theme.Yoake.muted
+                            color: Theme.Shizuku.muted
                             font.family: Theme.Fonts.family
                             font.pixelSize: Theme.Fonts.sizeMd
                         }
@@ -185,7 +185,7 @@ Scope {
                             width: ListView.view.width
                             height: modelData.image ? 96 : 44
                             radius: 8
-                            color: index === win.cur ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.18) : Theme.Yoake.alpha(Theme.Yoake.surfaceAlt, 0.6)
+                            color: index === win.cur ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18) : Theme.Shizuku.alpha(Theme.Shizuku.surfaceAlt, 0.6)
 
                             Image {
                                 visible: row.modelData.image !== ""
@@ -202,7 +202,7 @@ Scope {
                                 verticalAlignment: Text.AlignVCenter
                                 text: row.modelData.text
                                 textFormat: Text.PlainText
-                                color: Theme.Yoake.fg
+                                color: Theme.Shizuku.fg
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: Theme.Fonts.sizeMd
                                 elide: Text.ElideRight
@@ -220,7 +220,7 @@ Scope {
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: "enter  copy      delete  remove      esc  close"
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm - 1
                     }

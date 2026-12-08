@@ -103,7 +103,7 @@ Scope {
                 Layout.preferredWidth: 1
                 Layout.preferredHeight: 16
                 Layout.alignment: Qt.AlignVCenter
-                color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.18)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18)
             }
         }
     }

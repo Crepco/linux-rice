@@ -35,7 +35,7 @@ Item {
         width: root.cell; height: root.cell
         radius: 6
         x: (root.activeWs - 1) * (root.cell + root.gap)
-        color: Theme.Yoake.peach
+        color: Theme.Shizuku.peach
         Behavior on x { NumberAnimation { duration: 260; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
     }
 
@@ -56,13 +56,13 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     radius: 6
-                    color: ma.containsMouse && !cellItem.active ? Theme.Yoake.alpha(Theme.Yoake.fg, 0.08) : "transparent"
+                    color: ma.containsMouse && !cellItem.active ? Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.08) : "transparent"
                 }
                 Text {
                     anchors.centerIn: parent
                     visible: cellItem.active || cellItem.busy
                     text: cellItem.wsId
-                    color: cellItem.active ? Theme.Yoake.bg : Theme.Yoake.cream
+                    color: cellItem.active ? Theme.Shizuku.bg : Theme.Shizuku.cream
                     font.family: Theme.Fonts.family
                     font.pixelSize: Theme.Fonts.sizeSm
                     font.weight: cellItem.active ? Font.Bold : Font.Medium
@@ -72,7 +72,7 @@ Item {
                     anchors.centerIn: parent
                     visible: !cellItem.active && !cellItem.busy
                     width: 5; height: 5; radius: 2.5
-                    color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.3)
+                    color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.3)
                 }
                 MouseArea {
                     id: ma

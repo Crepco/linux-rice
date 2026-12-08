@@ -37,13 +37,13 @@ Rectangle {
         spacing: 6
         Text {
             text: ""  // nf-md-memory
-            color: Theme.Yoake.sage
+            color: Theme.Shizuku.sage
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
         }
         Text {
             text: Math.round(root.memPercent) + "%"
-            color: Theme.Yoake.sage
+            color: Theme.Shizuku.sage
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

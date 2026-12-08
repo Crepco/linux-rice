@@ -102,13 +102,13 @@ ColumnLayout {
         spacing: 8
         Text {
             text: root.radioOn ? "󰤨" : "󰤭"
-            color: root.radioOn ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+            color: root.radioOn ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Wi-Fi"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
@@ -122,7 +122,7 @@ ColumnLayout {
         // Radio toggle
         PillButton {
             text: root.radioOn ? "On" : "Off"
-            accent: root.radioOn ? Theme.Yoake.slateBlue : Theme.Yoake.muted
+            accent: root.radioOn ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
             onTapped: root.run("nmcli radio wifi " + (root.radioOn ? "off" : "on"))
         }
     }
@@ -136,7 +136,7 @@ ColumnLayout {
         Text {
             visible: root.networks.length === 0
             text: root.busy ? "Scanning…" : "No networks found"
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
             Layout.topMargin: 4
@@ -149,8 +149,8 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32
                 radius: 6
-                color: rowMa.containsMouse ? Theme.Yoake.surface
-                     : modelData.active ? Theme.Yoake.alpha(Theme.Yoake.slateBlue, 0.18)
+                color: rowMa.containsMouse ? Theme.Shizuku.surface
+                     : modelData.active ? Theme.Shizuku.alpha(Theme.Shizuku.slateBlue, 0.18)
                      : "transparent"
 
                 RowLayout {
@@ -160,13 +160,13 @@ ColumnLayout {
                     spacing: 8
                     Text {
                         text: root.signalIcon(modelData.signal)
-                        color: modelData.active ? Theme.Yoake.slateBlue : Theme.Yoake.fgDim
+                        color: modelData.active ? Theme.Shizuku.slateBlue : Theme.Shizuku.fgDim
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeMd
                     }
                     Text {
                         text: modelData.ssid
-                        color: modelData.active ? Theme.Yoake.slateBlue : Theme.Yoake.fg
+                        color: modelData.active ? Theme.Shizuku.slateBlue : Theme.Shizuku.fg
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                         elide: Text.ElideRight
@@ -174,13 +174,13 @@ ColumnLayout {
                     }
                     Text {
                         text: modelData.secured ? "󰌾" : ""
-                        color: Theme.Yoake.muted
+                        color: Theme.Shizuku.muted
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                     }
                     Text {
                         text: modelData.active ? "" : ""
-                        color: Theme.Yoake.slateBlue
+                        color: Theme.Shizuku.slateBlue
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm
                     }
@@ -201,11 +201,11 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 28
         radius: 6
-        color: settingsMa.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
+        color: settingsMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
         Text {
             anchors.centerIn: parent
             text: "  Network settings"
-            color: Theme.Yoake.fgDim
+            color: Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

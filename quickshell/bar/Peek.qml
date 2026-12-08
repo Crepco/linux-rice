@@ -44,7 +44,7 @@ ColumnLayout {
         ClippingRectangle {
             Layout.preferredWidth: 52; Layout.preferredHeight: 52
             radius: 10
-            color: Theme.Yoake.surface
+            color: Theme.Shizuku.surface
             Image {
                 anchors.fill: parent
                 source: Theme.Media.art
@@ -57,7 +57,7 @@ ColumnLayout {
                 anchors.centerIn: parent
                 visible: Theme.Media.art === ""
                 text: "\u{F075A}"
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: 22
             }
@@ -69,7 +69,7 @@ ColumnLayout {
             Text {
                 Layout.fillWidth: true
                 text: root.hasMedia ? Theme.Media.title : "Nothing playing"
-                color: root.hasMedia ? Theme.Yoake.fg : Theme.Yoake.muted
+                color: root.hasMedia ? Theme.Shizuku.fg : Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
                 font.weight: Font.DemiBold
@@ -79,7 +79,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.hasMedia
                 text: Theme.Media.artist || Theme.Media.player?.identity || ""
-                color: Theme.Yoake.fgDim
+                color: Theme.Shizuku.fgDim
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
                 elide: Text.ElideRight
@@ -91,11 +91,11 @@ ColumnLayout {
                 Layout.topMargin: 4
                 implicitHeight: 4
                 visible: root.hasMedia && Theme.Media.length > 0
-                Rectangle { anchors.fill: parent; radius: 2; color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10) }
+                Rectangle { anchors.fill: parent; radius: 2; color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.10) }
                 Rectangle {
                     width: parent.width * Theme.Media.progress
                     height: parent.height; radius: 2
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     Behavior on width { NumberAnimation { duration: 400 } }
                 }
                 // click / drag to seek (taller hit area than the 4px bar)
@@ -140,7 +140,7 @@ ColumnLayout {
                     width: viz.step - 3
                     height: Math.max(3, (cava.bars[index * 2] ?? 0) / 100 * viz.height)
                     radius: width / 2
-                    color: Theme.Yoake.peach
+                    color: Theme.Shizuku.peach
                     opacity: 0.85
                 }
             }
@@ -153,7 +153,7 @@ ColumnLayout {
         spacing: 10
         Text {
             text: root.muted || root.vol === 0 ? "\u{F075F}" : root.vol < 35 ? "\u{F057F}" : root.vol < 70 ? "\u{F0580}" : "\u{F057E}"
-            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.fg
+            color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd + 2
             MouseArea {
@@ -170,11 +170,11 @@ ColumnLayout {
             Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width; height: 6; radius: 3
-                color: Theme.Yoake.alpha(Theme.Yoake.fg, 0.10)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.10)
                 Rectangle {
                     width: parent.width * Math.min(1, vbar.shown / 100)
                     height: parent.height; radius: 3
-                    color: root.muted ? Theme.Yoake.borderMid : Theme.Yoake.peach
+                    color: root.muted ? Theme.Shizuku.borderMid : Theme.Shizuku.peach
                     Behavior on width { enabled: !vma.pressed; NumberAnimation { duration: 120 } }
                 }
             }
@@ -182,9 +182,9 @@ ColumnLayout {
                 x: parent.width * Math.min(1, vbar.shown / 100) - width / 2
                 anchors.verticalCenter: parent.verticalCenter
                 width: 12; height: 12; radius: 6
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 border.width: 2
-                border.color: root.muted ? Theme.Yoake.borderMid : Theme.Yoake.peach
+                border.color: root.muted ? Theme.Shizuku.borderMid : Theme.Shizuku.peach
                 scale: vma.pressed || vma.containsMouse ? 1.15 : 1
                 Behavior on scale { NumberAnimation { duration: 100 } }
             }
@@ -202,43 +202,43 @@ ColumnLayout {
             Layout.preferredWidth: 34
             horizontalAlignment: Text.AlignRight
             text: root.muted ? "mute" : Math.round(root.vol) + "%"
-            color: Theme.Yoake.fgDim
+            color: Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }
     }
 
     // ── quick stats ──
-    Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.12) }
+    Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.12) }
     RowLayout {
         Layout.fillWidth: true
         spacing: 6
         Stat {
             glyph: Theme.Weather.icon
             label: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "° " + Theme.Weather.label : "…"
-            tint: Theme.Yoake.cream
+            tint: Theme.Shizuku.cream
         }
         Item { Layout.fillWidth: true }
-        Stat { glyph: "\u{F0EE0}"; label: Math.round(Theme.SysStats.cpu) + "%"; tint: Theme.Yoake.peach }
-        Stat { glyph: "\u{F035B}"; label: Math.round(Theme.SysStats.mem) + "%"; tint: Theme.Yoake.slateBlue }
+        Stat { glyph: "\u{F0EE0}"; label: Math.round(Theme.SysStats.cpu) + "%"; tint: Theme.Shizuku.peach }
+        Stat { glyph: "\u{F035B}"; label: Math.round(Theme.SysStats.mem) + "%"; tint: Theme.Shizuku.slateBlue }
         Stat {
             visible: root.hasBat
             glyph: root.charging ? "\u{F0084}" : "\u{F0079}"
             label: Math.round(root.batPct) + "%"
-            tint: root.charging ? Theme.Yoake.sage : root.batPct <= 15 ? Theme.Yoake.rose : Theme.Yoake.fgDim
+            tint: root.charging ? Theme.Shizuku.sage : root.batPct <= 15 ? Theme.Shizuku.rose : Theme.Shizuku.fgDim
         }
     }
 
     component Stat: Row {
         property string glyph: ""
         property string label: ""
-        property color tint: Theme.Yoake.fgDim
+        property color tint: Theme.Shizuku.fgDim
         spacing: 5
         Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: parent.label
-            color: Theme.Yoake.fgDim
+            color: Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }
@@ -250,13 +250,13 @@ ColumnLayout {
         signal tapped()
         implicitWidth: big ? 34 : 28; implicitHeight: implicitWidth
         radius: big ? 10 : 8
-        color: big ? Theme.Yoake.peach : (bma.containsMouse ? Theme.Yoake.surface : "transparent")
+        color: big ? Theme.Shizuku.peach : (bma.containsMouse ? Theme.Shizuku.surface : "transparent")
         scale: bma.pressed ? 0.9 : 1
         Behavior on scale { NumberAnimation { duration: 100 } }
         Text {
             anchors.centerIn: parent
             text: parent.glyph
-            color: parent.big ? Theme.Yoake.bg : Theme.Yoake.fg
+            color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: parent.big ? 17 : 15
         }

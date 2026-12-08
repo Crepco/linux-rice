@@ -44,7 +44,7 @@ ColumnLayout {
             spacing: 0
             Text {
                 text: "Wi-Fi"
-                color: Theme.Yoake.fg
+                color: Theme.Shizuku.fg
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeLg
                 font.weight: Font.Bold
@@ -54,7 +54,7 @@ ColumnLayout {
                     : Theme.Net.netState === "wifi" ? Theme.Net.ssid
                     : Theme.Net.netState === "ethernet" ? "Using wired connection"
                     : "Not connected"
-                color: Theme.Yoake.muted
+                color: Theme.Shizuku.muted
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm - 1
                 elide: Text.ElideRight
@@ -64,7 +64,7 @@ ColumnLayout {
         IconButton {
             visible: Theme.Net.radioOn
             icon: "󰑐"
-            accent: Theme.Net.scanning ? Theme.Yoake.peach : Theme.Yoake.fg
+            accent: Theme.Net.scanning ? Theme.Shizuku.peach : Theme.Shizuku.fg
             spinning: Theme.Net.scanning
             onTapped: Theme.Net.rescan()
         }
@@ -84,7 +84,7 @@ ColumnLayout {
         Text {
             Layout.alignment: Qt.AlignHCenter
             text: Theme.Net.radioOn ? "󰤩" : "󰤮"
-            color: Theme.Yoake.borderMid
+            color: Theme.Shizuku.borderMid
             font.family: Theme.Fonts.family
             font.pixelSize: 40
         }
@@ -92,7 +92,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             text: !Theme.Net.radioOn ? "Wi-Fi is turned off"
                 : Theme.Net.scanning ? "Looking for networks…" : "No networks found"
-            color: Theme.Yoake.muted
+            color: Theme.Shizuku.muted
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }
@@ -122,12 +122,12 @@ ColumnLayout {
                     readonly property bool busy: Theme.Net.connecting === modelData.ssid
                     Layout.fillWidth: true
                     implicitHeight: col.implicitHeight + 12
-                    radius: Theme.Yoake.radiusMd
-                    color: modelData.active ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.14)
-                         : open || rowMa.containsMouse ? Theme.Yoake.surfaceAlt
+                    radius: Theme.Shizuku.radiusMd
+                    color: modelData.active ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.14)
+                         : open || rowMa.containsMouse ? Theme.Shizuku.surfaceAlt
                          : "transparent"
                     border.width: open ? 1 : 0
-                    border.color: Theme.Yoake.alpha(Theme.Yoake.peach, 0.35)
+                    border.color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.35)
                     Behavior on color { ColorAnimation { duration: 140 } }
                     Behavior on implicitHeight { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                     clip: true
@@ -160,11 +160,11 @@ ColumnLayout {
                             Rectangle {
                                 Layout.preferredWidth: 36; Layout.preferredHeight: 36
                                 radius: 10
-                                color: row.modelData.active ? Theme.Yoake.peach : Theme.Yoake.surface
+                                color: row.modelData.active ? Theme.Shizuku.peach : Theme.Shizuku.surface
                                 Text {
                                     anchors.centerIn: parent
                                     text: Theme.Net.signalIcon(row.modelData.signal)
-                                    color: row.modelData.active ? Theme.Yoake.bg : Theme.Yoake.fgDim
+                                    color: row.modelData.active ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: 16
                                 }
@@ -175,7 +175,7 @@ ColumnLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     text: row.modelData.ssid
-                                    color: Theme.Yoake.fg
+                                    color: Theme.Shizuku.fg
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: Theme.Fonts.sizeMd
                                     font.weight: row.modelData.active ? Font.DemiBold : Font.Normal
@@ -184,8 +184,8 @@ ColumnLayout {
                                 Text {
                                     Layout.fillWidth: true
                                     text: root.subtitle(row.modelData)
-                                    color: Theme.Net.failed === row.modelData.ssid ? Theme.Yoake.rose
-                                         : row.modelData.active ? Theme.Yoake.peach : Theme.Yoake.muted
+                                    color: Theme.Net.failed === row.modelData.ssid ? Theme.Shizuku.rose
+                                         : row.modelData.active ? Theme.Shizuku.peach : Theme.Shizuku.muted
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: Theme.Fonts.sizeSm - 1
                                     elide: Text.ElideRight
@@ -194,14 +194,14 @@ ColumnLayout {
                             Text {
                                 visible: row.modelData.secured && !row.busy
                                 text: "󰌾"
-                                color: Theme.Yoake.muted
+                                color: Theme.Shizuku.muted
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: Theme.Fonts.sizeSm
                             }
                             Text {   // spinner while connecting
                                 visible: row.busy
                                 text: "󰑓"
-                                color: Theme.Yoake.peach
+                                color: Theme.Shizuku.peach
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: Theme.Fonts.sizeMd
                                 RotationAnimator on rotation { running: row.busy; from: 0; to: 360; duration: 800; loops: Animation.Infinite }
@@ -209,7 +209,7 @@ ColumnLayout {
                             Text {
                                 visible: row.modelData.active
                                 text: "󰄬"
-                                color: Theme.Yoake.peach
+                                color: Theme.Shizuku.peach
                                 font.family: Theme.Fonts.family
                                 font.pixelSize: Theme.Fonts.sizeMd
                             }
@@ -225,10 +225,10 @@ ColumnLayout {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 36
-                                radius: Theme.Yoake.radiusSm + 2
-                                color: Theme.Yoake.bg
+                                radius: Theme.Shizuku.radiusSm + 2
+                                color: Theme.Shizuku.bg
                                 border.width: 1
-                                border.color: pw.activeFocus ? Theme.Yoake.peach : Theme.Yoake.border
+                                border.color: pw.activeFocus ? Theme.Shizuku.peach : Theme.Shizuku.border
 
                                 TextInput {
                                     id: pw
@@ -236,7 +236,7 @@ ColumnLayout {
                                     anchors.leftMargin: 12
                                     anchors.rightMargin: 34
                                     verticalAlignment: TextInput.AlignVCenter
-                                    color: Theme.Yoake.fg
+                                    color: Theme.Shizuku.fg
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: Theme.Fonts.sizeSm
                                     echoMode: showPw.shown ? TextInput.Normal : TextInput.Password
@@ -250,7 +250,7 @@ ColumnLayout {
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: "Password"
-                                        color: Theme.Yoake.muted
+                                        color: Theme.Shizuku.muted
                                         font: parent.font
                                         visible: parent.text === ""
                                     }
@@ -262,7 +262,7 @@ ColumnLayout {
                                     anchors.rightMargin: 10
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: shown ? "󰈈" : "󰈉"
-                                    color: Theme.Yoake.muted
+                                    color: Theme.Shizuku.muted
                                     font.family: Theme.Fonts.family
                                     font.pixelSize: Theme.Fonts.sizeMd
                                     MouseArea { anchors.fill: parent; anchors.margins: -4; cursorShape: Qt.PointingHandCursor; onClicked: showPw.shown = !showPw.shown }

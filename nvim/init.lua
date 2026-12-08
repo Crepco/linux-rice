@@ -1,7 +1,7 @@
--- Neovim config · Yoake
+-- Neovim config · Shizuku
 -- lua/config/  → options, keymaps, autocmds, plugin manager
 -- lua/plugins/ → one file per area (editor, lsp, ui, …)
--- colors/      → yoake colorscheme (matches the Quickshell theme)
+-- colors/      → shizuku colorscheme (matches the Quickshell theme)
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"

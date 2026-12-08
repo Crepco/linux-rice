@@ -9,12 +9,12 @@ Rectangle {
     implicitWidth: 26
     radius: 6
     color: ma.containsMouse || Theme.Controls.open === "power"
-         ? Theme.Yoake.alpha(Theme.Yoake.rose, 0.22) : "transparent"
+         ? Theme.Shizuku.alpha(Theme.Shizuku.rose, 0.22) : "transparent"
 
     Text {
         anchors.centerIn: parent
         text: ""  // power
-        color: Theme.Yoake.rose
+        color: Theme.Shizuku.rose
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeMd
     }

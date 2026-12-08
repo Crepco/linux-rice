@@ -13,7 +13,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 20
     radius: 6
     color: ma.containsMouse || (Theme.Controls.open === "clock" && Theme.Controls.dashTab === 3)
-         ? Theme.Yoake.alpha(Theme.Yoake.peach, 0.16) : Theme.Yoake.alpha(Theme.Yoake.surface, 0.55)
+         ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.16) : Theme.Shizuku.alpha(Theme.Shizuku.surface, 0.55)
     Behavior on color { ColorAnimation { duration: 150 } }
 
     readonly property var sink: Pipewire.defaultAudioSink
@@ -46,22 +46,22 @@ Rectangle {
             text: !Theme.Net.radioOn ? "󰤮"
                 : Theme.Net.netState === "wifi" ? Theme.Net.signalIcon(Theme.Net.signal)
                 : Theme.Net.netState === "ethernet" ? "󰈀" : "󰤯"
-            color: Theme.Net.netState === "disconnected" ? Theme.Yoake.muted : Theme.Yoake.fg
+            color: Theme.Net.netState === "disconnected" ? Theme.Shizuku.muted : Theme.Shizuku.fg
         }
         Glyph {
             text: !root.btOn ? "󰂲" : root.btConn ? "󰂱" : "󰂯"
-            color: root.btConn ? Theme.Yoake.slateBlue : root.btOn ? Theme.Yoake.fg : Theme.Yoake.muted
+            color: root.btConn ? Theme.Shizuku.slateBlue : root.btOn ? Theme.Shizuku.fg : Theme.Shizuku.muted
         }
         RowLayout {
             visible: root.hasBat
             spacing: 4
             Glyph {
                 text: root.batIcon()
-                color: root.charging ? Theme.Yoake.sage : root.pct <= 15 ? Theme.Yoake.rose : Theme.Yoake.fg
+                color: root.charging ? Theme.Shizuku.sage : root.pct <= 15 ? Theme.Shizuku.rose : Theme.Shizuku.fg
             }
             Text {
                 text: Math.round(root.pct) + "%"
-                color: Theme.Yoake.fgDim
+                color: Theme.Shizuku.fgDim
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
             }

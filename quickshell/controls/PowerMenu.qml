@@ -12,12 +12,12 @@ RowLayout {
     function run(cmd) { Quickshell.execDetached(["bash", "-c", cmd]); Theme.Controls.close() }
 
     readonly property var actions: [
-        { icon: "", label: "Shutdown", accent: Theme.Yoake.rose,      cmd: "systemctl poweroff" },
-        { icon: "", label: "Reboot",   accent: Theme.Yoake.peach,     cmd: "systemctl reboot" },
-        { icon: "", label: "Lock",     accent: Theme.Yoake.slateBlue, cmd: "qs ipc call lock activate" },
-        { icon: "", label: "Suspend",  accent: Theme.Yoake.sage,      cmd: "systemctl suspend" },
-        { icon: "", label: "Logout",   accent: Theme.Yoake.cream,     cmd: "hyprctl dispatch exit" },
-        { icon: "", label: "Cancel",   accent: Theme.Yoake.muted,     cmd: "" }
+        { icon: "", label: "Shutdown", accent: Theme.Shizuku.rose,      cmd: "systemctl poweroff" },
+        { icon: "", label: "Reboot",   accent: Theme.Shizuku.peach,     cmd: "systemctl reboot" },
+        { icon: "", label: "Lock",     accent: Theme.Shizuku.slateBlue, cmd: "qs ipc call lock activate" },
+        { icon: "", label: "Suspend",  accent: Theme.Shizuku.sage,      cmd: "systemctl suspend" },
+        { icon: "", label: "Logout",   accent: Theme.Shizuku.cream,     cmd: "hyprctl dispatch exit" },
+        { icon: "", label: "Cancel",   accent: Theme.Shizuku.muted,     cmd: "" }
     ]
 
     Repeater {
@@ -33,11 +33,11 @@ RowLayout {
                 Layout.preferredHeight: 84
                 radius: 20
                 color: tileMa.containsMouse
-                    ? Theme.Yoake.alpha(entry.modelData.accent, 0.22)
-                    : Theme.Yoake.surfaceAlt
+                    ? Theme.Shizuku.alpha(entry.modelData.accent, 0.22)
+                    : Theme.Shizuku.surfaceAlt
                 border.color: tileMa.containsMouse
                     ? entry.modelData.accent
-                    : Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
+                    : Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
                 border.width: 1
                 scale: tileMa.containsMouse ? 1.06 : 1.0
 
@@ -47,7 +47,7 @@ RowLayout {
                 Text {
                     anchors.centerIn: parent
                     text: entry.modelData.icon
-                    color: tileMa.containsMouse ? entry.modelData.accent : Theme.Yoake.cream
+                    color: tileMa.containsMouse ? entry.modelData.accent : Theme.Shizuku.cream
                     font.family: Theme.Fonts.family
                     font.pixelSize: 30
                     Behavior on color { ColorAnimation { duration: 130 } }
@@ -67,7 +67,7 @@ RowLayout {
             Text {
                 Layout.alignment: Qt.AlignHCenter
                 text: entry.modelData.label
-                color: tileMa.containsMouse ? entry.modelData.accent : Theme.Yoake.fgDim
+                color: tileMa.containsMouse ? entry.modelData.accent : Theme.Shizuku.fgDim
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeSm
                 Behavior on color { ColorAnimation { duration: 130 } }

@@ -10,7 +10,7 @@ Item {
     property string icon: ""
     property string label: ""
     property bool dimmed: false
-    property color accent: Theme.Yoake.peach
+    property color accent: Theme.Shizuku.peach
     signal moved(real v)
     signal iconClicked()
 
@@ -30,9 +30,9 @@ Item {
         id: track
         anchors.fill: parent
         radius: 10
-        color: Theme.Yoake.surfaceAlt
+        color: Theme.Shizuku.surfaceAlt
         border.width: 1
-        border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
+        border.color: Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
         clip: true
 
         Rectangle {
@@ -40,7 +40,7 @@ Item {
             height: parent.height
             width: Math.max(parent.height, parent.width * root.frac)
             radius: 10
-            color: root.dimmed ? Theme.Yoake.borderMid : root.accent
+            color: root.dimmed ? Theme.Shizuku.borderMid : root.accent
             Behavior on width { enabled: !ma.pressed; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
             Behavior on color { ColorAnimation { duration: 160 } }
 
@@ -50,7 +50,7 @@ Item {
                 anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 width: 4; height: parent.height * 0.42; radius: 2
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.45)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.45)
                 visible: fill.width > parent.height + 8 && root.frac < 0.8
             }
         }
@@ -72,7 +72,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: root.icon
-            color: Theme.Yoake.bg
+            color: Theme.Shizuku.bg
             font.family: Theme.Fonts.family
             font.pixelSize: 17
         }
@@ -89,7 +89,7 @@ Item {
         x: root.width - 16 - implicitWidth
         anchors.verticalCenter: parent.verticalCenter
         text: root.label
-        color: Theme.Yoake.fgDim
+        color: Theme.Shizuku.fgDim
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm
         font.weight: Font.DemiBold
@@ -100,7 +100,7 @@ Item {
         Text {
             x: lbl.x; y: lbl.y
             text: root.label
-            color: Theme.Yoake.bg
+            color: Theme.Shizuku.bg
             font: lbl.font
         }
     }

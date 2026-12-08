@@ -11,7 +11,7 @@ ColumnLayout {
     // ── Sound ──
     VolumePanel { Layout.fillWidth: true }
 
-    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Yoake.border }
+    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Shizuku.border }
 
     // ── Battery ──
     RowLayout {
@@ -26,15 +26,15 @@ ColumnLayout {
 
         Text {
             text: parent.charging ? "\uF0E7" : (parent.pct >= 80 ? "\uF240" : parent.pct >= 50 ? "\uF242" : parent.pct >= 20 ? "\uF243" : "\uF244")
-            color: !parent.present ? Theme.Yoake.muted
-                 : parent.pct <= 15 && !parent.charging ? Theme.Yoake.rose
-                 : parent.charging ? Theme.Yoake.sage : Theme.Yoake.cream
+            color: !parent.present ? Theme.Shizuku.muted
+                 : parent.pct <= 15 && !parent.charging ? Theme.Shizuku.rose
+                 : parent.charging ? Theme.Shizuku.sage : Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Battery"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
@@ -42,29 +42,29 @@ ColumnLayout {
         Text {
             text: !parent.present ? "no battery"
                 : Math.round(parent.pct) + "%" + (parent.charging ? "  (charging)" : "")
-            color: parent.charging ? Theme.Yoake.sage : Theme.Yoake.fgDim
+            color: parent.charging ? Theme.Shizuku.sage : Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }
     }
 
-    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Yoake.border }
+    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Shizuku.border }
 
     // ── Bluetooth ──
     BluetoothPanel { Layout.fillWidth: true }
 
-    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Yoake.border }
+    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.Shizuku.border }
 
     // ── Display settings ──
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: 28
         radius: 6
-        color: displayMa.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
+        color: displayMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
         Text {
             anchors.centerIn: parent
             text: "󰍹  Display settings"
-            color: Theme.Yoake.fgDim
+            color: Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

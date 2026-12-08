@@ -1,5 +1,5 @@
 // Draws the wallpaper on the Background layer of every screen; a new one wipes
-// in as a slanted band from the middle whenever Theme.Yoake.wallpaper changes.
+// in as a slanted band from the middle whenever Theme.Shizuku.wallpaper changes.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -25,7 +25,7 @@ Variants {
         // live wallpapers only play while they can be seen: paused under a
         // fullscreen window on this monitor and behind the lock screen
         readonly property bool live: !(Hyprland.monitorFor(win.screen)?.activeWorkspace?.hasFullscreen ?? false)
-                                     && !Theme.Yoake.locked
+                                     && !Theme.Shizuku.locked
 
         // A wallpaper inside a slanted window: `reveal` (0→1) opens it from the
         // middle outwards, while the picture itself stays upright and full screen.
@@ -61,7 +61,7 @@ Variants {
         }
 
         function show() {
-            const y = Theme.Yoake
+            const y = Theme.Shizuku
             if (current && current.path === y.wallpaper) return
             const prev = current
             const next = layerComp.createObject(stage, { path: y.wallpaper, kind: y.wallKind, still: y.wallStill })
@@ -96,7 +96,7 @@ Variants {
         Item { id: stage; anchors.fill: parent }
 
         Connections {
-            target: Theme.Yoake
+            target: Theme.Shizuku
             function onWallpaperChanged() { Qt.callLater(win.show) }   // let wallKind/wallStill update first
         }
         Component.onCompleted: Qt.callLater(show)

@@ -10,11 +10,11 @@ ClippingRectangle {
     property string glyph: ""
     property string label: ""
     property real value: 0
-    property color accent: Theme.Yoake.peach
+    property color accent: Theme.Shizuku.peach
     Layout.fillWidth: true
     Layout.fillHeight: true
     radius: 20
-    color: Theme.Yoake.alpha(accent, 0.12)
+    color: Theme.Shizuku.alpha(accent, 0.12)
 
     property real shown: value
     Behavior on shown { NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
@@ -47,14 +47,14 @@ ClippingRectangle {
         anchors.margins: 8
         visible: wt.label !== ""
         text: wt.label
-        color: Theme.Yoake.fgDim
+        color: Theme.Shizuku.fgDim
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm - 1
     }
     Column {
         anchors.centerIn: parent
         spacing: 2
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: wt.glyph; color: Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: 24 }
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Math.round(wt.value * 100) + "%"; color: Theme.Yoake.fg; font.family: Theme.Fonts.family; font.pixelSize: 22; font.weight: Font.DemiBold; style: Text.Raised; styleColor: "#40000000" }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: wt.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 24 }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Math.round(wt.value * 100) + "%"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 22; font.weight: Font.DemiBold; style: Text.Raised; styleColor: "#40000000" }
     }
 }

@@ -18,7 +18,7 @@ RowLayout {
         Layout.fillHeight: true
         Layout.topMargin: 4
         Layout.bottomMargin: 4
-        color: Theme.Yoake.border
+        color: Theme.Shizuku.border
     }
 
     CalendarView {

@@ -1,4 +1,4 @@
-// Yoake login screen: wallpaper, stacked clock, password pill.
+// Shizuku login screen: wallpaper, stacked clock, password pill.
 // Colours come from theme.conf(.user), which wallpaper.py rewrites.
 import QtQuick
 

@@ -13,20 +13,20 @@ ColumnLayout {
         spacing: 10
         Text {
             text: ""  // sun
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Brightness"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
         }
         Text {
             text: Theme.Brightness.percent + "%"
-            color: Theme.Yoake.cream
+            color: Theme.Shizuku.cream
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
         }
@@ -35,7 +35,7 @@ ColumnLayout {
     ValueSlider {
         Layout.fillWidth: true
         from: 1
-        accent: Theme.Yoake.cream
+        accent: Theme.Shizuku.cream
         value: Theme.Brightness.percent
         onMoved: v => Theme.Brightness.setPercent(v)
     }

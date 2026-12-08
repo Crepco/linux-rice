@@ -26,20 +26,20 @@ ColumnLayout {
 
         Text {
             text: root.icon()
-            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.teal
+            color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.teal
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
             text: "Volume"
-            color: Theme.Yoake.fg
+            color: Theme.Shizuku.fg
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
             Layout.fillWidth: true
         }
         Text {
             text: root.muted ? "muted" : Math.round(root.vol) + "%"
-            color: root.muted ? Theme.Yoake.muted : Theme.Yoake.teal
+            color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.teal
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeMd
         }
@@ -47,7 +47,7 @@ ColumnLayout {
 
     ValueSlider {
         Layout.fillWidth: true
-        accent: Theme.Yoake.teal
+        accent: Theme.Shizuku.teal
         value: root.vol
         onMoved: v => { if (root.sink) root.sink.audio.volume = v / 100 }
     }
@@ -57,11 +57,11 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.preferredHeight: 30
         radius: 6
-        color: muteMa.containsMouse ? Theme.Yoake.surface : Theme.Yoake.surfaceAlt
+        color: muteMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
         Text {
             anchors.centerIn: parent
             text: root.muted ? "  Unmute" : "  Mute"
-            color: root.muted ? Theme.Yoake.teal : Theme.Yoake.fgDim
+            color: root.muted ? Theme.Shizuku.teal : Theme.Shizuku.fgDim
             font.family: Theme.Fonts.family
             font.pixelSize: Theme.Fonts.sizeSm
         }

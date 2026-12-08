@@ -9,7 +9,7 @@ Item {
     property real from: 0
     property string icon: ""
     property bool dimmed: false
-    property color accent: Theme.Yoake.peach
+    property color accent: Theme.Shizuku.peach
     signal moved(real v)
     signal iconClicked()
 
@@ -28,9 +28,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: Theme.Yoake.surfaceAlt
+        color: Theme.Shizuku.surfaceAlt
         border.width: 1
-        border.color: Theme.Yoake.alpha(Theme.Yoake.border, 0.6)
+        border.color: Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
         clip: true
 
         Rectangle {
@@ -39,7 +39,7 @@ Item {
             width: parent.width
             height: Math.max(parent.width, parent.height * root.frac)
             radius: 14
-            color: root.dimmed ? Theme.Yoake.borderMid : root.accent
+            color: root.dimmed ? Theme.Shizuku.borderMid : root.accent
             Behavior on height { enabled: !ma.pressed; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
             Behavior on color { ColorAnimation { duration: 160 } }
 
@@ -49,7 +49,7 @@ Item {
                 anchors.topMargin: 8
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: parent.width * 0.42; height: 4; radius: 2
-                color: Theme.Yoake.alpha(Theme.Yoake.bg, 0.45)
+                color: Theme.Shizuku.alpha(Theme.Shizuku.bg, 0.45)
                 visible: fill.height > root.width + 14 && root.frac < 0.88
             }
         }
@@ -70,7 +70,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         y: 12
         text: Math.round(root._val)
-        color: root.frac > 0.9 ? Theme.Yoake.bg : Theme.Yoake.fgDim
+        color: root.frac > 0.9 ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
         font.family: Theme.Fonts.family
         font.pixelSize: Theme.Fonts.sizeSm
         font.weight: Font.DemiBold
@@ -83,7 +83,7 @@ Item {
         Text {
             anchors.centerIn: parent
             text: root.icon
-            color: Theme.Yoake.bg
+            color: Theme.Shizuku.bg
             font.family: Theme.Fonts.family
             font.pixelSize: 18
         }

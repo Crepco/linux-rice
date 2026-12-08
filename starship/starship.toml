@@ -1,4 +1,4 @@
-# Yoake (夜明け) starship prompt
+# Shizuku starship prompt
 # Line 1: folder icon + directory
 # Line 2: small arrow + cursor
 
@@ -11,9 +11,9 @@ $character"""
 
 add_newline = true
 
-# colours come from the yoake palette at the bottom, rewritten by
+# colours come from the shizuku palette at the bottom, rewritten by
 # ~/.config/quickshell/scripts/wallpaper.py whenever the wallpaper changes
-palette = "yoake"
+palette = "shizuku"
 
 [character]
 success_symbol = "[ ›](peach)"
@@ -58,7 +58,7 @@ disabled = true
 [hostname]
 disabled = true
 
-[palettes.yoake]
+[palettes.shizuku]
 peach = "#f0a6b2"
 cream = "#edbaea"
 rose = "#d0878c"

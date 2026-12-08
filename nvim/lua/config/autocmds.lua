@@ -1,5 +1,5 @@
 local au = vim.api.nvim_create_autocmd
-local group = vim.api.nvim_create_augroup("yoake", { clear = true })
+local group = vim.api.nvim_create_augroup("shizuku", { clear = true })
 
 -- flash yanked text
 au("TextYankPost", {
@@ -61,7 +61,7 @@ au("Signal", {
     pattern = "SIGUSR1",
     callback = function()
         vim.schedule(function()
-            vim.cmd.colorscheme("yoake")
+            vim.cmd.colorscheme("shizuku")
             if package.loaded["lualine"] then pcall(vim.cmd, "Lazy reload lualine.nvim") end
         end)
     end,
