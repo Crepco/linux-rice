@@ -1,0 +1,9 @@
+[Unit]
+Description=Re-apply spicetify after spotify-launcher updates Spotify
+
+[Path]
+# an update puts back the stock xpui.spa; spicetify replaces it with an unpacked xpui/ folder
+PathExists=%h/.local/share/spotify-launcher/install/usr/share/spotify/Apps/xpui.spa
+
+[Install]
+WantedBy=default.target

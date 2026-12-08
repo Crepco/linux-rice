@@ -1,0 +1,11 @@
+[Unit]
+Description=Re-apply spicetify (Shizuku colours) to the updated Spotify
+# never loop if spicetify keeps failing
+StartLimitIntervalSec=600
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+# give spotify-launcher a moment to finish unpacking
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=%h/.spicetify/spicetify -q backup apply
