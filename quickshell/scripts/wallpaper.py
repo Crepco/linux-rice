@@ -404,6 +404,8 @@ def apply_kitty(c):
         f"inactive_tab_foreground {c['fgDim']}", f"inactive_tab_background {c['surface']}",
         f"tab_bar_background {c['bg']}",
     ] + [f"color{i} {v}" for i, v in enumerate(ansi)]
+    # extra accents beyond the 16 ANSI colours (used by sylla)
+    lines += [f"color16 {c['peach']}", f"color17 {c['cream']}"]
     KITTY.write_text("\n".join(lines) + "\n")
     run("pkill", "-USR1", "-x", "kitty")
 

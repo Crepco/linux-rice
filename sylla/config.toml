@@ -1,0 +1,5 @@
+# 16 and 17 are the wallpaper accents, set in kitty by
+# quickshell/scripts/wallpaper.py, so an open sylla recolours live.
+[colors]
+word = "16"      # the big word
+current = "17"   # highlighted word in the line below
