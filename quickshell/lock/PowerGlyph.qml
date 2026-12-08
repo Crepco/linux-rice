@@ -12,7 +12,7 @@ Text {
     signal tapped()
     text: glyph
     color: pma.containsMouse ? hot : Theme.Shizuku.fgDim
-    font.family: Theme.Fonts.family
+    font.family: Theme.Fonts.mono
     font.pixelSize: 20
     scale: pma.pressed ? 0.88 : pma.containsMouse ? 1.12 : 1
     Behavior on scale { NumberAnimation { duration: 120 } }

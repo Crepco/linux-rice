@@ -51,7 +51,7 @@ ColumnLayout {
                 text: "󰝚"  // music note placeholder
                 visible: !root.player || (root.player.trackArtUrl ?? "") === ""
                 color: Theme.Shizuku.muted
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: Theme.Fonts.sizeLg
             }
         }
@@ -152,7 +152,7 @@ ColumnLayout {
             text: glyph
             color: !enabled_ ? Theme.Shizuku.alpha(Theme.Shizuku.muted, 0.4)
                  : bma.containsMouse ? Theme.Shizuku.peachHi : Theme.Shizuku.peach
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeLg
             MouseArea {
                 id: bma

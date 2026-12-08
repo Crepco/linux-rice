@@ -123,7 +123,7 @@ Item {
                         Text {
                             text: main.uptime
                             color: Theme.Shizuku.muted
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                         }
                         Text {
@@ -131,7 +131,7 @@ Item {
                             text: (main.charging ? "󰂄 " : "󰁹 ") + Math.round(main.batPct) + "%"
                             color: main.charging ? Theme.Shizuku.sage
                                  : main.batPct <= 15 ? Theme.Shizuku.rose : Theme.Shizuku.fgDim
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: Theme.Fonts.sizeSm - 1
                         }
                     }

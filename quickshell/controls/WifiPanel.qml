@@ -103,7 +103,7 @@ ColumnLayout {
         Text {
             text: root.radioOn ? "󰤨" : "󰤭"
             color: root.radioOn ? Theme.Shizuku.slateBlue : Theme.Shizuku.muted
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
@@ -175,7 +175,7 @@ ColumnLayout {
                     Text {
                         text: modelData.secured ? "󰌾" : ""
                         color: Theme.Shizuku.muted
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: Theme.Fonts.sizeSm
                     }
                     Text {

@@ -42,7 +42,7 @@
 sudo pacman -S --needed hyprland quickshell kitty fastfetch btop yazi neovim starship \
     brightnessctl wireplumber playerctl networkmanager bluez bluez-utils hyprpolkitagent \
     grim slurp wl-clipboard cliphist hypridle hyprpicker hyprsunset cava libnotify \
-    python imagemagick ffmpeg qt6-multimedia ttf-jetbrains-mono-nerd papirus-icon-theme \
+    python imagemagick ffmpeg qt6-multimedia ttf-jetbrains-mono-nerd ttf-nunito noto-fonts-cjk papirus-icon-theme \
     nautilus nm-connection-editor mpv zenity
 ```
 

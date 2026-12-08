@@ -112,14 +112,14 @@ Item {
                         Text {
                             text: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "°C" : "--°"
                             color: Theme.Shizuku.fg
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 38
                             font.weight: Font.Light
                         }
                         Text {
                             text: Theme.Weather.icon
                             color: Theme.Shizuku.cream
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 34
                         }
                         Rectangle { implicitWidth: 1; implicitHeight: 50; color: Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.15) }
@@ -127,7 +127,7 @@ Item {
                             spacing: 2
                             Text { text: Theme.Weather.ready ? Theme.Weather.label : "Loading…"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; font.weight: Font.DemiBold }
                             Text { visible: Theme.Weather.ready; text: "Feels like " + Math.round(Theme.Weather.feels) + "°C"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
-                            Text { visible: Theme.Weather.ready; text: "High " + Math.round(Theme.Weather.hi) + "° · Low " + Math.round(Theme.Weather.lo) + "°"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                            Text { visible: Theme.Weather.ready; text: "High " + Math.round(Theme.Weather.hi) + "° · Low " + Math.round(Theme.Weather.lo) + "°"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 1 }
                         }
                     }
                 }
@@ -142,7 +142,7 @@ Item {
                         Rectangle {
                             implicitWidth: 24; implicitHeight: 24; radius: 7
                             color: Theme.Shizuku.peach
-                            Text { anchors.centerIn: parent; text: "\u{F0142}"; color: Theme.Shizuku.bg; font.family: Theme.Fonts.family; font.pixelSize: 16 }
+                            Text { anchors.centerIn: parent; text: "\u{F0142}"; color: Theme.Shizuku.bg; font.family: Theme.Fonts.mono; font.pixelSize: 16 }
                         }
                         Text { text: "shizukufetch.sh"; color: Theme.Shizuku.fgDim; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
@@ -153,7 +153,7 @@ Item {
                         Text {
                             text: "\u{F08C7}"
                             color: Theme.Shizuku.peach
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 96
                         }
                         ColumnLayout {
@@ -239,7 +239,7 @@ Item {
                         anchors.centerIn: parent
                         visible: !mediaCard.has
                         spacing: 6
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F0388}"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F0388}"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: 40 }
                         Text { Layout.alignment: Qt.AlignHCenter; text: "Nothing playing"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
 
@@ -292,7 +292,7 @@ Item {
                         Text {
                             text: String(root.now.getMinutes()).padStart(2, "0")
                             color: Theme.Shizuku.cream
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 58
                             font.weight: Font.Medium
                         }
@@ -308,7 +308,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     text: Qt.formatDate(root.now, "dddd · d MMM").toUpperCase()
                     color: Theme.Shizuku.fg
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeLg + 3
                     font.letterSpacing: 2
                 }
@@ -401,7 +401,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "\u{F033E}"
                         color: root.ctx.authError ? Theme.Shizuku.rose : Theme.Shizuku.muted
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: 15
                     }
                     Text {
@@ -433,7 +433,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: pill.reveal ? "\u{F0208}" : "\u{F0209}"
                         color: pill.reveal ? Theme.Shizuku.peach : Theme.Shizuku.muted
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: 16
                         MouseArea {
                             anchors.fill: parent; anchors.margins: -6
@@ -468,7 +468,7 @@ Item {
                             anchors.centerIn: parent
                             text: root.ctx.status === "checking…" ? "\u{F0453}" : "\u{F0054}"
                             color: root.ctx.input_.length > 0 ? Theme.Shizuku.bg : Theme.Shizuku.muted
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 17
                             RotationAnimator on rotation {
                                 running: root.ctx.status === "checking…"
@@ -562,7 +562,7 @@ Item {
                         anchors.centerIn: parent
                         visible: Theme.Notifs.count === 0
                         spacing: 8
-                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F009B}"; color: Theme.Shizuku.alpha(Theme.Shizuku.muted, 0.6); font.family: Theme.Fonts.family; font.pixelSize: 40 }
+                        Text { Layout.alignment: Qt.AlignHCenter; text: "\u{F009B}"; color: Theme.Shizuku.alpha(Theme.Shizuku.muted, 0.6); font.family: Theme.Fonts.mono; font.pixelSize: 40 }
                         Text { Layout.alignment: Qt.AlignHCenter; text: "All caught up"; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
                     }
                 }

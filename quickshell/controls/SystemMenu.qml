@@ -29,7 +29,7 @@ ColumnLayout {
             color: !parent.present ? Theme.Shizuku.muted
                  : parent.pct <= 15 && !parent.charging ? Theme.Shizuku.rose
                  : parent.charging ? Theme.Shizuku.sage : Theme.Shizuku.cream
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {

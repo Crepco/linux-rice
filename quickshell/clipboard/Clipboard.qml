@@ -107,7 +107,7 @@ Scope {
                             anchors.fill: parent
                             anchors.leftMargin: 14; anchors.rightMargin: 10
                             spacing: 12
-                            Text { text: "\u{F014C}"; color: Theme.Shizuku.peach; font.family: Theme.Fonts.family; font.pixelSize: 20 }
+                            Text { text: "\u{F014C}"; color: Theme.Shizuku.peach; font.family: Theme.Fonts.mono; font.pixelSize: 20 }
                             TextInput {
                                 id: query
                                 Layout.fillWidth: true

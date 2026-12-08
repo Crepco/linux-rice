@@ -71,7 +71,7 @@ Item {
         y: 12
         text: Math.round(root._val)
         color: root.frac > 0.9 ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
-        font.family: Theme.Fonts.family
+        font.family: Theme.Fonts.mono
         font.pixelSize: Theme.Fonts.sizeSm
         font.weight: Font.DemiBold
     }
@@ -84,7 +84,7 @@ Item {
             anchors.centerIn: parent
             text: root.icon
             color: Theme.Shizuku.bg
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: 18
         }
         MouseArea {

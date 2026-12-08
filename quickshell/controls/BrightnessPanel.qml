@@ -27,7 +27,7 @@ ColumnLayout {
         Text {
             text: Theme.Brightness.percent + "%"
             color: Theme.Shizuku.cream
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeMd
         }
     }

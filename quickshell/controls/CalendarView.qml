@@ -37,7 +37,7 @@ ColumnLayout {
                 anchors.centerIn: parent
                 text: parent.glyph
                 color: Theme.Shizuku.peach
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: Theme.Fonts.sizeSm
             }
             MouseArea {

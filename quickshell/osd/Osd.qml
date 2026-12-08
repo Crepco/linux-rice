@@ -75,13 +75,13 @@ Scope {
                         Text {
                             text: root.icon()
                             color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.peach
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: Theme.Fonts.sizeLg
                         }
                         Text {
                             text: root.muted ? "muted" : Math.round(root.value) + "%"
                             color: Theme.Shizuku.fg
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: Theme.Fonts.sizeMd
                             Layout.fillWidth: true
                         }

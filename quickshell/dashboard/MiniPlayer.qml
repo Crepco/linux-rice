@@ -56,7 +56,7 @@ Rectangle {
                         anchors.centerIn: parent
                         visible: Theme.Media.art === ""
                         text: "󰎈"; color: Theme.Shizuku.muted
-                        font.family: Theme.Fonts.family; font.pixelSize: 22
+                        font.family: Theme.Fonts.mono; font.pixelSize: 22
                     }
                     Rectangle { anchors.centerIn: parent; width: 10; height: 10; radius: 5; color: Theme.Shizuku.bg; opacity: 0.85 }
                     RotationAnimator on rotation { from: 0; to: 360; duration: 12000; loops: Animation.Infinite; running: Theme.Media.playing }
@@ -133,7 +133,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            Text { text: Theme.Media.fmt(Theme.Media.position); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
+            Text { text: Theme.Media.fmt(Theme.Media.position); color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 2 }
             Item {
                 id: seek
                 Layout.fillWidth: true
@@ -152,7 +152,7 @@ Rectangle {
                     onClicked: m => Theme.Media.player.position = Math.min(1, Math.max(0, m.x / width)) * Theme.Media.length
                 }
             }
-            Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 2 }
+            Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 2 }
         }
     }
 
@@ -165,7 +165,7 @@ Rectangle {
         color: big ? Theme.Shizuku.peach : (bma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06))
         scale: bma.pressed ? 0.92 : 1
         Behavior on scale { NumberAnimation { duration: 110 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 18 : 15 }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: parent.big ? 18 : 15 }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
     }
 }

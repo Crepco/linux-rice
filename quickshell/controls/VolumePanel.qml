@@ -27,7 +27,7 @@ ColumnLayout {
         Text {
             text: root.icon()
             color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.teal
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeLg
         }
         Text {
@@ -40,7 +40,7 @@ ColumnLayout {
         Text {
             text: root.muted ? "muted" : Math.round(root.vol) + "%"
             color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.teal
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeMd
         }
     }

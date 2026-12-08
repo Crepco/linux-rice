@@ -124,7 +124,7 @@ Scope {
                                 anchors.centerIn: parent
                                 text: "\u{F0483}"   // shield-lock
                                 color: Theme.Shizuku.bg
-                                font.family: Theme.Fonts.family
+                                font.family: Theme.Fonts.mono
                                 font.pixelSize: 14
                             }
                         }
@@ -169,7 +169,7 @@ Scope {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "\u{F033E}"
                             color: win.wrong ? Theme.Shizuku.rose : Theme.Shizuku.muted
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 15
                         }
                         TextInput {
@@ -205,7 +205,7 @@ Scope {
                             anchors.verticalCenter: parent.verticalCenter
                             text: win.reveal ? "\u{F0208}" : "\u{F0209}"
                             color: win.reveal ? Theme.Shizuku.peach : Theme.Shizuku.muted
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 16
                             MouseArea {
                                 anchors.fill: parent; anchors.margins: -6

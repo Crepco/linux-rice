@@ -92,7 +92,7 @@ Item {
                 Text {
                     text: "󰍉"
                     color: Theme.Shizuku.peach
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: 22
                 }
                 TextInput {
@@ -131,7 +131,7 @@ Item {
                 Text {
                     text: root.filtered.length + (root.filtered.length === 1 ? " app" : " apps")
                     color: Theme.Shizuku.muted
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeSm
                 }
             }
@@ -299,7 +299,7 @@ Item {
             Text {
                 text: "  Shizuku"
                 color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.6)
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: Theme.Fonts.sizeSm - 1
             }
         }

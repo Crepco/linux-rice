@@ -36,7 +36,7 @@ Rectangle {
                 visible: ng.modelData.icon === ""
                 text: "\u{F009A}"
                 color: Theme.Shizuku.cream
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: 18
             }
         }
@@ -47,12 +47,12 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 8
                 Text { Layout.fillWidth: true; text: ng.modelData.app; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; font.weight: Font.DemiBold; elide: Text.ElideRight }
-                Text { text: Theme.Notifs.ago(ng.modelData.items[0].time); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                Text { text: Theme.Notifs.ago(ng.modelData.items[0].time); color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 1 }
                 Rectangle {
                     visible: ng.modelData.items.length > 1
                     implicitWidth: cnt.implicitWidth + 12; implicitHeight: 18; radius: 6
                     color: Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.2)
-                    Text { id: cnt; anchors.centerIn: parent; text: ng.modelData.items.length; color: Theme.Shizuku.peach; font.family: Theme.Fonts.family; font.pixelSize: 10; font.weight: Font.Bold }
+                    Text { id: cnt; anchors.centerIn: parent; text: ng.modelData.items.length; color: Theme.Shizuku.peach; font.family: Theme.Fonts.mono; font.pixelSize: 10; font.weight: Font.Bold }
                 }
             }
             Repeater {

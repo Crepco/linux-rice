@@ -52,7 +52,7 @@ RowLayout {
         horizontalAlignment: Text.AlignRight
         text: root.format(root._v)
         color: Theme.Shizuku.fgDim
-        font.family: Theme.Fonts.family
+        font.family: Theme.Fonts.mono
         font.pixelSize: Theme.Fonts.sizeSm
     }
 }

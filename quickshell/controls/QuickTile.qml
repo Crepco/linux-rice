@@ -41,7 +41,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: root.icon
                 color: root.active ? Theme.Shizuku.bg : root.accent
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: 17
             }
         }
@@ -87,7 +87,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: "󰅂"
                 color: root.ink
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: 16
             }
             MouseArea {

@@ -36,7 +36,7 @@ RowLayout {
                     Text {
                         text: Theme.Weather.icon
                         color: Theme.Shizuku.cream
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: 42
                     }
                     ColumnLayout {
@@ -44,7 +44,7 @@ RowLayout {
                         Text {
                             text: Theme.Weather.ready ? Math.round(Theme.Weather.temp) + "°C" : "--°"
                             color: Theme.Shizuku.fg
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 26
                             font.weight: Font.Bold
                         }
@@ -60,14 +60,14 @@ RowLayout {
                     Layout.topMargin: 4
                     text: "󰍎 " + Theme.Weather.city
                     color: Theme.Shizuku.peach
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeSm
                 }
                 Text {
                     visible: Theme.Weather.ready
                     text: "󰔏 " + Math.round(Theme.Weather.lo) + "° / " + Math.round(Theme.Weather.hi) + "°   󰖎 " + Theme.Weather.humidity + "%"
                     color: Theme.Shizuku.muted
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeSm - 1
                 }
             }
@@ -83,7 +83,7 @@ RowLayout {
                     Layout.alignment: Qt.AlignHCenter
                     text: String(root.now.getHours() % 12 || 12).padStart(2, "0")
                     color: Theme.Shizuku.peach
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: 46
                     font.weight: Font.ExtraBold
                 }
@@ -105,7 +105,7 @@ RowLayout {
                     Layout.alignment: Qt.AlignHCenter
                     text: String(root.now.getMinutes()).padStart(2, "0")
                     color: Theme.Shizuku.cream
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: 46
                     font.weight: Font.Light
                 }
@@ -114,7 +114,7 @@ RowLayout {
                     Layout.topMargin: 8
                     text: root.now.getHours() >= 12 ? "PM" : "AM"
                     color: Theme.Shizuku.muted
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeMd
                     font.weight: Font.DemiBold
                     font.letterSpacing: 2
@@ -146,7 +146,7 @@ RowLayout {
                             GradientStop { position: 0; color: Theme.Shizuku.peach }
                             GradientStop { position: 1; color: Theme.Shizuku.cream }
                         }
-                        Text { anchors.centerIn: parent; text: ""; color: Theme.Shizuku.bg; font.family: Theme.Fonts.family; font.pixelSize: 26 }
+                        Text { anchors.centerIn: parent; text: ""; color: Theme.Shizuku.bg; font.family: Theme.Fonts.mono; font.pixelSize: 26 }
                     }
                     // ~/.face overrides the default avatar if you add one
                     ClippingRectangle {
@@ -265,7 +265,7 @@ RowLayout {
                         visible: Theme.Media.art === ""
                         text: "󰎈"
                         color: Theme.Shizuku.muted
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: 36
                     }
                 }
@@ -316,7 +316,7 @@ RowLayout {
         thickness: 5
         Column {
             anchors.centerIn: parent
-            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 15 }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: 15 }
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: g.label; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: 9 }
         }
     }
@@ -330,7 +330,7 @@ RowLayout {
         color: big ? Theme.Shizuku.peach : (bma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06))
         scale: bma.pressed ? 0.92 : 1
         Behavior on scale { NumberAnimation { duration: 110 } }
-        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: parent.big ? 20 : 16 }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: parent.big ? 20 : 16 }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
     }
 }

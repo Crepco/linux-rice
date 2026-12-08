@@ -38,13 +38,13 @@ Rectangle {
         Text {
             text: ""  // nf-md-memory
             color: Theme.Shizuku.sage
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeMd
         }
         Text {
             text: Math.round(root.memPercent) + "%"
             color: Theme.Shizuku.sage
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeSm
         }
     }

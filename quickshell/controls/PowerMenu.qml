@@ -48,7 +48,7 @@ RowLayout {
                     anchors.centerIn: parent
                     text: entry.modelData.icon
                     color: tileMa.containsMouse ? entry.modelData.accent : Theme.Shizuku.cream
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: 30
                     Behavior on color { ColorAnimation { duration: 130 } }
                 }

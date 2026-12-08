@@ -86,7 +86,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             text: Theme.Net.radioOn ? "󰤩" : "󰤮"
             color: Theme.Shizuku.borderMid
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: 40
         }
         Text {
@@ -196,14 +196,14 @@ ColumnLayout {
                                 visible: row.modelData.secured && !row.busy
                                 text: "󰌾"
                                 color: Theme.Shizuku.muted
-                                font.family: Theme.Fonts.family
+                                font.family: Theme.Fonts.mono
                                 font.pixelSize: Theme.Fonts.sizeSm
                             }
                             Text {   // spinner while connecting
                                 visible: row.busy
                                 text: "󰑓"
                                 color: Theme.Shizuku.peach
-                                font.family: Theme.Fonts.family
+                                font.family: Theme.Fonts.mono
                                 font.pixelSize: Theme.Fonts.sizeMd
                                 RotationAnimator on rotation { running: row.busy; from: 0; to: 360; duration: 800; loops: Animation.Infinite }
                             }
@@ -211,7 +211,7 @@ ColumnLayout {
                                 visible: row.modelData.active
                                 text: "󰄬"
                                 color: Theme.Shizuku.peach
-                                font.family: Theme.Fonts.family
+                                font.family: Theme.Fonts.mono
                                 font.pixelSize: Theme.Fonts.sizeMd
                             }
                         }
@@ -264,7 +264,7 @@ ColumnLayout {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: shown ? "󰈈" : "󰈉"
                                     color: Theme.Shizuku.muted
-                                    font.family: Theme.Fonts.family
+                                    font.family: Theme.Fonts.mono
                                     font.pixelSize: Theme.Fonts.sizeMd
                                     MouseArea { anchors.fill: parent; anchors.margins: -4; cursorShape: Qt.PointingHandCursor; onClicked: showPw.shown = !showPw.shown }
                                 }

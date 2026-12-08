@@ -139,7 +139,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignHCenter
             text: root.on ? "󰂰" : "󰂲"
             color: Theme.Shizuku.borderMid
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: 40
         }
         Text {
@@ -238,7 +238,7 @@ ColumnLayout {
                             anchors.centerIn: parent
                             text: root.glyph(row.modelData)
                             color: row.modelData.connected ? Theme.Shizuku.bg : Theme.Shizuku.fgDim
-                            font.family: Theme.Fonts.family
+                            font.family: Theme.Fonts.mono
                             font.pixelSize: 17
                         }
                     }
@@ -268,7 +268,7 @@ ColumnLayout {
                         visible: row.busy
                         text: "󰑓"
                         color: Theme.Shizuku.peach
-                        font.family: Theme.Fonts.family
+                        font.family: Theme.Fonts.mono
                         font.pixelSize: Theme.Fonts.sizeMd
                         RotationAnimator on rotation { running: row.busy; from: 0; to: 360; duration: 800; loops: Animation.Infinite }
                     }

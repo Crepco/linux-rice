@@ -63,7 +63,7 @@ Item {
                     visible: cellItem.active || cellItem.busy
                     text: cellItem.wsId
                     color: cellItem.active ? Theme.Shizuku.bg : Theme.Shizuku.cream
-                    font.family: Theme.Fonts.family
+                    font.family: Theme.Fonts.mono
                     font.pixelSize: Theme.Fonts.sizeSm
                     font.weight: cellItem.active ? Font.Bold : Font.Medium
                     Behavior on color { ColorAnimation { duration: 180 } }

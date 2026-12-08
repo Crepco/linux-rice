@@ -15,7 +15,7 @@ Rectangle {
         anchors.centerIn: parent
         text: ""  // power
         color: Theme.Shizuku.rose
-        font.family: Theme.Fonts.family
+        font.family: Theme.Fonts.mono
         font.pixelSize: Theme.Fonts.sizeMd
     }
 

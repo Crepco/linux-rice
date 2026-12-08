@@ -91,7 +91,7 @@ ColumnLayout {
         signal tapped()
         implicitWidth: 24; implicitHeight: 24; radius: 7
         color: nma.containsMouse ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.18) : "transparent"
-        Text { anchors.centerIn: parent; text: parent.glyph; color: Theme.Shizuku.peach; font.family: Theme.Fonts.family; font.pixelSize: 16 }
+        Text { anchors.centerIn: parent; text: parent.glyph; color: Theme.Shizuku.peach; font.family: Theme.Fonts.mono; font.pixelSize: 16 }
         MouseArea { id: nma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }
     }
 }

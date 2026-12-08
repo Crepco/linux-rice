@@ -266,7 +266,7 @@ ColumnLayout {
                             color: item.modelData.changed ? Theme.Shizuku.alpha(Theme.Shizuku.peach, 0.25) : Theme.Shizuku.surface
                             border.width: 1
                             border.color: Theme.Shizuku.borderMid
-                            Text { id: cap; anchors.centerIn: parent; text: parent.modelData; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
+                            Text { id: cap; anchors.centerIn: parent; text: parent.modelData; color: Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm }
                         }
                     }
                 }

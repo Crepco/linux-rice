@@ -121,7 +121,7 @@ ColumnLayout {
                 accent: bg.accent
                 Column {
                     anchors.centerIn: parent
-                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: bg.glyph; color: bg.accent; font.family: Theme.Fonts.family; font.pixelSize: 20 }
+                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: bg.glyph; color: bg.accent; font.family: Theme.Fonts.mono; font.pixelSize: 20 }
                     Text { anchors.horizontalCenter: parent.horizontalCenter; text: bg.big; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 18; font.weight: Font.Bold }
                 }
             }
@@ -141,7 +141,7 @@ ColumnLayout {
         property color tint: Theme.Shizuku.fg
         Layout.fillWidth: true
         spacing: 8
-        Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.family; font.pixelSize: 15 }
+        Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.mono; font.pixelSize: 15 }
         Text { text: parent.name; color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm }
         Item { Layout.fillWidth: true }
         Text { text: parent.value; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm; font.weight: Font.DemiBold }

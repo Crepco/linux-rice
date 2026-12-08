@@ -73,7 +73,7 @@ RowLayout {
                 visible: Theme.Media.art === ""
                 text: "󰎈"
                 color: Theme.Shizuku.muted
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: 48
             }
             // spindle
@@ -192,9 +192,9 @@ RowLayout {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Text { text: Theme.Media.fmt(seek.frac * Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                Text { text: Theme.Media.fmt(seek.frac * Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 1 }
                 Item { Layout.fillWidth: true }
-                Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeSm - 1 }
+                Text { text: Theme.Media.fmt(Theme.Media.length); color: Theme.Shizuku.muted; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeSm - 1 }
             }
         }
 
@@ -243,7 +243,7 @@ RowLayout {
             anchors.centerIn: parent
             text: parent.glyph
             color: parent.big ? Theme.Shizuku.bg : parent.on ? Theme.Shizuku.peach : Theme.Shizuku.fg
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: parent.big ? 26 : 18
         }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }

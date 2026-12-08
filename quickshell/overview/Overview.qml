@@ -280,7 +280,7 @@ Scope {
                                     anchors.centerIn: parent
                                     text: tile.wsId
                                     color: tile.isActive ? Theme.Shizuku.bg : Theme.Shizuku.fg
-                                    font.family: Theme.Fonts.family
+                                    font.family: Theme.Fonts.mono
                                     font.pixelSize: Theme.Fonts.sizeSm
                                     font.weight: Font.Bold
                                 }

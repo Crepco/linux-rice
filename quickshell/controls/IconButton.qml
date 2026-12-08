@@ -31,7 +31,7 @@ Rectangle {
             onRunningChanged: if (!running) glyph.rotation = 0
         }
         color: root.accent
-        font.family: Theme.Fonts.family
+        font.family: Theme.Fonts.mono
         font.pixelSize: Math.round(root.size * 0.45)
     }
     MouseArea {

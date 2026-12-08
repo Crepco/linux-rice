@@ -54,7 +54,7 @@ Rectangle {
         Text {
             text: Math.round(root.cpuPercent) + "%"
             color: Theme.Shizuku.fg
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeSm
         }
     }

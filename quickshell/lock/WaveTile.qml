@@ -54,7 +54,7 @@ ClippingRectangle {
     Column {
         anchors.centerIn: parent
         spacing: 2
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: wt.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 24 }
-        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Math.round(wt.value * 100) + "%"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: 22; font.weight: Font.DemiBold; style: Text.Raised; styleColor: "#40000000" }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: wt.glyph; color: Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: 24 }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Math.round(wt.value * 100) + "%"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.mono; font.pixelSize: 22; font.weight: Font.DemiBold; style: Text.Raised; styleColor: "#40000000" }
     }
 }

@@ -62,7 +62,7 @@ Rectangle {
             Text {
                 text: Math.round(root.pct) + "%"
                 color: Theme.Shizuku.fgDim
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: Theme.Fonts.sizeSm
             }
         }

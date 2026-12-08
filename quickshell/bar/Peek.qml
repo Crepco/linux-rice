@@ -58,7 +58,7 @@ ColumnLayout {
                 visible: Theme.Media.art === ""
                 text: "\u{F075A}"
                 color: Theme.Shizuku.muted
-                font.family: Theme.Fonts.family
+                font.family: Theme.Fonts.mono
                 font.pixelSize: 22
             }
         }
@@ -154,7 +154,7 @@ ColumnLayout {
         Text {
             text: root.muted || root.vol === 0 ? "\u{F075F}" : root.vol < 35 ? "\u{F057F}" : root.vol < 70 ? "\u{F0580}" : "\u{F057E}"
             color: root.muted ? Theme.Shizuku.muted : Theme.Shizuku.fg
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeMd + 2
             MouseArea {
                 anchors.fill: parent; anchors.margins: -4
@@ -203,7 +203,7 @@ ColumnLayout {
             horizontalAlignment: Text.AlignRight
             text: root.muted ? "mute" : Math.round(root.vol) + "%"
             color: Theme.Shizuku.fgDim
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeSm
         }
     }
@@ -234,7 +234,7 @@ ColumnLayout {
         property string label: ""
         property color tint: Theme.Shizuku.fgDim
         spacing: 5
-        Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd }
+        Text { text: parent.glyph; color: parent.tint; font.family: Theme.Fonts.mono; font.pixelSize: Theme.Fonts.sizeMd }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: parent.label
@@ -257,7 +257,7 @@ ColumnLayout {
             anchors.centerIn: parent
             text: parent.glyph
             color: parent.big ? Theme.Shizuku.bg : Theme.Shizuku.fg
-            font.family: Theme.Fonts.family
+            font.family: Theme.Fonts.mono
             font.pixelSize: parent.big ? 17 : 15
         }
         MouseArea { id: bma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: parent.tapped() }

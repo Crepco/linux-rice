@@ -80,7 +80,7 @@ ColumnLayout {
                 anchors.fill: parent
                 anchors.leftMargin: 16; anchors.rightMargin: 12
                 spacing: 12
-                Text { text: card.modelData.icon; color: Theme.Shizuku.peach; font.family: Theme.Fonts.family; font.pixelSize: 20 }
+                Text { text: card.modelData.icon; color: Theme.Shizuku.peach; font.family: Theme.Fonts.mono; font.pixelSize: 20 }
                 Text { Layout.fillWidth: true; text: card.modelData.name; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; elide: Text.ElideRight }
                 Repeater {
                     model: [1, 2, 4, 5, 6, 10, 15, 30, 0]
