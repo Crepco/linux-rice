@@ -45,11 +45,7 @@ Item {
     Component { id: btC;   BluetoothPage {} }
     Component {
         id: monC
-        ColumnLayout {
-            spacing: 10
-            IconButton { icon: "󰁍"; onTapped: Theme.Controls.go("main") }
-            MonitorsPanel { Layout.fillWidth: true }
-        }
+        MonitorsPanel { showBack: true }
     }
 
     Component {

@@ -16,7 +16,7 @@ RowLayout {
         { icon: "", label: "Reboot",   accent: Theme.Shizuku.peach,     cmd: "systemctl reboot" },
         { icon: "", label: "Lock",     accent: Theme.Shizuku.slateBlue, cmd: "qs ipc call lock activate" },
         { icon: "", label: "Suspend",  accent: Theme.Shizuku.sage,      cmd: "systemctl suspend" },
-        { icon: "", label: "Logout",   accent: Theme.Shizuku.cream,     cmd: "hyprctl dispatch exit" },
+        { icon: "", label: "Logout",   accent: Theme.Shizuku.cream,     cmd: "uwsm stop" },
         { icon: "", label: "Cancel",   accent: Theme.Shizuku.muted,     cmd: "" }
     ]
 

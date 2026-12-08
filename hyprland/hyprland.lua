@@ -322,3 +322,6 @@ hl.window_rule({
 
 -- Border colours generated from the current wallpaper (quickshell/scripts/wallpaper.py)
 pcall(dofile, os.getenv("HOME") .. "/.cache/shizuku/hypr-colors.lua")
+
+-- Display settings kept from the shell's Displays page (overrides the block at the top)
+pcall(dofile, os.getenv("HOME") .. "/.config/hypr/monitors.lua")
