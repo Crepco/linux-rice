@@ -16,10 +16,12 @@ import "controls"
 import "wallpaper"
 import "clipboard"
 import "settings"
+import "overview"
 
 ShellRoot {
     Background {}
     Picker {}
+    Overview {}
     Clipboard {}
     Settings {}
     Bar {}

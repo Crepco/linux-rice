@@ -259,6 +259,7 @@ bind(key("R"), hl.dsp.exec_cmd(menu), "Shell: App launcher")
 bind(key("I"), hl.dsp.exec_cmd("qs ipc call settings toggle"), "Shell: Settings")
 bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), "Shell: Wallpaper picker")
 bind(key("V"), hl.dsp.exec_cmd("qs ipc call clipboard toggle"), "Shell: Clipboard history")
+bind(key("Tab"), hl.dsp.exec_cmd("qs ipc call overview toggle"), "Shell: Workspace overview")
 bind(key("L"), hl.dsp.exec_cmd(lock), "Shell: Lock screen")
 
 bind(key("W"), hl.dsp.window.close(), "Windows: Close")
@@ -371,6 +372,11 @@ hl.layer_rule({
 	match = { namespace = "quickshell" },
 	blur = true,
 	ignore_alpha = 0.3,
+})
+hl.layer_rule({
+	name = "quickshell-overview-blur",
+	match = { namespace = "quickshell-overview" },
+	blur = true,
 })
 
 -- Floating dialogs: centered, sensible size

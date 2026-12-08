@@ -17,6 +17,7 @@
 - **Colours from the wallpaper** (built in OKLCH), in dark and light mode, pushed live to the shell, Hyprland borders, kitty, Neovim, GTK, Spotify (spicetify), starship, fastfetch, [sylla](https://github.com/caioax/sylla) and the login screen
 - **Live wallpapers** (images, gifs, video) with a slanted carousel picker and wipe transition; paused under fullscreen apps and the lock screen
 - **Dynamic island bar**: hover the clock for now playing, a visualiser, skip and volume; click for the dashboard, media, performance and controls
+- **Workspace overview** (`Super` + `Tab`): every workspace with live window previews; click to jump, drag a window to move it
 - **Launcher, notifications, OSD, lock screen** and **clipboard history**
 - **Settings window** (`Super` + `I`): wallpapers and slideshow, dark/light and palette, window gaps/rounding/blur/animations, sound, network, mouse and keyboard, editable keybinds, default and startup apps, battery saver, displays, lock and sleep timers
 - **Idle handling**: dim, lock, screen off, and suspend on battery
@@ -29,6 +30,7 @@
 | `Super` + `I` | Settings (lists every shortcut) |
 | `Super` + `Shift` + `W` | Wallpaper picker |
 | `Super` + `V` | Clipboard history |
+| `Super` + `Tab` | Workspace overview |
 | `Super` + `L` | Lock |
 | `Super` + `T` / `B` / `E` | Terminal / browser / files |
 | `Super` + `Shift` + `S` | Screenshot an area |
@@ -71,4 +73,5 @@ If it ever fails to appear, press `Ctrl` + `Alt` + `F3`, log in, and run `sudo s
 
 - Made for a laptop panel (`eDP-1`); change the monitor block in [hyprland/hyprland.lua](hyprland/hyprland.lua) for other screens.
 - The Quickshell autostart line there pins it to an AMD iGPU on a hybrid AMD + NVIDIA laptop. On other hardware, replace it with plain `quickshell`.
+- Spotify recolours live on every wallpaper change if it runs with a local debug port: copy [spotify/spotify-launcher.conf](spotify/spotify-launcher.conf) to `~/.config/`. Without it, the new colours show the next time Spotify starts. The port only listens on 127.0.0.1, but any program running as you can use it to control Spotify.
 - Clipboard history keeps the last 200 copies on disk. Use *Clear all* after copying anything secret.
