@@ -52,8 +52,8 @@ hl.on("hyprland.start", function()
 	-- glibc's per-thread heaps, which bloat Qt's many threads.
 	hl.exec_cmd("env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json LIBVA_DRIVER_NAME=radeonsi QT_FFMPEG_DECODING_HW_DEVICE_TYPES=vaapi MALLOC_ARENA_MAX=2 quickshell")
 	-- wallpaper: drawn by Quickshell (wallpaper/Background.qml); pick one with SUPER+SHIFT+W
-	-- Polkit auth agent — without it GUI apps can never show a password prompt
-	hl.exec_cmd("systemctl --user start hyprpolkitagent")
+	-- Polkit auth agent: Quickshell draws the admin password prompt (polkit/PolkitDialog.qml)
+	-- and falls back to starting hyprpolkitagent itself if it can't register
 	-- clipboard history (Super+V)
 	if pref("services", "clipboard", true) then
 		hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 200 store")
@@ -376,6 +376,11 @@ hl.layer_rule({
 hl.layer_rule({
 	name = "quickshell-overview-blur",
 	match = { namespace = "quickshell-overview" },
+	blur = true,
+})
+hl.layer_rule({
+	name = "quickshell-polkit-blur",
+	match = { namespace = "quickshell-polkit" },
 	blur = true,
 })
 

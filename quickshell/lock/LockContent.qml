@@ -414,11 +414,39 @@ Item {
                         font.family: Theme.Fonts.family
                         font.pixelSize: Theme.Fonts.sizeSm + 1
                     }
+                    // show-password: the typed text instead of dots
+                    property bool reveal: false
+                    Text {
+                        anchors.centerIn: parent
+                        width: parent.width - 2 * 82
+                        horizontalAlignment: Text.AlignHCenter
+                        visible: pill.reveal && root.ctx.input_.length > 0
+                        text: root.ctx.input_
+                        elide: Text.ElideLeft
+                        color: Theme.Shizuku.cream
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: Theme.Fonts.sizeMd
+                    }
+                    Text {
+                        anchors.right: parent.right
+                        anchors.rightMargin: 48
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: pill.reveal ? "\u{F0208}" : "\u{F0209}"
+                        color: pill.reveal ? Theme.Shizuku.peach : Theme.Shizuku.muted
+                        font.family: Theme.Fonts.family
+                        font.pixelSize: 16
+                        MouseArea {
+                            anchors.fill: parent; anchors.margins: -6
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: { pill.reveal = !pill.reveal; input.forceActiveFocus() }
+                        }
+                    }
                     Row {
                         anchors.centerIn: parent
+                        visible: !pill.reveal
                         spacing: 7
                         Repeater {
-                            model: Math.min(root.ctx.input_.length, 16)
+                            model: Math.min(root.ctx.input_.length, 14)
                             Rectangle {
                                 width: 8; height: 8; radius: 2.5
                                 color: Theme.Shizuku.cream

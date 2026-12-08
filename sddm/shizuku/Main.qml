@@ -110,10 +110,10 @@ Rectangle {
                 TextInput {
                     id: password
                     anchors.fill: parent
-                    anchors.leftMargin: 20; anchors.rightMargin: 20
+                    anchors.leftMargin: 44; anchors.rightMargin: 44
                     verticalAlignment: TextInput.AlignVCenter
                     horizontalAlignment: TextInput.AlignHCenter
-                    echoMode: TextInput.Password
+                    echoMode: eye.shown ? TextInput.Normal : TextInput.Password
                     passwordCharacter: "●"
                     color: config.fg
                     font.family: root.mono; font.pixelSize: 16
@@ -129,6 +129,21 @@ Rectangle {
                     text: root.failed ? "wrong password" : "password"
                     color: root.failed ? config.rose : config.muted
                     font.family: root.mono; font.pixelSize: 14
+                }
+                // show password
+                Text {
+                    id: eye
+                    property bool shown: false
+                    anchors.right: parent.right; anchors.rightMargin: 18
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: shown ? "\u{F0208}" : "\u{F0209}"
+                    color: shown ? config.peach : config.muted
+                    font.family: root.mono; font.pixelSize: 17
+                    MouseArea {
+                        anchors.fill: parent; anchors.margins: -8
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: { eye.shown = !eye.shown; password.forceActiveFocus() }
+                    }
                 }
             }
 

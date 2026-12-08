@@ -17,11 +17,13 @@ import "wallpaper"
 import "clipboard"
 import "settings"
 import "overview"
+import "polkit"
 
 ShellRoot {
     Background {}
     Picker {}
     Overview {}
+    PolkitDialog {}
     Clipboard {}
     Settings {}
     Bar {}
