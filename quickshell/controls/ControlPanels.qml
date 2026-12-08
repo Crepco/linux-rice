@@ -18,6 +18,7 @@ Scope {
         function toggle(name: string): void { Theme.Controls.toggle(name) }
         function open(name: string): void { Theme.Controls.show(name) }
         function close(): void { Theme.Controls.close() }
+        function silent(on: bool): void { Theme.Controls.dnd = on }
     }
 
     // qs ipc call theme <toggle|dark|light>
