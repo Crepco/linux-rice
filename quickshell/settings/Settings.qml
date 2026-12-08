@@ -22,7 +22,13 @@ Scope {
     readonly property var pages: [
         { id: "wallpapers", name: "Wallpapers", icon: "\u{F02E9}" },
         { id: "appearance", name: "Appearance", icon: "\u{F03D8}" },
+        { id: "look",       name: "Windows",    icon: "\u{F05B2}" },
+        { id: "sound",      name: "Sound",      icon: "\u{F057E}" },
+        { id: "network",    name: "Network",    icon: "\u{F05A9}" },
+        { id: "input",      name: "Mouse & keys", icon: "\u{F037D}" },
         { id: "keys",       name: "Keybinds",   icon: "\u{F030C}" },
+        { id: "apps",       name: "Apps",       icon: "\u{F003B}" },
+        { id: "battery",    name: "Battery",    icon: "\u{F0079}" },
         { id: "displays",   name: "Displays",   icon: "\u{F0379}" },
         { id: "idle",       name: "Lock & sleep", icon: "\u{F04B2}" },
         { id: "about",      name: "About",      icon: "\u{F02FD}" }
@@ -34,8 +40,8 @@ Scope {
             id: win
             title: "Shizuku Settings"
             implicitWidth: 980
-            implicitHeight: 660
-            minimumSize: Qt.size(760, 480)
+            implicitHeight: 700
+            minimumSize: Qt.size(820, 620)
             color: Theme.Shizuku.bg
             onClosed: root.open = false
 
@@ -56,10 +62,10 @@ Scope {
                         ColumnLayout {
                             anchors.fill: parent
                             anchors.margins: 12
-                            spacing: 4
+                            spacing: 3
                             Text {
                                 Layout.margins: 8
-                                Layout.bottomMargin: 12
+                                Layout.bottomMargin: 8
                                 text: "Shizuku"
                                 color: Theme.Shizuku.peach
                                 font.family: Theme.Fonts.family
@@ -73,7 +79,7 @@ Scope {
                                     required property var modelData
                                     readonly property bool current: root.page === modelData.id
                                     Layout.fillWidth: true
-                                    implicitHeight: 40
+                                    implicitHeight: 38
                                     radius: 10
                                     color: current ? Theme.Shizuku.peach : navMa.containsMouse ? Theme.Shizuku.surface : "transparent"
                                     Behavior on color { ColorAnimation { duration: 140 } }
@@ -103,11 +109,9 @@ Scope {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         Layout.margins: 22
-                        sourceComponent: root.page === "appearance" ? appearanceC
-                                       : root.page === "keys" ? keysC
-                                       : root.page === "displays" ? displaysC
-                                       : root.page === "idle" ? idleC
-                                       : root.page === "about" ? aboutC : wallpapersC
+                        sourceComponent: ({ appearance: appearanceC, look: lookC, sound: soundC, network: networkC,
+                                            input: inputC, keys: keysC, apps: appsC, battery: batteryC,
+                                            displays: displaysC, idle: idleC, about: aboutC })[root.page] ?? wallpapersC
                     }
                 }
             }
@@ -115,6 +119,12 @@ Scope {
             Component { id: wallpapersC; WallpapersPage {} }
             Component { id: appearanceC; AppearancePage {} }
             Component { id: keysC; KeybindsPage {} }
+            Component { id: lookC; LookPage {} }
+            Component { id: soundC; SoundPage {} }
+            Component { id: networkC; NetworkPage {} }
+            Component { id: inputC; InputPage {} }
+            Component { id: appsC; AppsPage {} }
+            Component { id: batteryC; BatteryPage {} }
             Component { id: idleC; IdlePage {} }
             Component { id: aboutC; AboutPage {} }
             Component {

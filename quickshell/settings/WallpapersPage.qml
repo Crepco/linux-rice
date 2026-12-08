@@ -85,6 +85,24 @@ ColumnLayout {
         }
     }
 
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 6
+        Text { text: "Slideshow"; color: Theme.Shizuku.fg; font.family: Theme.Fonts.family; font.pixelSize: Theme.Fonts.sizeMd; Layout.rightMargin: 8 }
+        Repeater {
+            model: [0, 5, 15, 30, 60]
+            Chip {
+                required property int modelData
+                text: modelData === 0 ? "Off" : modelData + " min"
+                current: Theme.Prefs.slideMinutes === modelData
+                onTapped: Theme.Prefs.set("slideshow", "minutes", modelData, false)
+            }
+        }
+        Item { Layout.fillWidth: true }
+        Chip { text: "\u{F049D}  Shuffle"; current: Theme.Prefs.get("slideshow", "shuffle", false); onTapped: Theme.Prefs.set("slideshow", "shuffle", !current, false) }
+        Chip { text: "\u{F04AD}  Next"; onTapped: Theme.Prefs.nextWallpaper() }
+    }
+
     Item {
         Layout.fillWidth: true
         Layout.fillHeight: true

@@ -10,6 +10,7 @@ import "../" as Theme
 //  • right-click any saved network → forget
 ColumnLayout {
     id: root
+    property bool showBack: true
     spacing: 12
 
     property string expanded: ""   // ssid whose row is open
@@ -38,7 +39,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         spacing: 10
-        IconButton { icon: "󰁍"; onTapped: Theme.Controls.go("main") }
+        IconButton { visible: root.showBack; icon: "󰁍"; onTapped: Theme.Controls.go("main") }
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 0

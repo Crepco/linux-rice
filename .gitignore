@@ -2,3 +2,8 @@
 *.bak-*
 # generated from the wallpaper by quickshell/scripts/wallpaper.py
 kitty/shizuku-colors.conf
+
+# personal choices written by the Settings window
+hyprland/prefs.json
+hyprland/prefs.lua
+hyprland/monitors.lua

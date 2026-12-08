@@ -26,6 +26,7 @@ Variants {
         // fullscreen window on this monitor and behind the lock screen
         readonly property bool live: !(Hyprland.monitorFor(win.screen)?.activeWorkspace?.hasFullscreen ?? false)
                                      && !Theme.Shizuku.locked
+                                     && !Theme.Prefs.saver
 
         // A wallpaper inside a slanted window: `reveal` (0→1) opens it from the
         // middle outwards, while the picture itself stays upright and full screen.

@@ -18,7 +18,7 @@
 - **Live wallpapers** (images, gifs, video) with a slanted carousel picker and wipe transition; paused under fullscreen apps and the lock screen
 - **Dynamic island bar**: hover the clock for now playing, a visualiser, skip and volume; click for the dashboard, media, performance and controls
 - **Launcher, notifications, OSD, lock screen** and **clipboard history**
-- **Settings window**: add and remove wallpapers, dark/light and palette, the live keybind list, displays, lock and sleep timers
+- **Settings window** (`Super` + `I`): wallpapers and slideshow, dark/light and palette, window gaps/rounding/blur/animations, sound, network, mouse and keyboard, editable keybinds, default and startup apps, battery saver, displays, lock and sleep timers
 - **Idle handling**: dim, lock, screen off, and suspend on battery
 
 ## Keys

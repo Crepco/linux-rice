@@ -14,14 +14,32 @@ hl.monitor({
 })
 
 ---------------------
+---- PREFERENCES ----
+---------------------
+
+-- Choices made in the Settings window (quickshell/Prefs.qml writes prefs.lua).
+-- Anything not chosen there keeps the value written in this file.
+local ok, prefs = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/prefs.lua")
+if not ok or type(prefs) ~= "table" then
+	prefs = {}
+end
+local function pref(section, name, default)
+	local t = prefs[section]
+	if t and t[name] ~= nil then
+		return t[name]
+	end
+	return default
+end
+
+---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal = "kitty"
-local fileManager = "nautilus"
+local terminal = pref("apps", "terminal", "kitty")
+local fileManager = pref("apps", "files", "nautilus")
 local tuiFileManager = "yazi"
 local menu = "qs ipc call launcher toggle"
-local browser = "brave"
+local browser = pref("apps", "browser", "brave")
 local lock = "qs ipc call lock activate"
 
 -------------------
@@ -37,10 +55,18 @@ hl.on("hyprland.start", function()
 	-- Polkit auth agent — without it GUI apps can never show a password prompt
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	-- clipboard history (Super+V)
-	hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 200 store")
-	hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 200 store")
+	if pref("services", "clipboard", true) then
+		hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 200 store")
+		hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 200 store")
+	end
 	-- dim / lock / sleep when idle (hypridle.conf)
-	hl.exec_cmd("hypridle")
+	if pref("services", "idle", true) then
+		hl.exec_cmd("hypridle")
+	end
+	-- your own startup apps (desktop entry ids)
+	for _, id in ipairs(prefs.startup or {}) do
+		hl.exec_cmd("uwsm app -- '" .. id:gsub("'", "") .. "'")
+	end
 end)
 
 -------------------------------
@@ -159,32 +185,39 @@ hl.curve("emphasized", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } }
 hl.curve("menuIn", { type = "bezier", points = { { 0.1, 1 }, { 0, 1 } } })
 hl.curve("menuOut", { type = "bezier", points = { { 0.38, 0.04 }, { 1, 0.07 } } })
 
+local function animation(a)
+	if a.leaf ~= "borderangle" then
+		a.speed = a.speed * pref("look", "animSpeed", 1) -- smaller is quicker
+	end
+	hl.animation(a)
+end
+
 -- Animations — windows pop in with a slight overshoot, workspaces glide + fade,
 -- popups (layers) slide down from the bar, the border gradient slowly spins.
-hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "border", enabled = true, speed = 5, bezier = "emphasized" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear", style = "loop" })
-hl.animation({ leaf = "windows", enabled = true, speed = 4.5, bezier = "overshot" })
-hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.5, bezier = "overshot", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "menuOut", style = "popin 85%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "emphasized", style = "slide" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 2, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.6, bezier = "almostLinear" })
-hl.animation({ leaf = "fade", enabled = true, speed = 3, bezier = "quick" })
-hl.animation({ leaf = "fadeDim", enabled = true, speed = 4, bezier = "almostLinear" })
-hl.animation({ leaf = "layersIn", enabled = true, speed = 3, bezier = "menuIn", style = "slide top" })
-hl.animation({ leaf = "layersOut", enabled = true, speed = 1.6, bezier = "menuOut", style = "fade" })
-hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 2, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.4, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "emphasized", style = "slidefade 15%" })
-hl.animation({
+animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
+animation({ leaf = "border", enabled = true, speed = 5, bezier = "emphasized" })
+animation({ leaf = "borderangle", enabled = true, speed = 60, bezier = "linear", style = "loop" })
+animation({ leaf = "windows", enabled = true, speed = 4.5, bezier = "overshot" })
+animation({ leaf = "windowsIn", enabled = true, speed = 4.5, bezier = "overshot", style = "popin 80%" })
+animation({ leaf = "windowsOut", enabled = true, speed = 2.5, bezier = "menuOut", style = "popin 85%" })
+animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "emphasized", style = "slide" })
+animation({ leaf = "fadeIn", enabled = true, speed = 2, bezier = "almostLinear" })
+animation({ leaf = "fadeOut", enabled = true, speed = 1.6, bezier = "almostLinear" })
+animation({ leaf = "fade", enabled = true, speed = 3, bezier = "quick" })
+animation({ leaf = "fadeDim", enabled = true, speed = 4, bezier = "almostLinear" })
+animation({ leaf = "layersIn", enabled = true, speed = 3, bezier = "menuIn", style = "slide top" })
+animation({ leaf = "layersOut", enabled = true, speed = 1.6, bezier = "menuOut", style = "fade" })
+animation({ leaf = "fadeLayersIn", enabled = true, speed = 2, bezier = "almostLinear" })
+animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.4, bezier = "almostLinear" })
+animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "emphasized", style = "slidefade 15%" })
+animation({
 	leaf = "specialWorkspace",
 	enabled = true,
 	speed = 4,
 	bezier = "emphasized",
 	style = "slidefadevert 20%",
 })
-hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
 hl.gesture({
 	fingers = 3,
@@ -208,8 +241,14 @@ local function bind(keys, dispatcher, description, opts)
 	for k, v in pairs(opts or {}) do
 		o[k] = v
 	end
-	hl.bind(keys, dispatcher, o)
+	-- a shortcut changed in Settings replaces the one written here
+	hl.bind((prefs.keys or {})[description] or keys, dispatcher, o)
 end
+
+-- while Settings is recording a new shortcut, nothing else may fire
+hl.define_submap("capture", function()
+	hl.bind("SUPER + Escape", hl.dsp.submap("reset"))
+end)
 
 bind(key("T"), hl.dsp.exec_cmd(terminal), "Apps: Terminal")
 bind(key("B"), hl.dsp.exec_cmd(browser), "Apps: Browser")
@@ -355,3 +394,41 @@ pcall(dofile, os.getenv("HOME") .. "/.cache/shizuku/hypr-colors.lua")
 
 -- Display settings kept from the shell's Displays page (overrides the block at the top)
 pcall(dofile, os.getenv("HOME") .. "/.config/hypr/monitors.lua")
+
+-- Look and input chosen in Settings (nil entries leave the values above alone)
+local look, input = prefs.look or {}, prefs.input or {}
+local edge = look.gaps_out
+hl.config({
+	general = {
+		gaps_in = look.gaps_in,
+		gaps_out = edge and { top = math.floor(edge / 2), right = edge, bottom = edge, left = edge },
+		border_size = look.border_size,
+	},
+	decoration = {
+		rounding = look.rounding,
+		inactive_opacity = look.inactive_opacity,
+		blur = { enabled = look.blur, size = look.blur_size },
+	},
+	animations = { enabled = look.animations },
+	input = {
+		sensitivity = input.sensitivity,
+		repeat_rate = input.repeat_rate,
+		repeat_delay = input.repeat_delay,
+		touchpad = {
+			natural_scroll = input.natural_scroll,
+			tap_to_click = input.tap_to_click,
+			disable_while_typing = input.disable_while_typing,
+		},
+	},
+})
+
+-- Battery saver: no blur, shadows, shader or animations, and a 60 Hz screen
+if prefs.saver then
+	hl.config({
+		decoration = { blur = { enabled = false }, shadow = { enabled = false }, screen_shader = "" },
+		animations = { enabled = false },
+	})
+	for _, m in ipairs(prefs.saverMonitors or {}) do
+		hl.monitor(m)
+	end
+end

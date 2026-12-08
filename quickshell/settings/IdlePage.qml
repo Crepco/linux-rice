@@ -53,7 +53,12 @@ ColumnLayout {
         restart.restart()
     }
     // wait for the file write, then swap the daemon
-    Timer { id: restart; interval: 300; onTriggered: Quickshell.execDetached(["sh", "-c", "pkill -x hypridle; sleep 0.3; exec hypridle"]) }
+    Timer {
+        id: restart
+        interval: 300
+        onTriggered: if (Theme.Prefs.get("services", "idle", true))
+                         Quickshell.execDetached(["sh", "-c", "pkill -x hypridle; sleep 0.3; exec hypridle"])
+    }
 
     PageTitle { Layout.fillWidth: true; title: "Lock & sleep"; subtitle: "Minutes without touching anything. Videos keep the screen awake." }
 

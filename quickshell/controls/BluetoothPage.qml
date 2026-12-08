@@ -9,6 +9,7 @@ import "../" as Theme
 //  • Available: click to pair → trust → connect
 ColumnLayout {
     id: root
+    property bool showBack: true
     spacing: 12
 
     readonly property var adapter: Bluetooth.defaultAdapter
@@ -88,7 +89,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         spacing: 10
-        IconButton { icon: "󰁍"; onTapped: Theme.Controls.go("main") }
+        IconButton { visible: root.showBack; icon: "󰁍"; onTapped: Theme.Controls.go("main") }
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 0
