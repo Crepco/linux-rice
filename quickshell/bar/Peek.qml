@@ -4,9 +4,10 @@ import Quickshell.Widgets
 import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import "../" as Theme
+import "../dashboard"
 
 // Hover card under the clock island: what's playing (skip, seek by clicking the
-// bar), volume (slider, or scroll anywhere on the card) and a line of quick stats.
+// bar), a live visualiser, volume (slider, or scroll anywhere on the card) and a line of quick stats.
 // Click the clock for the full dashboard.
 ColumnLayout {
     id: root
@@ -116,6 +117,33 @@ ColumnLayout {
             Btn { glyph: "\u{F04AE}"; onTapped: Theme.Media.player?.previous() }
             Btn { glyph: Theme.Media.playing ? "\u{F03E4}" : "\u{F040A}"; big: true; onTapped: Theme.Media.player?.togglePlaying() }
             Btn { glyph: "\u{F04AD}"; onTapped: Theme.Media.player?.next() }
+        }
+    }
+
+    // ── visualiser (cava only runs while this card is up and music plays) ──
+    Loader {
+        Layout.fillWidth: true
+        Layout.preferredHeight: 26
+        visible: active
+        active: root.hasMedia && Theme.Media.playing
+        sourceComponent: Item {
+            id: viz
+            Cava { id: cava }
+            // cava gives 56 bars; every other one is plenty at this size
+            readonly property real step: width / 28
+            Repeater {
+                model: 28
+                Rectangle {
+                    required property int index
+                    x: index * viz.step + 1.5
+                    anchors.bottom: parent.bottom
+                    width: viz.step - 3
+                    height: Math.max(3, (cava.bars[index * 2] ?? 0) / 100 * viz.height)
+                    radius: width / 2
+                    color: Theme.Yoake.peach
+                    opacity: 0.85
+                }
+            }
         }
     }
 

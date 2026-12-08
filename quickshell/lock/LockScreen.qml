@@ -20,6 +20,7 @@ Scope {
     signal clearRequested()
 
     function lock() {
+        if (locked) return
         input_ = ""; status = ""; authError = false; pamReady = false
         locked = true
         Qt.callLater(() => pam.active = true)

@@ -494,8 +494,22 @@ def apply_gtk(c):
     run(*gs, "icon-theme", "Papirus" if light else "Papirus-Dark")
 
 
+def apply_sddm(c):
+    """Login screen colours and picture. sddm/install.sh makes just these two
+    files ours, so no root is needed; skipped if the theme isn't installed."""
+    theme = Path("/usr/share/sddm/themes/yoake")
+    conf, picture = theme / "theme.conf.user", theme / "background.jpg"
+    if not (os.access(conf, os.W_OK) and os.access(picture, os.W_OK)):
+        return
+    keys = ("bg", "surface", "fg", "muted", "peach", "cream", "rose")
+    conf.write_text("[General]\n" + "".join(f'{k}="{c[k]}"\n' for k in keys))
+    still = json.loads(THEME.read_text())["still"]
+    run("magick", still, "-resize", "1920x1080^", "-gravity", "center", "-extent", "1920x1080",
+        "-quality", "90", f"jpg:{picture}")
+
+
 def apply_all(c):
-    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk):
+    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk, apply_sddm):
         try:
             f(c)
         except Exception as ex:  # one app failing shouldn't stop the rest

@@ -36,9 +36,11 @@ hl.on("hyprland.start", function()
 	-- wallpaper: drawn by Quickshell (wallpaper/Background.qml); pick one with SUPER+SHIFT+W
 	-- Polkit auth agent — without it GUI apps can never show a password prompt
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
-	-- Optional (install first):
-	-- hl.exec_cmd("wl-paste --watch cliphist store")
-	-- hl.exec_cmd("hypridle")
+	-- clipboard history (Super+V)
+	hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 200 store")
+	hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 200 store")
+	-- dim / lock / sleep when idle (hypridle.conf)
+	hl.exec_cmd("hypridle")
 end)
 
 -------------------------------
@@ -211,6 +213,7 @@ hl.bind(key("J"), hl.dsp.layout("togglesplit"))
 hl.bind(key("B"), hl.dsp.exec_cmd(browser))
 hl.bind(key("L"), hl.dsp.exec_cmd(lock))
 hl.bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle")) -- wallpaper picker
+hl.bind(key("V"), hl.dsp.exec_cmd("qs ipc call clipboard toggle")) -- clipboard history
 hl.bind(key("F"), hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(key("SHIFT + F"), hl.dsp.window.fullscreen({ mode = "maximized" })) -- keeps the bar visible
 

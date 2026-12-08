@@ -1,61 +1,72 @@
 # linux-rice
 
-My personal Arch Linux rice — a **Yoake (夜明け)** themed Hyprland setup.
+**Yoake (夜明け)** — an Arch + Hyprland desktop that recolours itself from whatever wallpaper you pick. The whole shell is hand-written in [Quickshell](https://quickshell.org/) (QML): no separate bar, launcher, notification or wallpaper daemon.
 
-Palette: warm peach `#e2aaa1` and cream `#e9cdb0` cloud tones with cool slate `#7a8ca8` and sage `#90a89c` accents, on a deep night-slate `#20202f` base — a twilight/dawn mood. ("Yoake" is Japanese for *daybreak*.)
+![Desktop](screenshots/desktop.jpg)
 
-The desktop shell — bar, launcher, notifications, on-screen display, and lockscreen — is built entirely in [Quickshell](https://quickshell.org/) (QML); there is no separate bar/launcher/notification daemon.
+| Dashboard | Wallpaper picker |
+| --- | --- |
+| ![Dashboard](screenshots/dashboard.jpg) | ![Picker](screenshots/picker.jpg) |
+| **Terminal and Neovim** | **Login screen** |
+| ![Terminal](screenshots/terminal.jpg) | ![Login](screenshots/login.jpg) |
 
-## Components
+<p align="center"><img src="screenshots/hover.png" alt="Hover card" width="480"></p>
 
-| Folder | Tool | Purpose |
-| --- | --- | --- |
-| [hyprland/](hyprland/) | [Hyprland](https://hypr.land) | Tiling Wayland compositor — main desktop |
-| [quickshell/](quickshell/) | [Quickshell](https://quickshell.org/) | Bar, app launcher, notifications, OSD, lockscreen, control popups |
-| [kitty/](kitty/) | [kitty](https://sw.kovidgoyal.net/kitty/) | GPU-accelerated terminal |
-| [fastfetch/](fastfetch/) | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | Terminal system info with inline image logo |
-| [gtk/](gtk/) | GTK | GTK theme overrides matching the palette |
-| [btop/](btop/) | [btop](https://github.com/aristocratos/btop) | System monitor theme |
-| [yazi/](yazi/) | [yazi](https://github.com/sxyazi/yazi) | Terminal file manager |
-| [nvim/](nvim/) | [Neovim](https://neovim.io) | Editor — lazy.nvim, LSP, custom yoake colorscheme |
+## Features
 
-## Stack
+- **Colours from the wallpaper** (built in OKLCH), in dark and light mode, pushed live to the shell, Hyprland borders, kitty, Neovim, GTK, Spotify (spicetify), starship, fastfetch, [sylla](https://github.com/caioax/sylla) and the login screen
+- **Live wallpapers** (images, gifs, video) with a slanted carousel picker and wipe transition; paused under fullscreen apps and the lock screen
+- **Dynamic island bar**: hover the clock for now playing, a visualiser, skip and volume; click for the dashboard, media, performance and controls
+- **Launcher, notifications, OSD, lock screen** and **clipboard history**
+- **Idle handling**: dim, lock, screen off, and suspend on battery
 
-- **Compositor:** Hyprland
-- **Shell (bar / launcher / notifications / OSD / lockscreen):** Quickshell
-- **Wallpaper:** awww (the swww successor, started in [hyprland/hyprland.conf](hyprland/hyprland.conf))
-- **Terminal:** kitty
-- **Shell prompt fetch:** fastfetch
-- **File manager:** yazi (TUI) / nautilus (GUI)
-- **Browser:** brave
-- **Font:** JetBrainsMono Nerd Font
-- **Icons:** Papirus-Dark (used by GTK apps and the Quickshell launcher)
+## Keys
 
-## Required packages (Arch)
-
-All in the official repos — no AUR needed:
-
-```bash
-sudo pacman -S hyprland quickshell kitty fastfetch btop yazi neovim awww \
-               brightnessctl wireplumber playerctl networkmanager bluez bluez-utils \
-               grim slurp wl-clipboard ttf-jetbrains-mono-nerd nautilus mpv \
-               papirus-icon-theme hyprpolkitagent nm-connection-editor
-```
-
-> `nm-connection-editor` is used by the Quickshell Wi-Fi popup as a fallback for connecting to new secured networks. `mpv` backs yazi's media opener. Optional extras: `cliphist` (clipboard history) and `hypridle` (auto-lock) — pre-wired but commented out in [hyprland/hyprland.conf](hyprland/hyprland.conf).
+| Key | Action |
+| --- | --- |
+| `Super` + `R` | App launcher |
+| `Super` + `Shift` + `W` | Wallpaper picker |
+| `Super` + `V` | Clipboard history |
+| `Super` + `L` | Lock |
+| `Super` + `T` / `B` / `E` | Terminal / browser / files |
+| `Super` + `Shift` + `S` | Screenshot an area |
 
 ## Install
 
 ```bash
-git clone https://github.com/Crepco/linux-rice.git
-cd linux-rice
-./install.sh
+sudo pacman -S --needed hyprland quickshell kitty fastfetch btop yazi neovim starship \
+    brightnessctl wireplumber playerctl networkmanager bluez bluez-utils hyprpolkitagent \
+    grim slurp wl-clipboard cliphist hypridle hyprpicker hyprsunset cava libnotify \
+    python imagemagick ffmpeg qt6-multimedia ttf-jetbrains-mono-nerd papirus-icon-theme \
+    nautilus nm-connection-editor mpv
 ```
 
-[install.sh](install.sh) symlinks each folder into `~/.config/` (backing up anything already there). The repo folder is named `hyprland/` for clarity, but it is linked to `~/.config/hypr/` — that's where Hyprland reads from.
+```bash
+git clone https://github.com/Crepco/linux-rice.git && cd linux-rice && ./install.sh
+```
+
+[install.sh](install.sh) symlinks each folder into `~/.config/`, backing up anything already there (`hyprland/` links to `~/.config/hypr/`). Put wallpapers in `~/Pictures/wallpapers` and pick one with `Super` + `Shift` + `W`.
+
+### Login screen (optional)
+
+```bash
+sudo pacman -S --needed sddm && ./sddm/install.sh
+```
+
+Preview it, and only then switch it on:
+
+```bash
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/yoake
+```
+
+```bash
+sudo systemctl enable sddm
+```
+
+If it ever fails to appear, press `Ctrl` + `Alt` + `F3`, log in, and run `sudo systemctl disable sddm`.
 
 ## Notes
 
-- User-specific paths (wallpaper, etc.) are hard-coded for `/home/crepco/...` in [hyprland/hyprland.conf](hyprland/hyprland.conf) — update them for your user.
-- Display output is `eDP-1` (internal laptop screen) — adjust for external monitors.
-- See each folder's `README.md` for component-specific details.
+- Made for a laptop panel (`eDP-1`); change the monitor block in [hyprland/hyprland.lua](hyprland/hyprland.lua) for other screens.
+- The Quickshell autostart line there pins it to an AMD iGPU on a hybrid AMD + NVIDIA laptop. On other hardware, replace it with plain `quickshell`.
+- Clipboard history keeps the last 200 copies on disk. Use *Clear all* after copying anything secret.

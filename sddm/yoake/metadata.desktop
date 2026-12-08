@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Yoake
+Description=Matches the Quickshell lock screen and follows the wallpaper
+Author=Crepco
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=yoake
+Theme-API=2.0
+QtVersion=6

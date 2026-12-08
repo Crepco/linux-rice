@@ -14,10 +14,12 @@ import "lock"
 import "osd"
 import "controls"
 import "wallpaper"
+import "clipboard"
 
 ShellRoot {
     Background {}
     Picker {}
+    Clipboard {}
     Bar {}
     PopupList {}
     Launcher {}

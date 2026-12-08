@@ -1,5 +1,5 @@
-// Draws the wallpaper on the Background layer of every screen and cross-fades
-// (with a slight settle-in zoom) whenever Theme.Yoake.wallpaper changes.
+// Draws the wallpaper on the Background layer of every screen; a new one wipes
+// in as a slanted band from the middle whenever Theme.Yoake.wallpaper changes.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -20,36 +20,76 @@ Variants {
         color: "black"
 
         property Item current: null
+        readonly property real slant: 0.32      // same lean as the picker cards
 
         // live wallpapers only play while they can be seen: paused under a
         // fullscreen window on this monitor and behind the lock screen
         readonly property bool live: !(Hyprland.monitorFor(win.screen)?.activeWorkspace?.hasFullscreen ?? false)
                                      && !Theme.Yoake.locked
 
-        Component { id: layerComp; WallLayer {} }
+        // A wallpaper inside a slanted window: `reveal` (0→1) opens it from the
+        // middle outwards, while the picture itself stays upright and full screen.
+        Component {
+            id: layerComp
+            Item {
+                id: wipe
+                property alias path: layer.path
+                property alias kind: layer.kind
+                property alias still: layer.still
+                property alias playing: layer.playing
+                property real reveal: 0
+                signal ready()
+                visible: reveal > 0
+                height: stage.height
+                width: (stage.width + win.slant * stage.height) * reveal
+                x: (stage.width - width) / 2
+                clip: reveal < 1
+                transform: Matrix4x4 {
+                    matrix: Qt.matrix4x4(1, -win.slant, 0, win.slant * stage.height / 2,
+                                         0, 1, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1)
+                }
+                Item {
+                    x: -wipe.x
+                    width: stage.width; height: stage.height
+                    transform: Matrix4x4 {
+                        matrix: Qt.matrix4x4(1, win.slant, 0, -win.slant * stage.height / 2,
+                                             0, 1, 0, 0,  0, 0, 1, 0,  0, 0, 0, 1)
+                    }
+                    WallLayer { id: layer; onReady: wipe.ready() }
+                }
+            }
+        }
 
         function show() {
             const y = Theme.Yoake
             if (current && current.path === y.wallpaper) return
-            const next = layerComp.createObject(stage, { path: y.wallpaper, kind: y.wallKind, still: y.wallStill, opacity: 0, scale: 1.06 })
-            next.playing = Qt.binding(() => win.live)
             const prev = current
+            const next = layerComp.createObject(stage, { path: y.wallpaper, kind: y.wallKind, still: y.wallStill })
+            next.playing = Qt.binding(() => win.live)
             current = next
+            let started = false
             next.ready.connect(() => {
-                if (next.opacity > 0) return
-                fadeIn.createObject(win, { target: next, prev: prev }).start()
+                if (started) return
+                started = true
+                // the very first wallpaper just appears
+                if (!prev) next.reveal = 1
+                else wipeIn.createObject(win, { target: next }).start()
             })
         }
 
         Component {
-            id: fadeIn
-            ParallelAnimation {
+            id: wipeIn
+            NumberAnimation {
                 id: anim
-                property Item target
-                property Item prev
-                NumberAnimation { target: anim.target; property: "opacity"; to: 1; duration: 750; easing.type: Easing.InOutCubic }
-                NumberAnimation { target: anim.target; property: "scale"; to: 1; duration: 1100; easing.type: Easing.OutCubic }
-                onFinished: { if (anim.prev && anim.prev !== win.current) anim.prev.destroy(); anim.destroy() }
+                property: "reveal"; from: 0; to: 1
+                duration: 900; easing.type: Easing.InOutCubic
+                onFinished: {
+                    // drop everything underneath the newest, fully revealed layer
+                    if (anim.target === win.current)
+                        for (const child of Array.from(stage.children))
+                            if (child !== win.current) child.destroy()
+                    anim.destroy()
+                }
             }
         }
 
