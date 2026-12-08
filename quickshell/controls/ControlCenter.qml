@@ -246,7 +246,12 @@ Item {
                 }
                 ActionButton {
                     Layout.fillWidth: true
-                    text: "󰒓  Dotfiles"
+                    text: "\u{F0493}  Settings"
+                    onTapped: { Theme.Controls.close(); Quickshell.execDetached(["qs", "ipc", "call", "settings", "open", "wallpapers"]) }
+                }
+                ActionButton {
+                    Layout.fillWidth: true
+                    text: "\u{F024B}  Dotfiles"
                     onTapped: { Theme.Controls.close(); Quickshell.execDetached(["code", Quickshell.env("HOME") + "/.config"]) }
                 }
             }

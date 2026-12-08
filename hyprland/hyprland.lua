@@ -201,75 +201,91 @@ local function key(k)
 	return mainMod .. " + " .. k
 end
 
-hl.bind(key("T"), hl.dsp.exec_cmd(terminal))
-hl.bind(key("W"), hl.dsp.window.close())
-hl.bind(key("M"), hl.dsp.exit())
-hl.bind(key("E"), hl.dsp.exec_cmd(fileManager))
-hl.bind(key("SHIFT + E"), hl.dsp.exec_cmd(terminal .. " -e " .. tuiFileManager))
-hl.bind(key("X"), hl.dsp.window.float({ action = "toggle" }))
-hl.bind(key("R"), hl.dsp.exec_cmd(menu))
-hl.bind(key("P"), hl.dsp.window.pseudo())
-hl.bind(key("J"), hl.dsp.layout("togglesplit"))
-hl.bind(key("B"), hl.dsp.exec_cmd(browser))
-hl.bind(key("L"), hl.dsp.exec_cmd(lock))
-hl.bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle")) -- wallpaper picker
-hl.bind(key("V"), hl.dsp.exec_cmd("qs ipc call clipboard toggle")) -- clipboard history
-hl.bind(key("F"), hl.dsp.window.fullscreen({ mode = "fullscreen" }))
-hl.bind(key("SHIFT + F"), hl.dsp.window.fullscreen({ mode = "maximized" })) -- keeps the bar visible
+-- Every shortcut has a "Group: what it does" description: the Settings window
+-- (Super+I) lists them straight from `hyprctl binds`.
+local function bind(keys, dispatcher, description, opts)
+	local o = { description = description }
+	for k, v in pairs(opts or {}) do
+		o[k] = v
+	end
+	hl.bind(keys, dispatcher, o)
+end
+
+bind(key("T"), hl.dsp.exec_cmd(terminal), "Apps: Terminal")
+bind(key("B"), hl.dsp.exec_cmd(browser), "Apps: Browser")
+bind(key("E"), hl.dsp.exec_cmd(fileManager), "Apps: Files")
+bind(key("SHIFT + E"), hl.dsp.exec_cmd(terminal .. " -e " .. tuiFileManager), "Apps: Files in the terminal")
+
+bind(key("R"), hl.dsp.exec_cmd(menu), "Shell: App launcher")
+bind(key("I"), hl.dsp.exec_cmd("qs ipc call settings toggle"), "Shell: Settings")
+bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), "Shell: Wallpaper picker")
+bind(key("V"), hl.dsp.exec_cmd("qs ipc call clipboard toggle"), "Shell: Clipboard history")
+bind(key("L"), hl.dsp.exec_cmd(lock), "Shell: Lock screen")
+
+bind(key("W"), hl.dsp.window.close(), "Windows: Close")
+bind(key("X"), hl.dsp.window.float({ action = "toggle" }), "Windows: Float or tile")
+bind(key("F"), hl.dsp.window.fullscreen({ mode = "fullscreen" }), "Windows: Fullscreen")
+bind(key("SHIFT + F"), hl.dsp.window.fullscreen({ mode = "maximized" }), "Windows: Maximise, keeping the bar")
+bind(key("P"), hl.dsp.window.pseudo(), "Windows: Pseudo-tile")
+bind(key("J"), hl.dsp.layout("togglesplit"), "Windows: Flip the split")
+bind(key("M"), hl.dsp.exit(), "Windows: Quit Hyprland")
 
 -- Screenshots (requires grim + slurp)
-hl.bind(
+bind(
 	key("SHIFT + S"),
-	hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy')
+	hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy'),
+	"Screenshots: Pick an area"
 )
-hl.bind("Print", hl.dsp.exec_cmd("grim - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy"))
+bind("Print", hl.dsp.exec_cmd("grim - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy"), "Screenshots: Whole screen")
 
 -- Focus / move windows with arrows
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
-	hl.bind(key(dir), hl.dsp.focus({ direction = dir }))
-	hl.bind(key("CTRL + " .. dir), hl.dsp.window.move({ direction = dir }))
+	bind(key(dir), hl.dsp.focus({ direction = dir }), "Windows: Focus " .. dir)
+	bind(key("CTRL + " .. dir), hl.dsp.window.move({ direction = dir }), "Windows: Move " .. dir)
 end
 
 -- Workspaces 1-10
 for i = 1, 10 do
 	local k = i % 10
-	hl.bind(key(k), hl.dsp.focus({ workspace = i }))
-	hl.bind(key("SHIFT + " .. k), hl.dsp.window.move({ workspace = i }))
+	bind(key(k), hl.dsp.focus({ workspace = i }), "Workspaces: Go to workspace " .. i)
+	bind(key("SHIFT + " .. k), hl.dsp.window.move({ workspace = i }), "Workspaces: Send window to workspace " .. i)
 end
 
 -- Special workspace (scratchpad) — SUPER+SHIFT+S is reserved for screenshots
-hl.bind(key("S"), hl.dsp.workspace.toggle_special("magic"))
+bind(key("S"), hl.dsp.workspace.toggle_special("magic"), "Workspaces: Scratchpad")
 
 -- Scroll through workspaces
-hl.bind(key("mouse_down"), hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(key("mouse_up"), hl.dsp.focus({ workspace = "e-1" }))
+bind(key("mouse_down"), hl.dsp.focus({ workspace = "e+1" }), "Workspaces: Next (scroll)")
+bind(key("mouse_up"), hl.dsp.focus({ workspace = "e-1" }), "Workspaces: Previous (scroll)")
 
 -- Move/resize with mouse
-hl.bind(key("mouse:272"), hl.dsp.window.drag(), { mouse = true })
-hl.bind(key("mouse:273"), hl.dsp.window.resize(), { mouse = true })
+bind(key("mouse:272"), hl.dsp.window.drag(), "Windows: Drag to move", { mouse = true })
+bind(key("mouse:273"), hl.dsp.window.resize(), "Windows: Drag to resize", { mouse = true })
 
 -- Multimedia keys (with quickshell OSD)
 local media = { locked = true, repeating = true }
-hl.bind(
+bind(
 	"XF86AudioRaiseVolume",
 	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && qs ipc call osd volume"),
+	"Media keys: Volume up",
 	media
 )
-hl.bind(
+bind(
 	"XF86AudioLowerVolume",
 	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && qs ipc call osd volume"),
+	"Media keys: Volume down",
 	media
 )
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call osd volume"), media)
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), media)
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+ && qs ipc call osd brightness"), media)
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%- && qs ipc call osd brightness"), media)
+bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && qs ipc call osd volume"), "Media keys: Mute", media)
+bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), "Media keys: Mute microphone", media)
+bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+ && qs ipc call osd brightness"), "Media keys: Brightness up", media)
+bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%- && qs ipc call osd brightness"), "Media keys: Brightness down", media)
 
 -- Requires playerctl
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), "Media keys: Next track", { locked = true })
+bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), "Media keys: Play or pause", { locked = true })
+bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), "Media keys: Play or pause", { locked = true })
+bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), "Media keys: Previous track", { locked = true })
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -280,6 +296,20 @@ hl.window_rule({
 	name = "suppress-maximize",
 	match = { class = ".*" },
 	suppress_event = "maximize",
+})
+
+-- Settings window and its file chooser float in the middle
+hl.window_rule({
+	name = "float-settings",
+	match = { title = "^Shizuku Settings$" },
+	float = true,
+	center = true,
+})
+hl.window_rule({
+	name = "float-zenity",
+	match = { class = "^(zenity|org.gnome.Zenity)$" },
+	float = true,
+	center = true,
 })
 
 -- Float the xdg portal file pickers

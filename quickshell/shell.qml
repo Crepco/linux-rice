@@ -15,11 +15,13 @@ import "osd"
 import "controls"
 import "wallpaper"
 import "clipboard"
+import "settings"
 
 ShellRoot {
     Background {}
     Picker {}
     Clipboard {}
+    Settings {}
     Bar {}
     PopupList {}
     Launcher {}

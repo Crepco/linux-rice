@@ -3,6 +3,8 @@
 
   wallpaper.py list            JSON list of wallpapers (thumbs + palettes cached)
   wallpaper.py set <path>      switch wallpaper, regenerate colours, recolour apps
+  wallpaper.py add <files…>    copy new wallpapers into the folder
+  wallpaper.py remove <path>   move one to the bin
   wallpaper.py apply           re-push the current colours to every app
   wallpaper.py mode [dark|light|toggle]   switch light / dark (no arg: print it)
 
@@ -15,6 +17,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -375,6 +378,32 @@ def cmd_list():
     print(json.dumps(out))
 
 
+def cmd_add(paths):
+    """Copy pictures / videos into the wallpaper folder, never overwriting."""
+    WALL_DIR.mkdir(parents=True, exist_ok=True)
+    added = skipped = 0
+    for src in (Path(x).expanduser() for x in paths):
+        if not (src.is_file() and kind_of(src)):
+            skipped += 1
+            continue
+        dst, n = WALL_DIR / src.name, 2
+        while dst.exists():
+            dst, n = WALL_DIR / f"{src.stem}-{n}{src.suffix}", n + 1
+        shutil.copy2(src, dst)
+        added += 1
+    print(json.dumps({"added": added, "skipped": skipped}))
+
+
+def cmd_remove(path):
+    """Move one wallpaper to the bin (recoverable). The current one stays."""
+    p = Path(path).resolve()
+    if p.parent != WALL_DIR.resolve() or not p.is_file():
+        sys.exit(f"not in the wallpaper folder: {p}")
+    if THEME.exists() and json.loads(THEME.read_text()).get("wallpaper") == str(p):
+        sys.exit("that wallpaper is in use")
+    subprocess.run(["gio", "trash", str(p)], check=True)
+
+
 # ───────────────────────────── appliers ───────────────────────────────
 
 def strip(c):
@@ -561,6 +590,10 @@ if __name__ == "__main__":
         cmd_set(a[1])
     elif a[:1] == ["mode"] and len(a) <= 2:
         cmd_mode(a[1] if len(a) == 2 else None)
+    elif a[:1] == ["add"] and len(a) > 1:
+        cmd_add(a[1:])
+    elif a[:1] == ["remove"] and len(a) == 2:
+        cmd_remove(a[1])
     elif a[:1] == ["apply"]:
         cmd_apply()
     else:

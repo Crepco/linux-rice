@@ -30,6 +30,8 @@ link yazi       yazi
 link nvim       nvim
 link sylla      sylla       # lyrics app: pipx install sylla-lyrics (needs playerctl)
 
+install -Dm644 "$dir/applications/shizuku-settings.desktop" "$HOME/.local/share/applications/shizuku-settings.desktop"
+
 mkdir -p "$HOME/Pictures/Screenshots"   # screenshot binds save here
 
 echo

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Shizuku Settings
+Comment=Wallpapers, keybinds, displays, lock and sleep
+Exec=qs ipc call settings open wallpapers
+Icon=preferences-system
+Keywords=settings;wallpaper;keybinds;display;theme;
+Categories=Settings;

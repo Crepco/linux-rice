@@ -18,6 +18,7 @@
 - **Live wallpapers** (images, gifs, video) with a slanted carousel picker and wipe transition; paused under fullscreen apps and the lock screen
 - **Dynamic island bar**: hover the clock for now playing, a visualiser, skip and volume; click for the dashboard, media, performance and controls
 - **Launcher, notifications, OSD, lock screen** and **clipboard history**
+- **Settings window**: add and remove wallpapers, dark/light and palette, the live keybind list, displays, lock and sleep timers
 - **Idle handling**: dim, lock, screen off, and suspend on battery
 
 ## Keys
@@ -25,6 +26,7 @@
 | Key | Action |
 | --- | --- |
 | `Super` + `R` | App launcher |
+| `Super` + `I` | Settings (lists every shortcut) |
 | `Super` + `Shift` + `W` | Wallpaper picker |
 | `Super` + `V` | Clipboard history |
 | `Super` + `L` | Lock |
@@ -38,7 +40,7 @@ sudo pacman -S --needed hyprland quickshell kitty fastfetch btop yazi neovim sta
     brightnessctl wireplumber playerctl networkmanager bluez bluez-utils hyprpolkitagent \
     grim slurp wl-clipboard cliphist hypridle hyprpicker hyprsunset cava libnotify \
     python imagemagick ffmpeg qt6-multimedia ttf-jetbrains-mono-nerd papirus-icon-theme \
-    nautilus nm-connection-editor mpv
+    nautilus nm-connection-editor mpv zenity
 ```
 
 ```bash
