@@ -1,4 +1,4 @@
-# linux-rice
+# shizuku-dots
 
 **Shizuku** — an Arch + Hyprland desktop that recolours itself from whatever wallpaper you pick. The whole shell is hand-written in [Quickshell](https://quickshell.org/) (QML): no separate bar, launcher, notification or wallpaper daemon.
 
@@ -42,7 +42,7 @@ sudo pacman -S --needed hyprland quickshell kitty fastfetch btop yazi neovim sta
 ```
 
 ```bash
-git clone https://github.com/Crepco/linux-rice.git && cd linux-rice && ./install.sh
+git clone https://github.com/Crepco/shizuku-dots.git && cd shizuku-dots && ./install.sh
 ```
 
 [install.sh](install.sh) symlinks each folder into `~/.config/`, backing up anything already there (`hyprland/` links to `~/.config/hypr/`). Put wallpapers in `~/Pictures/wallpapers` and pick one with `Super` + `Shift` + `W`.
