@@ -91,8 +91,18 @@ Singleton {
     }
 
     // light / dark: same wallpaper colours on a flipped lightness ramp
+    // modes/ModeTransition.qml sets hasTransition and listens for modeRequested:
+    // it freezes the screen, calls applyMode(), then reveals the new look
+    property bool hasTransition: false
+    signal modeRequested(string mode)
     function setMode(mode) {      // "dark" | "light" | "toggle"
         if (switching) return
+        const target = mode === "toggle" ? (light ? "dark" : "light") : mode
+        if (target === (light ? "light" : "dark")) return
+        if (hasTransition) modeRequested(target)
+        else applyMode(target)
+    }
+    function applyMode(mode) {
         switching = true
         setProc.command = [Quickshell.env("HOME") + "/.config/quickshell/scripts/wallpaper.py", "mode", mode]
         setProc.running = true

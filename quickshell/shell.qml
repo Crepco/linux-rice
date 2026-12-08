@@ -18,12 +18,14 @@ import "clipboard"
 import "settings"
 import "overview"
 import "polkit"
+import "modes"
 
 ShellRoot {
     Background {}
     Picker {}
     Overview {}
     PolkitDialog {}
+    ModeTransition {}
     Clipboard {}
     Settings {}
     Bar {}

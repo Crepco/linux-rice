@@ -14,7 +14,7 @@
 
 ## Features
 
-- **Colours from the wallpaper** (built in OKLCH), in dark and light mode, pushed live to the shell, Hyprland borders, kitty, Neovim, GTK, Spotify (spicetify), starship, fastfetch, [sylla](https://github.com/caioax/sylla) and the login screen
+- **Colours from the wallpaper** (built in OKLCH), in dark and light mode, pushed live (switching light/dark ripples out from the cursor) to the shell, Hyprland borders, kitty, Neovim, GTK, Spotify (spicetify), starship, fastfetch, [sylla](https://github.com/caioax/sylla) and the login screen
 - **Live wallpapers** (images, gifs, video) with a slanted carousel picker and wipe transition; paused under fullscreen apps and the lock screen
 - **Dynamic island bar**: hover the clock for now playing, a visualiser, skip and volume; click for the dashboard, media, performance and controls
 - **Workspace overview** (`Super` + `Tab`): every workspace with live window previews; click to jump, drag a window to move it

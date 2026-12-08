@@ -378,6 +378,12 @@ hl.layer_rule({
 	match = { namespace = "quickshell-overview" },
 	blur = true,
 })
+-- light/dark transition: the frozen snapshot must appear instantly, no pop-in
+hl.layer_rule({
+	name = "quickshell-mode-noanim",
+	match = { namespace = "quickshell-mode" },
+	no_anim = true,
+})
 hl.layer_rule({
 	name = "quickshell-polkit-blur",
 	match = { namespace = "quickshell-polkit" },
