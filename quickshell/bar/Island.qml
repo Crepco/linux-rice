@@ -54,6 +54,10 @@ Item {
     Timer { id: aliveTimer; interval: 240; onTriggered: isl._alive = isl.open }
 
     y: 0
+    // login entrance: drop from above the screen edge with a small overshoot
+    readonly property real enterT: Theme.Shizuku.stage(0.30 + (side + 1) * 0.09, 0.40)
+    transform: Translate { y: -(1 - Theme.Shizuku.outBack(isl.enterT)) * 52 }
+    opacity: Math.min(1, isl.enterT * 3)
     width: open ? Math.max(openW, collapsedW) : collapsedW
     height: open ? 34 + 10 + (body.item ? body.item.implicitHeight : 0) + (expanded ? 20 : 14) : 34
 

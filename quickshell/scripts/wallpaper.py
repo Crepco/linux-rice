@@ -590,8 +590,93 @@ def apply_sddm(c):
         "-quality", "90", f"jpg:{picture}")
 
 
+# ───────────────────────────── cursor ─────────────────────────────────
+# Adwaita's cursors repainted from the palette: the black body takes the text
+# colour, the white outline the background, so dark mode gets a cream cursor
+# and light mode a deep one, tinted by every wallpaper. Written straight as
+# XCursor files (no extra tools). Two theme names alternate so Hyprland
+# actually reloads; ~/.cache/shizuku/cursor remembers the live one for login.
+CURSOR_SRC = Path("/usr/share/icons/Adwaita/cursors")
+CURSOR_SIZES = (24, 30, 36, 48)
+CURSOR_FILE = CACHE / "cursor"
+
+
+def _xcursor_images(data):
+    import struct
+    _, _, n = struct.unpack_from("<III", data, 4)
+    for i in range(n):
+        typ, size, pos = struct.unpack_from("<III", data, 16 + i * 12)
+        if typ != 0xFFFD0002 or size not in CURSOR_SIZES:
+            continue
+        _, _, _, _, w, h, xh, yh, delay = struct.unpack_from("<9I", data, pos)
+        yield size, w, h, xh, yh, delay, data[pos + 36: pos + 36 + w * h * 4]
+
+
+def _xcursor_write(path, images):
+    import struct
+    n = len(images)
+    out = [struct.pack("<4sIII", b"Xcur", 16, 0x10000, n)]
+    pos = 16 + n * 12
+    for size, w, h, *_ in images:
+        out.append(struct.pack("<III", 0xFFFD0002, size, pos))
+        pos += 36 + w * h * 4
+    for size, w, h, xh, yh, delay, px in images:
+        out.append(struct.pack("<9I", 36, 0xFFFD0002, size, 1, w, h, xh, yh, delay))
+        out.append(px)
+    path.write_bytes(b"".join(out))
+
+
+def apply_cursor(c):
+    import array
+    if not CURSOR_SRC.is_dir():
+        return
+    rgb = lambda hx: tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))
+    body, edge = rgb(c["fg"]), rgb(c["bg"])
+    cache = {}
+
+    def paint(p):              # premultiplied ARGB in, premultiplied ARGB out
+        a = p >> 24
+        if a == 0:
+            return p
+        r, g, b = (p >> 16 & 255) * 255 // a, (p >> 8 & 255) * 255 // a, (p & 255) * 255 // a
+        light = (r + g + b) / 765
+        if a < 200 and light < 0.5:      # the soft drop shadow stays a shadow
+            return p
+        nr, ng, nb = (round((body[k] * (1 - light) + edge[k] * light) * a / 255) for k in range(3))
+        return a << 24 | nr << 16 | ng << 8 | nb
+
+    old = CURSOR_FILE.read_text().strip() if CURSOR_FILE.exists() else ""
+    name = "Shizuku-b" if old == "Shizuku-a" else "Shizuku-a"
+    root = HOME / ".local" / "share" / "icons" / name
+    out = root / "cursors"
+    out.mkdir(parents=True, exist_ok=True)
+    (root / "index.theme").write_text(f"[Icon Theme]\nName={name}\nComment=Adwaita repainted from the Shizuku palette\nInherits=Adwaita\n")
+    for f in CURSOR_SRC.iterdir():
+        dst = out / f.name
+        if f.is_symlink():
+            if dst.is_symlink() or dst.exists():
+                dst.unlink()
+            dst.symlink_to(os.readlink(f))
+            continue
+        imgs = []
+        for size, w, h, xh, yh, delay, px in _xcursor_images(f.read_bytes()):
+            a = array.array("I", px)
+            for i, p in enumerate(a):
+                q = cache.get(p)
+                if q is None:
+                    q = cache[p] = paint(p)
+                a[i] = q
+            imgs.append((size, w, h, xh, yh, delay, a.tobytes()))
+        if dst.is_symlink():
+            dst.unlink()
+        _xcursor_write(dst, imgs)
+    CURSOR_FILE.write_text(name + "\n")
+    run("hyprctl", "setcursor", name, "24")
+    run("gsettings", "set", "org.gnome.desktop.interface", "cursor-theme", name)
+
+
 def apply_all(c):
-    for f in (apply_hypr, apply_kitty, apply_nvim, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk, apply_sddm):
+    for f in (apply_hypr, apply_kitty, apply_nvim, apply_cursor, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk, apply_sddm):
         try:
             f(c)
         except Exception as ex:  # one app failing shouldn't stop the rest

@@ -94,7 +94,12 @@ Variants {
             }
         }
 
-        Item { id: stage; anchors.fill: parent }
+        Item {
+            id: stage
+            anchors.fill: parent
+            // login entrance: settle from a slight zoom while the black lifts
+            scale: 1 + 0.06 * (1 - Theme.Shizuku.outCubic(Theme.Shizuku.stage(0, 0.75)))
+        }
 
         Connections {
             target: Theme.Shizuku

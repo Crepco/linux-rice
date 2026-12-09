@@ -78,6 +78,16 @@ end)
 hl.env("TZ", "Asia/Kolkata")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- cursor painted from the wallpaper palette (quickshell/scripts/wallpaper.py);
+-- the file names whichever of Shizuku-a / Shizuku-b is current
+do
+	local f = io.open(os.getenv("HOME") .. "/.cache/shizuku/cursor")
+	local name = f and f:read("l") or "Adwaita"
+	if f then f:close() end
+	hl.env("XCURSOR_THEME", name)
+	hl.env("HYPRCURSOR_THEME", name)
+	hl.exec_cmd("hyprctl setcursor " .. name .. " 24")
+end
 -- Icon theme for the Quickshell launcher/notifications (Qt can't find one on its own)
 hl.env("QS_ICON_THEME", "Papirus-Dark")
 -- Electron apps (brave, discord, …) run native Wayland instead of XWayland
@@ -382,6 +392,11 @@ hl.layer_rule({
 hl.layer_rule({
 	name = "quickshell-mode-noanim",
 	match = { namespace = "quickshell-mode" },
+	no_anim = true,
+})
+hl.layer_rule({
+	name = "quickshell-entrance-noanim",
+	match = { namespace = "quickshell-entrance" },
 	no_anim = true,
 })
 hl.layer_rule({

@@ -74,6 +74,13 @@ Singleton {
 
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
 
+    // login entrance timeline, 0 → 1 (modes/Entrance.qml); 1 = settled
+    property real entrance: 1
+    // ease helpers for it
+    function stage(from, len) { return Math.max(0, Math.min(1, (entrance - from) / len)) }
+    function outBack(t) { const k = 1.6; t -= 1; return 1 + (k + 1) * t * t * t + k * t * t }
+    function outCubic(t) { return 1 - Math.pow(1 - t, 3) }
+
     // set by lock/LockScreen.qml — the live wallpaper pauses while locked
     property bool locked: false
 

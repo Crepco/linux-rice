@@ -27,6 +27,18 @@ Rectangle {
 
     Component.onCompleted: updateTime()
 
+    // login entrance: slot-machine digits until the centre island has landed
+    readonly property bool spinning: Theme.Shizuku.entrance < 0.78
+    property string spin: ""
+    Timer {
+        interval: 55; repeat: true
+        running: root.spinning
+        onTriggered: {
+            const d = () => Math.floor(Math.random() * 10)
+            root.spin = (1 + Math.floor(Math.random() * 12)) + ":" + Math.floor(Math.random() * 6) + d()
+        }
+    }
+
     Timer {
         interval: 1000
         running: true
@@ -47,7 +59,7 @@ Rectangle {
             Layout.rightMargin: 8
         }
         Text {
-            text: root.currentTime
+            text: root.spinning && root.spin ? root.spin : root.currentTime
             color: Theme.Shizuku.cream
             font.family: Theme.Fonts.mono
             font.pixelSize: Theme.Fonts.sizeMd

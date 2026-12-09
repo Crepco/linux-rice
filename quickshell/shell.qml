@@ -26,6 +26,7 @@ ShellRoot {
     Overview {}
     PolkitDialog {}
     ModeTransition {}
+    Entrance {}
     Clipboard {}
     Settings {}
     Bar {}
