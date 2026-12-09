@@ -186,7 +186,6 @@ Item {
                             : main.btConnected.length > 1 ? main.btConnected.length + " devices"
                             : "On"
                     active: main.bt?.enabled ?? false
-                    accent: Theme.Shizuku.slateBlue
                     hasPage: true
                     onToggled: if (main.bt) main.bt.enabled = !main.bt.enabled
                     onOpened: Theme.Controls.go("bluetooth")
@@ -197,7 +196,6 @@ Item {
                     title: "Silent"
                     subtitle: Theme.Controls.dnd ? "Popups hidden" : "Off"
                     active: Theme.Controls.dnd
-                    accent: Theme.Shizuku.mauve
                     onToggled: Theme.Controls.dnd = !Theme.Controls.dnd
                 }
                 QuickTile {
@@ -206,7 +204,6 @@ Item {
                     title: "Night Light"
                     subtitle: Theme.Controls.nightLight ? "4500K" : "Off"
                     active: Theme.Controls.nightLight
-                    accent: Theme.Shizuku.cream
                     onToggled: {
                         const on = !Theme.Controls.nightLight
                         Quickshell.execDetached(on ? ["hyprsunset", "-t", "4500"] : ["pkill", "-x", "hyprsunset"])
@@ -219,7 +216,6 @@ Item {
                     title: Theme.Shizuku.light ? "Light mode" : "Dark mode"
                     subtitle: "From wallpaper"
                     active: true
-                    accent: Theme.Shizuku.light ? Theme.Shizuku.mauve : Theme.Shizuku.slateBlue
                     onToggled: Theme.Shizuku.setMode("toggle")
                 }
                 QuickTile {

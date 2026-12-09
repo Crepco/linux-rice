@@ -221,7 +221,7 @@ def palette(still: Path, mode: str = "dark") -> dict:
     p = vivid[0] if vivid else [0, 0.7, 0.06, hmix(bh, bh + 30, 1)]
     ph, src_c = p[3], p[2]
     # accents get at least this much chroma, more if the image is vivid
-    ac = clamp(src_c * 1.35, 0.085, 0.16)
+    ac = clamp(src_c * 1.15, 0.065, 0.115)   # soft: never neon, whatever the wallpaper
 
     def pick(avoid, fallback):
         # only clearly coloured areas count: greys with a faint cast turn to mud when boosted
@@ -234,15 +234,15 @@ def palette(still: Path, mode: str = "dark") -> dict:
     side = 1 if ((bh - ph + 360) % 360) < 180 else -1
     sh, s_src = pick([ph], (ph + 40 * side) % 360)
     th, t_src = pick([ph, sh], (ph - 40 * side) % 360)   # else the analogous hue on the other side
-    sc = clamp((s_src or src_c) * 1.3, 0.07, 0.14)
-    tc = clamp((t_src or src_c) * 1.2, 0.06, 0.12)
+    sc = clamp((s_src or src_c) * 1.1, 0.055, 0.10)
+    tc = clamp((t_src or src_c) * 1.0, 0.05, 0.09)
 
     if mode == "light":
         return _light(bh, bc, ph, ac, sh, sc, th, tc)
 
     # semantic colours: canonical hue nudged toward the primary
     def sem(hue, L=0.76, Cm=1.0):
-        return oklch(L, clamp(ac * Cm, 0.09, 0.15), hmix(hue, ph, 0.25))
+        return oklch(L, clamp(ac * Cm, 0.07, 0.11), hmix(hue, ph, 0.25))
 
     c = {
         # tinted dark ramp
@@ -256,7 +256,7 @@ def palette(still: Path, mode: str = "dark") -> dict:
         "fgDim":      oklch(0.780, 0.030, hmix(bh, ph, 0.4)),
         "muted":      oklch(0.620, 0.038, bh),
         # accents
-        "peach":      oklch(0.800, ac, ph),
+        "peach":      oklch(0.780, ac, ph),
         "peachHi":    oklch(0.870, ac * 0.80, ph),
         "cream":      oklch(0.850, sc, sh),
         "slateBlue":  oklch(0.760, tc, th),
@@ -280,7 +280,7 @@ def _light(bh, bc, ph, ac, sh, sc, th, tc) -> dict:
     """Same hues as the dark palette on a light ramp. Accents sit around L 0.55–0.62
     so they keep ≥ 4.5:1-ish contrast on the paper background."""
     def sem(hue, L=0.58, Cm=1.0):
-        return oklch(L, clamp(ac * Cm, 0.10, 0.16), hmix(hue, ph, 0.25))
+        return oklch(L, clamp(ac * Cm, 0.08, 0.12), hmix(hue, ph, 0.25))
 
     c = {
         # warm-paper ramp, tinted with the shadow hue
@@ -346,7 +346,7 @@ def entry(p: Path, index: dict) -> dict:
     return {**e, "colors": colors, "mode": mode}
 
 
-PALETTE_VERSION = 3   # bump when palette() changes so cached colours are rebuilt
+PALETTE_VERSION = 4   # bump when palette() changes so cached colours are rebuilt
 
 
 def _entry(p: Path, index: dict) -> dict:
