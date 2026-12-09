@@ -19,6 +19,7 @@ import "settings"
 import "overview"
 import "polkit"
 import "modes"
+import "notes"
 
 ShellRoot {
     Background {}
@@ -28,6 +29,7 @@ ShellRoot {
     ModeTransition {}
     Entrance {}
     Clipboard {}
+    Notes {}
     Settings {}
     Bar {}
     PopupList {}

@@ -269,6 +269,7 @@ bind(key("R"), hl.dsp.exec_cmd(menu), "Shell: App launcher")
 bind(key("I"), hl.dsp.exec_cmd("qs ipc call settings toggle"), "Shell: Settings")
 bind(key("SHIFT + W"), hl.dsp.exec_cmd("qs ipc call wallpaper toggle"), "Shell: Wallpaper picker")
 bind(key("V"), hl.dsp.exec_cmd("qs ipc call clipboard toggle"), "Shell: Clipboard history")
+bind(key("N"), hl.dsp.exec_cmd("qs ipc call notes toggle"), "Shell: Quick notes")
 bind(key("Tab"), hl.dsp.exec_cmd("qs ipc call overview toggle"), "Shell: Workspace overview")
 bind(key("L"), hl.dsp.exec_cmd(lock), "Shell: Lock screen")
 
@@ -386,6 +387,11 @@ hl.layer_rule({
 hl.layer_rule({
 	name = "quickshell-overview-blur",
 	match = { namespace = "quickshell-overview" },
+	blur = true,
+})
+hl.layer_rule({
+	name = "quickshell-notes-blur",
+	match = { namespace = "quickshell-notes" },
 	blur = true,
 })
 -- light/dark transition: the frozen snapshot must appear instantly, no pop-in

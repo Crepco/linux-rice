@@ -32,6 +32,7 @@
 | `Super` + `I` | Settings (lists every shortcut) |
 | `Super` + `Shift` + `W` | Wallpaper picker |
 | `Super` + `V` | Clipboard history |
+| `Super` + `N` | Quick notes on paper (saved to `~/Documents/Notes`) |
 | `Super` + `Tab` | Workspace overview |
 | `Super` + `L` | Lock |
 | `Super` + `T` / `B` / `E` | Terminal / browser / files |
@@ -77,3 +78,4 @@ If it ever fails to appear, press `Ctrl` + `Alt` + `F3`, log in, and run `sudo s
 - The Quickshell autostart line there pins it to an AMD iGPU on a hybrid AMD + NVIDIA laptop. On other hardware, replace it with plain `quickshell`.
 - Spotify recolours live on every wallpaper change if it runs with a local debug port: copy [spotify/spotify-launcher.conf](spotify/spotify-launcher.conf) to `~/.config/`. Without it, the new colours show the next time Spotify starts. Spotify updates (spotify-launcher) wipe spicetify; the units in [systemd/](systemd/) re-apply it automatically: copy them to `~/.config/systemd/user/` and run `systemctl --user enable --now spicetify-reapply.path`. The port only listens on 127.0.0.1, but any program running as you can use it to control Spotify.
 - Clipboard history keeps the last 200 copies on disk. Use *Clear all* after copying anything secret.
+- Quick notes save by themselves as you type. Each one is a Markdown file in `~/Documents/Notes`: Ctrl+N new, Ctrl+↑/↓ switch, Esc close. Deleting a note moves it to the Trash.
