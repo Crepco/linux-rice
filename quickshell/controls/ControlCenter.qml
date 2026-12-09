@@ -235,19 +235,22 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                ActionButton {
+                ShortcutButton {
                     Layout.fillWidth: true
-                    text: "󰍹  Displays"
+                    icon: "󰍹"
+                    text: "Displays"
                     onTapped: Theme.Controls.go("monitors")
                 }
-                ActionButton {
+                ShortcutButton {
                     Layout.fillWidth: true
-                    text: "\u{F0493}  Settings"
+                    icon: "\u{F0493}"
+                    text: "Settings"
                     onTapped: { Theme.Controls.close(); Quickshell.execDetached(["qs", "ipc", "call", "settings", "open", "wallpapers"]) }
                 }
-                ActionButton {
+                ShortcutButton {
                     Layout.fillWidth: true
-                    text: "\u{F024B}  Dotfiles"
+                    icon: "\u{F024B}"
+                    text: "Dotfiles"
                     onTapped: { Theme.Controls.close(); Quickshell.execDetached(["code", Quickshell.env("HOME") + "/.config"]) }
                 }
             }
