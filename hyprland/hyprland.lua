@@ -47,6 +47,11 @@ local lock = "qs ipc call lock activate"
 -------------------
 
 hl.on("hyprland.start", function()
+	-- Wake and unlock the secret store (KWallet / gnome-keyring) before anything
+	-- else. Brave, Claude, VS Code and other Chromium/Electron apps keep the key
+	-- for their login cookies there; an app that starts before the store is up
+	-- falls back to a throwaway key and drops every saved login.
+	hl.exec_cmd("secret-tool search --unlock xdg:schema chrome_libsecret_os_crypt_password_v2")
 	-- Quickshell on the AMD iGPU (the one driving the screen) instead of the
 	-- NVIDIA dGPU: Mesa EGL + VA-API video decode. MALLOC_ARENA_MAX trims
 	-- glibc's per-thread heaps, which bloat Qt's many threads.
