@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import "../" as Theme
 
-// Quick-settings tile in Shizuku's own language: a flat tile and a slanted
-// chip (the picker / settings-marker lean) that fills with the accent when on.
+// Quick-settings tile: a flat tile and a round icon chip
+// that fills with the accent when on.
 // Left part toggles; optional chevron on the right opens a detail page.
 Rectangle {
     id: root
@@ -16,7 +16,6 @@ Rectangle {
     signal toggled()
     signal opened()
 
-    readonly property real slant: 0.32
 
     implicitHeight: 60
     radius: 10
@@ -34,17 +33,13 @@ Rectangle {
 
         // the slanted chip
         Item {
-            Layout.preferredWidth: 38; Layout.preferredHeight: 34
+            Layout.preferredWidth: 36; Layout.preferredHeight: 36
             Rectangle {
                 anchors.fill: parent
-                radius: 5
+                radius: width / 2
                 antialiasing: true
                 color: root.active ? root.accent : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06)
                 Behavior on color { ColorAnimation { duration: 180 } }
-                transform: Matrix4x4 {
-                    matrix: Qt.matrix4x4(1, -root.slant * 0.5, 0, root.slant * 0.5 * 17,
-                                         0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-                }
             }
             Text {
                 anchors.centerIn: parent
