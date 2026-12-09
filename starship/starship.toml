@@ -59,7 +59,7 @@ disabled = true
 disabled = true
 
 [palettes.shizuku]
-peach = "#f5a79b"
-cream = "#fbb6d8"
-rose = "#d38685"
-muted = "#81849d"
+peach = "#6ac6e2"
+cream = "#b2cfff"
+rose = "#c687b3"
+muted = "#6d8c97"
