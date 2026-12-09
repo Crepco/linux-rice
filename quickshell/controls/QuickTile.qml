@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Layouts
 import "../" as Theme
 
-// GNOME/Android-style quick-settings tile. Left part toggles; optional chevron
-// on the right opens a detail page.
+// Quick-settings tile in Shizuku's own language: a flat tile and a slanted
+// chip (the picker / settings-marker lean) that fills with the accent when on.
+// Left part toggles; optional chevron on the right opens a detail page.
 Rectangle {
     id: root
     property string icon: ""
@@ -15,86 +16,85 @@ Rectangle {
     signal toggled()
     signal opened()
 
-    implicitHeight: 60
-    radius: 12
-    // on = a soft wash of the accent, not a solid block: easy on the eyes on any wallpaper
-    color: active ? Qt.tint(mainMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt, Theme.Shizuku.alpha(accent, 0.20))
-                  : (mainMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt)
-    border.width: 1
-    border.color: active ? Theme.Shizuku.alpha(accent, 0.45) : Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
-    Behavior on color { ColorAnimation { duration: 180 } }
+    readonly property real slant: 0.32
 
-    readonly property color ink: Theme.Shizuku.fg
+    implicitHeight: 60
+    radius: 10
+    color: mainMa.containsMouse || chevMa.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
+    Behavior on color { ColorAnimation { duration: 160 } }
 
     scale: mainMa.pressed || chevMa.pressed ? 0.97 : 1
     Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 10
-        anchors.rightMargin: root.hasPage ? 4 : 12
-        spacing: 9
+        anchors.leftMargin: 14
+        anchors.rightMargin: root.hasPage ? 6 : 12
+        spacing: 12
 
-        Rectangle {
-            Layout.preferredWidth: 36; Layout.preferredHeight: 36
-            radius: 10
-            color: root.active ? Theme.Shizuku.alpha(root.accent, 0.85) : Theme.Shizuku.alpha(root.accent, 0.14)
+        // the slanted chip
+        Item {
+            Layout.preferredWidth: 38; Layout.preferredHeight: 34
+            Rectangle {
+                anchors.fill: parent
+                radius: 5
+                antialiasing: true
+                color: root.active ? root.accent : Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.06)
+                Behavior on color { ColorAnimation { duration: 180 } }
+                transform: Matrix4x4 {
+                    matrix: Qt.matrix4x4(1, -root.slant * 0.5, 0, root.slant * 0.5 * 17,
+                                         0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+                }
+            }
             Text {
                 anchors.centerIn: parent
                 text: root.icon
-                color: root.active ? Theme.Shizuku.bg : root.accent
+                color: root.active ? Theme.Shizuku.bg : Theme.Shizuku.muted
                 font.family: Theme.Fonts.mono
                 font.pixelSize: 17
+                Behavior on color { ColorAnimation { duration: 180 } }
             }
         }
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: 0
+            spacing: 1
             Text {
                 Layout.fillWidth: true
                 text: root.title
-                color: root.ink
+                color: root.active ? Theme.Shizuku.fg : Theme.Shizuku.fgDim
                 font.family: Theme.Fonts.family
                 font.pixelSize: Theme.Fonts.sizeMd
-                font.weight: Font.DemiBold
+                font.weight: Font.Bold
                 elide: Text.ElideRight
             }
             Text {
                 Layout.fillWidth: true
                 visible: text !== ""
                 text: root.subtitle
-                color: root.active ? Theme.Shizuku.fgDim : Theme.Shizuku.muted
-                font.family: Theme.Fonts.family
-                font.pixelSize: Theme.Fonts.sizeSm - 1
+                color: Theme.Shizuku.muted
+                font.family: Theme.Fonts.mono
+                font.pixelSize: Theme.Fonts.sizeSm - 2
                 elide: Text.ElideRight
             }
         }
 
         Rectangle {
             visible: root.hasPage
-            Layout.preferredWidth: 28; Layout.fillHeight: true
-            Layout.topMargin: 6; Layout.bottomMargin: 6
-            radius: 12
-            color: chevMa.containsMouse
-                 ? Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.08)
-                 : "transparent"
-            Rectangle {   // divider
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                width: 1; height: parent.height * 0.6
-                color: root.active ? Theme.Shizuku.alpha(root.accent, 0.35) : Theme.Shizuku.border
-            }
+            Layout.preferredWidth: 26; Layout.preferredHeight: 26
+            radius: 8
+            color: chevMa.containsMouse ? Theme.Shizuku.alpha(Theme.Shizuku.fg, 0.08) : "transparent"
             Text {
                 anchors.centerIn: parent
                 text: "󰅂"
-                color: root.ink
+                color: chevMa.containsMouse ? Theme.Shizuku.fg : Theme.Shizuku.muted
                 font.family: Theme.Fonts.mono
                 font.pixelSize: 16
             }
             MouseArea {
                 id: chevMa
                 anchors.fill: parent
+                anchors.margins: -6
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: root.opened()
@@ -105,7 +105,7 @@ Rectangle {
     MouseArea {
         id: mainMa
         anchors.fill: parent
-        anchors.rightMargin: root.hasPage ? 34 : 0
+        anchors.rightMargin: root.hasPage ? 40 : 0
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.toggled()
