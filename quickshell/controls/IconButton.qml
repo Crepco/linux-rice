@@ -1,7 +1,7 @@
 import QtQuick
 import "../" as Theme
 
-// Round icon button.
+// Flat round icon button: tile surface, no border, like the quick tiles' chips.
 Rectangle {
     id: root
     property string icon: ""
@@ -12,11 +12,9 @@ Rectangle {
     signal tapped()
 
     implicitWidth: size; implicitHeight: size
-    radius: Math.round(size * 0.3)
+    radius: size / 2
     color: filled ? Theme.Shizuku.alpha(accent, ma.containsMouse ? 0.30 : 0.18)
          : ma.containsMouse ? Theme.Shizuku.surface : Theme.Shizuku.surfaceAlt
-    border.width: 1
-    border.color: Theme.Shizuku.alpha(Theme.Shizuku.border, 0.6)
     Behavior on color { ColorAnimation { duration: 140 } }
     scale: ma.pressed ? 0.92 : 1
     Behavior on scale { NumberAnimation { duration: 110 } }
@@ -30,7 +28,8 @@ Rectangle {
             from: 0; to: 360; duration: 900; loops: Animation.Infinite
             onRunningChanged: if (!running) glyph.rotation = 0
         }
-        color: root.accent
+        color: root.filled || ma.containsMouse ? root.accent : Theme.Shizuku.alpha(root.accent, 0.72)
+        Behavior on color { ColorAnimation { duration: 140 } }
         font.family: Theme.Fonts.mono
         font.pixelSize: Math.round(root.size * 0.45)
     }
