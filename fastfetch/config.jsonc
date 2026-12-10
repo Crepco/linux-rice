@@ -1,91 +1,124 @@
-// ╔══════════════════════════════════════════════════╗
-// ║  Shizuku — Fastfetch for Hyprland          ║
-// ║  peach · cream · sage on deep night slate         ║
-// ╚══════════════════════════════════════════════════╝
-
+// Shizuku fastfetch: the rice's name as a pixel wordmark, then the specs
+// with their labels in a box. Colours come from kitty's palette (color16 =
+// accent, color8 = box), which quickshell/scripts/wallpaper.py rewrites on
+// every wallpaper change. Generated layout: edit freely.
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
     "logo": {
-        "source": "~/.cache/shizuku/fastfetch-logo.png",   // recoloured from logo.png by quickshell/scripts/wallpaper.py
-        "type": "kitty",
-        "height": 13,
+        "source": "~/.config/fastfetch/wordmark.txt",
+        "type": "file",
+        "position": "top",
+        "color": {
+            "1": "38;5;16",
+            "2": "37"
+        },
         "padding": {
-            "top": 2,
+            "top": 1,
             "left": 2,
-            "right": 3
+            "right": 0
         }
     },
     "display": {
-        "separator": "  "
+        "separator": "  ",
+        "color": {
+            "keys": "38;5;16",
+            "output": "default"
+        },
+        "percent": {
+            "type": 3,
+            "color": {
+                "green": "32",
+                "yellow": "33",
+                "red": "31"
+            }
+        },
+        "size": {
+            "binaryPrefix": "iec"
+        }
     },
     "modules": [
         {
             "type": "custom",
-            "format": "\u001b[31m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  "
+            "format": "\u001b[90m╭──────────────╮\u001b[0m"
         },
-        "break",
         {
             "type": "title",
-            "keyWidth": 10
-        },
-        "break",
-        {
-            "type": "os",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "kernel",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "packages",
-            "format": "{} (pacman)",
-            "key": "󰏗 ",
-            "keyColor": "31"
-        },
-        {
-            "type": "shell",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "terminal",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "wm",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "cursor",
-            "key": " ",
-            "keyColor": "31"
-        },
-        {
-            "type": "terminalfont",
-            "key": " ",
-            "keyColor": "31"
+            "format": "{user-name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  user      \u001b[90m│"
         },
         {
             "type": "uptime",
-            "key": "󰔟 ",
-            "keyColor": "31"
+            "key": "\u001b[90m│ \u001b[38;5;16m  uptime    \u001b[90m│"
         },
         {
-            "type": "datetime",
-            "format": "{1}-{3}-{11}",
-            "key": " ",
-            "keyColor": "31"
+            "type": "os",
+            "format": "{pretty-name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  distro    \u001b[90m│"
         },
-        "break",
+        {
+            "type": "kernel",
+            "format": "{release}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  kernel    \u001b[90m│"
+        },
+        {
+            "type": "cpu",
+            "format": "{name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  cpu       \u001b[90m│"
+        },
+        {
+            "type": "gpu",
+            "format": "{name}",
+            "hideType": "integrated",
+            "key": "\u001b[90m│ \u001b[38;5;16m  gpu       \u001b[90m│"
+        },
+        {
+            "type": "wm",
+            "format": "{pretty-name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  wm        \u001b[90m│"
+        },
+        {
+            "type": "terminal",
+            "format": "{pretty-name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  term      \u001b[90m│"
+        },
+        {
+            "type": "shell",
+            "format": "{pretty-name}",
+            "key": "\u001b[90m│ \u001b[38;5;16m  shell     \u001b[90m│"
+        },
+        {
+            "type": "packages",
+            "key": "\u001b[90m│ \u001b[38;5;16m  apps      \u001b[90m│"
+        },
+        {
+            "type": "disk",
+            "folders": "/",
+            "format": "{size-used} / {size-total} ({size-percentage})",
+            "key": "\u001b[90m│ \u001b[38;5;16m  disk      \u001b[90m│"
+        },
+        {
+            "type": "memory",
+            "format": "{used} / {total} ({percentage})",
+            "key": "\u001b[90m│ \u001b[38;5;16m  memory    \u001b[90m│"
+        },
+        {
+            "type": "command",
+            "text": "echo $(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days",
+            "key": "\u001b[90m│ \u001b[38;5;16m  os age    \u001b[90m│"
+        },
         {
             "type": "custom",
-            "format": "\u001b[31m  \u001b[31m  \u001b[32m  \u001b[33m  \u001b[34m  \u001b[35m  \u001b[36m  "
+            "format": "\u001b[90m├──────────────┤\u001b[0m"
         },
-        "break"
+        {
+            "type": "colors",
+            "key": "\u001b[90m│ \u001b[38;5;16m  colors    \u001b[90m│",
+            "symbol": "circle",
+            "paddingLeft": 0
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[90m╰──────────────╯\u001b[0m"
+        }
     ]
 }

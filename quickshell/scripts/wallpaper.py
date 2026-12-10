@@ -32,8 +32,6 @@ KITTY = HOME / ".config" / "kitty" / "shizuku-colors.conf"
 HYPR = CACHE / "hypr-colors.lua"
 SPICE = HOME / ".config" / "spicetify" / "Themes" / "text" / "color.ini"
 STARSHIP = HOME / ".config" / "starship.toml"
-FF_SRC = HOME / ".config" / "fastfetch" / "logo.png"          # original artwork (untouched)
-FF_OUT = CACHE / "fastfetch-logo.png"                           # recoloured copy fastfetch shows
 PALETTES = Path(__file__).resolve().parent.parent / "palettes"   # fixed palettes (e.g. Rosé Pine)
 GTK_TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "gtk.css"
 GTK_CSS = [HOME / ".config" / "gtk-3.0" / "gtk.css", HOME / ".config" / "gtk-4.0" / "gtk.css"]
@@ -520,23 +518,6 @@ def apply_spicetify(c):
                          start_new_session=True)
 
 
-def apply_fastfetch(c):
-    """Gradient-map the fastfetch logo onto the palette: shadows → bg, mids → accents, highlights → cream."""
-    if not FF_SRC.exists():
-        return
-    if get_mode() == "light":   # light: shadows → text colour, highlights → paper
-        stops = [c["fg"], c["slateBlue"], c["peach"], c["cream"], c["bg"], "#FFFFFF"]
-    else:
-        deep = hls(*(lambda h, l, s: (h, l * 0.55, s))(*colorsys.rgb_to_hls(*[int(c["bg"][i:i + 2], 16) / 255 for i in (1, 3, 5)])))
-        stops = [deep, c["bg"], c["slateBlue"], c["peach"], c["cream"], "#FFFFFF"]
-    clut = THUMBS / "clut.png"
-    run("magick", *[f"xc:{s}" for s in stops], "+append", "-filter", "Triangle", "-resize", "256x1!", str(clut))
-    tmp = FF_OUT.with_suffix(".tmp.png")
-    run("magick", str(FF_SRC), "-colorspace", "gray", "-auto-level", str(clut), "-clut", "-resize", "512x512", str(tmp))
-    if tmp.exists():
-        tmp.replace(FF_OUT)
-
-
 def apply_starship(c):
     """Rewrite the [palettes.shizuku] block; starship re-reads its config on every prompt."""
     if not STARSHIP.exists():
@@ -676,7 +657,7 @@ def apply_cursor(c):
 
 
 def apply_all(c):
-    for f in (apply_hypr, apply_kitty, apply_nvim, apply_cursor, apply_spicetify, apply_fastfetch, apply_starship, apply_gtk, apply_sddm):
+    for f in (apply_hypr, apply_kitty, apply_nvim, apply_cursor, apply_spicetify, apply_starship, apply_gtk, apply_sddm):
         try:
             f(c)
         except Exception as ex:  # one app failing shouldn't stop the rest
